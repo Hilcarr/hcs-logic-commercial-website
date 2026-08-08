@@ -6,8 +6,11 @@
 //
 // Fase V2.1-B — pausa-editorial-desktop.png retirada (misma persona del Hero, incumple la
 // regla de diversidad de §10 del spec v2.1). Sustituida por placeholder documentado hasta
-// recibir pausa-editorial-v2-desktop.png / -mobile.png (bloqueo de lanzamiento, ver
-// v2.1-launch-blockers.md BL-1). Estructura, layout 52/48, motion y responsive sin tocar.
+// recibir el asset definitivo (bloqueo de lanzamiento, ver v2.1-launch-blockers.md BL-1).
+//
+// Cierre BL-1 — pausa-editorial-v2-desktop.png (1448x1086) en produccion. Un unico asset
+// para todos los rangos (sin variante mobile separada); el encuadre por breakpoint se
+// resuelve solo con object-position. Estructura, layout 52/48, motion y responsive sin tocar.
 ---
 
 <section aria-labelledby="pausa-titulo" class="pausa" data-pausa>
@@ -31,23 +34,15 @@
     </div>
 
     <div class="pausa__media">
-      <div
-        class="pausa__placeholder"
-        role="img"
-        aria-label="Placeholder de fotografía pendiente: mesa de trabajo con libreta, documentos y portátil cerrado, en luz natural lateral, sin personas reconocibles"
-      >
-        <span class="pausa__placeholder-eyebrow">Placeholder · Fotografía pendiente</span>
-        <div class="pausa__placeholder-brief">
-          <span>— Mesa de trabajo: libreta, documentos y portátil cerrado</span>
-          <span>— Luz natural lateral</span>
-          <span>— Sin personas reconocibles</span>
-          <span>— Menos dominante beige, neutros fríos</span>
-          <span>— Un elemento en navy o azul identidad</span>
-          <span>— Sin texto incorporado en la imagen</span>
-          <span>— Zona segura inferior izquierda libre</span>
-        </div>
-        <span class="pausa__placeholder-ratio">4:3.1 desktop · 4:3 móvil</span>
-      </div>
+      <img
+        class="pausa__img"
+        src="/assets/images/home/pausa-editorial-v2-desktop.png"
+        width="1448"
+        height="1086"
+        loading="lazy"
+        decoding="async"
+        alt="Mesa de trabajo con libreta, documentos y portátil cerrado, en luz natural lateral"
+      />
     </div>
   </div>
 </section>
@@ -144,46 +139,8 @@
     height: 100%;
     display: block;
     object-fit: cover;
-    object-position: 62% 42%;
-  }
-
-  /* Placeholder documentado — Fase V2.1-B. Sustituye a .pausa__img mientras no exista
-     pausa-editorial-v2-desktop.png / -mobile.png. Mismo contenedor, misma geometría. */
-  .pausa__placeholder {
-    width: 100%;
-    height: 100%;
-    min-height: inherit;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 10px;
-    padding: clamp(20px, 3vw, 44px);
-    border: 1px dashed rgba(247, 243, 236, 0.35);
-    color: rgba(247, 243, 236, 0.86);
-    overflow: hidden;
-  }
-
-  .pausa__placeholder-eyebrow {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-amber);
-  }
-
-  .pausa__placeholder-brief {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: rgba(247, 243, 236, 0.76);
-  }
-
-  .pausa__placeholder-ratio {
-    font-size: 11.5px;
-    letter-spacing: 0.02em;
-    color: rgba(247, 243, 236, 0.55);
+    object-position: 62% 50%;
+    filter: brightness(1.08) saturate(0.88);
   }
 
   @media (max-width: 1000px) {
@@ -206,29 +163,6 @@
 
     .pausa__img {
       object-position: 58% 38%;
-    }
-  }
-
-  /* Placeholder — a ≤640 el contenedor 3/2 es más bajo (≈218px a 390); se aprieta
-     tipografía y espaciado para que el brief completo siga cabiendo sin recortarse. */
-  @media (max-width: 640px) {
-    .pausa__placeholder {
-      gap: 6px;
-      padding: 16px;
-    }
-
-    .pausa__placeholder-eyebrow {
-      font-size: 10px;
-    }
-
-    .pausa__placeholder-brief {
-      gap: 3px;
-      font-size: 11.5px;
-      line-height: 1.35;
-    }
-
-    .pausa__placeholder-ratio {
-      font-size: 10px;
     }
   }
 
@@ -274,8 +208,7 @@
      dentro del contenedor con overflow:hidden — nunca revela bordes. */
   @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .pausa__img,
-      .pausa__placeholder {
+      .pausa__img {
         animation: pausa-parallax linear both;
         animation-timeline: view();
         animation-range: entry 0% cover 60%;
@@ -301,8 +234,7 @@
       transform: none !important;
     }
 
-    .pausa__img,
-    .pausa__placeholder {
+    .pausa__img {
       animation: none !important;
     }
   }
