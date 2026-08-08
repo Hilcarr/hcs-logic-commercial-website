@@ -1,0 +1,509 @@
+---
+// Header — reconstruye exactamente el comportamiento del HTML aprobado
+// (HCS Logic - Home Commercial - Visual Design Approved v1.dc.html, líneas 28-100).
+// Fuente de navegación: 04-content/navigation.md. Nosotros/Recursos ocultos: sin páginas reales todavía.
+
+const solutionsLinks = [
+  { label: 'Mejoras puntuales', href: '#soluciones' },
+  { label: 'Páginas web', href: '#soluciones' },
+  { label: 'Automatizaciones e integraciones', href: '#soluciones' },
+  { label: 'Herramientas y sistemas a medida', href: '#soluciones' },
+];
+---
+
+<header id="inicio" class="header">
+  <div class="header__row">
+    <a href="#inicio" class="header__logo" data-close-all>
+      <img
+        src="/assets/logos/header-logo-horizontal.png"
+        alt="HCS Logic"
+        class="header__logo-img header__logo-img--wide"
+        width="160"
+        height="42"
+      />
+      <img
+        src="/assets/logos/header-logo-horizontal-compact.png"
+        alt="HCS Logic"
+        class="header__logo-img header__logo-img--compact"
+        width="42"
+        height="42"
+      />
+    </a>
+
+    <nav aria-label="Principal" class="header__nav">
+      <div class="dropdown" data-dropdown>
+        <button
+          type="button"
+          class="dropdown__trigger"
+          data-dropdown-trigger="desktop"
+          aria-haspopup="true"
+          aria-controls="menu-soluciones"
+          aria-expanded="false"
+        >
+          Soluciones
+          <svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true" class="dropdown__chevron">
+            <path d="M1 1.2 4.5 4.6 8 1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div id="menu-soluciones" class="dropdown__panel dropdown__panel--desktop" data-dropdown-panel="desktop">
+          {solutionsLinks.map((link) => (
+            <a href={link.href} data-close-all>{link.label}</a>
+          ))}
+          <a href="#soluciones" class="dropdown__panel-all" data-close-all>Ver todas las soluciones</a>
+        </div>
+      </div>
+
+      <a href="#como-trabajamos" class="header__link" data-close-all>Cómo trabajamos</a>
+      <a href="#proyectos" class="header__link" data-close-all>Proyectos</a>
+      <a href="#contacto" class="header__cta" data-close-all>Hablemos</a>
+    </nav>
+
+    <button
+      type="button"
+      class="header__burger"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      data-burger
+    >
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+        <line x1="0" y1="1" x2="18" y2="1" stroke="currentColor" stroke-width="1.5" />
+        <line x1="0" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="1.5" />
+        <line x1="0" y1="11" x2="18" y2="11" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <span class="header__burger-label">Menú</span>
+    </button>
+  </div>
+
+  <div id="menu-movil" class="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Menú móvil" class="mobile-menu__nav">
+      <button
+        type="button"
+        class="mobile-menu__accordion-trigger"
+        data-dropdown-trigger="mobile"
+        aria-controls="menu-soluciones-movil"
+        aria-expanded="false"
+      >
+        Soluciones
+        <svg width="11" height="7" viewBox="0 0 9 6" fill="none" aria-hidden="true" class="dropdown__chevron" style="color: var(--color-muted);">
+          <path d="M1 1.2 4.5 4.6 8 1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <div id="menu-soluciones-movil" class="mobile-menu__accordion-panel" data-dropdown-panel="mobile">
+        {solutionsLinks.map((link) => (
+          <a href={link.href} data-close-all>{link.label}</a>
+        ))}
+        <a href="#soluciones" class="dropdown__panel-all" data-close-all>Ver todas las soluciones</a>
+      </div>
+
+      <a href="#como-trabajamos" class="mobile-menu__link" data-close-all>Cómo trabajamos</a>
+      <a href="#proyectos" class="mobile-menu__link" data-close-all>Proyectos</a>
+      <a href="#contacto" class="mobile-menu__cta" data-close-all>Hablemos</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--color-ivory);
+    height: 71px;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: none;
+    transition:
+      box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .header.is-scrolled {
+    border-bottom-color: #dcd2c2;
+    box-shadow: 0 8px 24px -18px rgba(11, 31, 58, 0.28);
+  }
+
+  .header__row {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 clamp(24px, 5vw, 64px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .header__logo-img {
+    height: 42px;
+    width: auto;
+    display: block;
+    transition: height 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .header.is-scrolled .header__logo-img {
+    height: 36px;
+  }
+
+  .header__logo-img--compact {
+    display: none;
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 34px);
+  }
+
+  .header__link {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+  }
+
+  .header__link:hover {
+    color: var(--color-gold-text);
+  }
+
+  .header__link:focus-visible,
+  .header__cta:focus-visible,
+  .header__burger:focus-visible,
+  .dropdown__trigger:focus-visible,
+  .dropdown__panel a:focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 2px;
+  }
+
+  .header__cta {
+    margin-left: 8px;
+    background: var(--color-navy);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: var(--radius-md);
+    /* v2.1 §25 #2 — filete inferior ámbar. Inset: no altera box model ni altura. */
+    box-shadow: inset 0 -3px 0 var(--color-amber);
+    transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .header__cta:hover {
+    background: var(--color-navy-ink);
+  }
+
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown__trigger {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: 0;
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--color-navy-soft);
+  }
+
+  .dropdown[data-open='true'] .dropdown__trigger {
+    color: var(--color-navy);
+  }
+
+  .dropdown__chevron {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dropdown[data-open='true'] .dropdown__chevron {
+    transform: rotate(180deg);
+  }
+
+  .dropdown__panel--desktop {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: -18px;
+    min-width: 17rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 8px;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    flex-direction: column;
+  }
+
+  .dropdown[data-open='true'] .dropdown__panel--desktop {
+    display: flex;
+  }
+
+  .dropdown__panel--desktop a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--color-navy-soft);
+  }
+
+  .dropdown__panel--desktop a:hover {
+    background: var(--color-ivory);
+    color: var(--color-navy);
+  }
+
+  .dropdown__panel-all {
+    margin-top: 6px;
+    padding-top: 11px !important;
+    border-top: 1px solid var(--color-border);
+    font-size: 13.5px !important;
+    font-weight: 600;
+    color: var(--color-gold-text) !important;
+    min-height: 44px;
+  }
+
+  .header__burger {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    color: var(--color-navy);
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .header__burger-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-ivory);
+    padding: 8px clamp(24px, 5vw, 64px) 28px;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu__nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu__accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    padding: 17px 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-navy);
+    text-align: left;
+    cursor: pointer;
+    min-height: 48px;
+  }
+
+  .mobile-menu__accordion-panel {
+    display: none;
+    flex-direction: column;
+    padding: 6px 0 10px 14px;
+    border-bottom: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-gold-line);
+    margin-left: 2px;
+  }
+
+  [data-dropdown-panel='mobile'][data-open='true'] {
+    display: flex;
+  }
+
+  .mobile-menu__accordion-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 0;
+    font-size: 15.5px;
+    color: var(--color-navy-soft);
+  }
+
+  .mobile-menu__link {
+    padding: 17px 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-navy);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mobile-menu__cta {
+    margin-top: 22px;
+    background: var(--color-navy);
+    color: var(--color-white);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* v2.1 §25 #2 — mismo filete que .header__cta, misma CTA en el menú móvil */
+    box-shadow: inset 0 -3px 0 var(--color-amber);
+  }
+
+  .mobile-menu__link:focus-visible,
+  .mobile-menu__cta:focus-visible,
+  .mobile-menu__accordion-trigger:focus-visible,
+  .mobile-menu__accordion-panel a:focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 2px;
+  }
+
+  /* Breakpoint real del diseño aprobado: ≤1000px colapsa a menú móvil */
+  @media (max-width: 1000px) {
+    .header__nav {
+      display: none;
+    }
+
+    .header__burger {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1001px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  /* Breakpoint real del diseño aprobado: ≤640px pasa a logo compacto */
+  @media (max-width: 640px) {
+    .header__logo-img--wide {
+      display: none;
+    }
+
+    .header__logo-img--compact {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
+  const desktopTrigger = document.querySelector<HTMLButtonElement>('[data-dropdown-trigger="desktop"]');
+  const mobileTrigger = document.querySelector<HTMLButtonElement>('[data-dropdown-trigger="mobile"]');
+  const desktopPanel = document.querySelector<HTMLElement>('[data-dropdown-panel="desktop"]');
+  const mobilePanel = document.querySelector<HTMLElement>('[data-dropdown-panel="mobile"]');
+
+  if (header && burger && mobileMenu && dropdown && desktopTrigger && mobileTrigger && desktopPanel && mobilePanel) {
+    const mqNarrow = window.matchMedia('(max-width: 1000px)');
+
+    let menuOpen = false;
+    let solOpen = false;
+
+    const isNarrow = () => mqNarrow.matches;
+
+    function setSolOpen(open: boolean) {
+      solOpen = open;
+      dropdown!.dataset.open = String(open);
+      mobilePanel!.dataset.open = String(open);
+      desktopTrigger!.setAttribute('aria-expanded', String(open));
+      mobileTrigger!.setAttribute('aria-expanded', String(open));
+    }
+
+    function setMenuOpen(open: boolean) {
+      menuOpen = open && isNarrow();
+      mobileMenu!.hidden = !menuOpen;
+      burger!.setAttribute('aria-expanded', String(menuOpen));
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+      if (!open) setSolOpen(false);
+    }
+
+    function closeAll(refocus?: HTMLElement) {
+      setSolOpen(false);
+      setMenuOpen(false);
+      refocus?.focus();
+    }
+
+    // Scroll: alterna el estado "scrolled" (compacta el header, sin cambiar el flujo)
+    const onScroll = () => {
+      header!.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Responsive: si deja de ser narrow, el menú móvil se fuerza cerrado
+    mqNarrow.addEventListener('change', () => {
+      if (!isNarrow()) setMenuOpen(false);
+    });
+
+    // Hamburguesa
+    burger.addEventListener('click', () => setMenuOpen(!menuOpen));
+
+    // Desplegable Soluciones: hover (solo desktop) + clic
+    dropdown.addEventListener('mouseenter', () => {
+      if (!isNarrow()) setSolOpen(true);
+    });
+    dropdown.addEventListener('mouseleave', () => {
+      if (!isNarrow()) setSolOpen(false);
+    });
+
+    for (const trigger of [desktopTrigger, mobileTrigger]) {
+      trigger.addEventListener('click', () => setSolOpen(!solOpen));
+      trigger.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setSolOpen(true);
+          const panel = isNarrow() ? mobilePanel : desktopPanel;
+          panel!.querySelector<HTMLAnchorElement>('a')?.focus();
+        }
+      });
+    }
+
+    // Escape: cierra el desplegable (y devuelve foco) o el menú móvil
+    document.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (solOpen) {
+        const trigger = isNarrow() ? mobileTrigger : desktopTrigger;
+        setSolOpen(false);
+        trigger.focus();
+      } else if (menuOpen) {
+        closeAll(burger);
+      }
+    });
+
+    // Clic fuera del header: cierra todo
+    document.addEventListener('pointerdown', (e: PointerEvent) => {
+      if (!header!.contains(e.target as Node)) closeAll();
+    });
+
+    // Cerrar al seleccionar cualquier enlace
+    for (const link of document.querySelectorAll<HTMLElement>('[data-close-all]')) {
+      link.addEventListener('click', () => closeAll());
+    }
+  }
+</script>

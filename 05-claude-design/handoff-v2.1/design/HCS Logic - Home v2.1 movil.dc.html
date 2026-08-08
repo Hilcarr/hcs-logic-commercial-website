@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #DDD8CF; color: #10233F; font-family: "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #0B1F3A; text-decoration: none; }
+  a:hover { color: #8A6215; }
+  h1, h2, h3, p, ul, ol, li { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+</style>
+</helmet>
+
+<div style="display: flex; justify-content: center; padding: 32px 0; background: #DDD8CF;">
+<div style="width: 390px; background: #F7F3EC; box-shadow: 0 24px 60px -24px rgba(11,31,58,.35);">
+
+  <header style="background: #F7F3EC; height: 64px; border-bottom: 1px solid #E6DED2; display: flex; align-items: center; justify-content: space-between; padding: 0 20px;">
+    <img src="assets/logo-horizontal.png" alt="HCS Logic" style="height: 28px; width: auto; display: block;" />
+    <span style="width: 44px; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+      <span style="width: 20px; height: 1.5px; background: #0B1F3A;"></span>
+      <span style="width: 20px; height: 1.5px; background: #0B1F3A;"></span>
+      <span style="width: 20px; height: 1.5px; background: #E8A72C;"></span>
+    </span>
+  </header>
+
+  <section style="padding: 32px 20px 36px;">
+    <h1 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 33px; line-height: 1.08; letter-spacing: -0.02em; color: #0B1F3A; text-wrap: pretty;">Resolvemos problemas reales. Construimos soluciones que hacen avanzar <span style="font-style: italic; font-weight: 400;">tu negocio.</span></h1>
+    <p style="margin-top: 18px; font-size: 16px; line-height: 1.6; color: #62676F; text-wrap: pretty;">Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras puntuales y páginas web hasta automatizaciones, integraciones y sistemas personalizados.</p>
+    <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 11px;">
+      <a href="#m" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 24px; border-radius: 8px; background: #0B1F3A; color: #FFFFFF; font-size: 15px; font-weight: 600; box-shadow: inset 0 -3px 0 #E8A72C;">Cuéntanos qué necesitas mejorar</a>
+      <a href="#m" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 24px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6DED2; color: #2F5578; font-size: 15px; font-weight: 600;">Explorar soluciones</a>
+    </div>
+
+    <div style="margin-top: 28px; position: relative;">
+      <div style="position: absolute; right: -20px; top: 6%; width: 62%; height: 58%; background: #0B1F3A; border-radius: 12px 0 0 12px;"></div>
+      <div style="position: relative; width: 86%; aspect-ratio: 4 / 3.1; border-radius: 8px; overflow: hidden; box-shadow: 0 24px 44px -22px rgba(11,31,58,0.5);">
+        <img src="assets/images/home/hero-conversacion-desktop.png" alt="Dos personas conversando sobre una necesidad de trabajo." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 56% 42%;" />
+      </div>
+      <div style="position: relative; margin-top: -26px; margin-left: 14px; width: 84%; background: #FBF8F2; border-left: 3px solid #B4603A; border-radius: 3px; padding: 13px 15px; transform: rotate(-1deg); box-shadow: 0 16px 30px -20px rgba(11,31,58,.55);">
+        <p style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.36; color: #0B1F3A;">Necesitamos mejorar el seguimiento y organizar la información.</p>
+      </div>
+      <div style="position: relative; margin-top: 16px; display: flex; gap: 10px;">
+        <div style="flex: 1; background: #FFFFFF; border-radius: 3px; padding: 11px 12px; transform: rotate(2.5deg); box-shadow: 0 12px 22px -16px rgba(7,23,48,.6); display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #8F4526;">Documento</span>
+          <span style="display: block; height: 3px; background: #E6DED2;"></span>
+          <span style="display: block; height: 3px; width: 78%; background: #E6DED2;"></span>
+        </div>
+        <div style="flex: 1.15; background: #F7F3EC; border-radius: 3px; padding: 11px 12px; transform: rotate(-2deg); display: flex; align-items: center; gap: 8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+          <span style="font-size: 11px; color: #10233F;">Correo con el pedido</span>
+        </div>
+      </div>
+      <div style="position: relative; margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div style="padding: 13px 10px 0 0; border-top: 1px solid #D6A13C; display: flex; flex-direction: column; gap: 9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2" /><path d="M2.5 9h19" /></svg>
+          <span style="font-size: 13px; font-weight: 600; color: #0B1F3A; line-height: 1.24;">Página web</span>
+        </div>
+        <div style="padding: 13px 10px 0; border-top: 1px solid #D6A13C; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" /><path d="M11.4 13.6 8.8 16l2.6 2.4" /></svg>
+          <span style="font-size: 13px; font-weight: 600; color: #0B1F3A; line-height: 1.24;">Automatización</span>
+        </div>
+        <div style="padding: 13px 0 0 10px; border-top: 1px solid #D6A13C; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 9px;">
+          <svg width="22" height="22" viewBox="0 0 30 30" fill="none" stroke="#3D6690" stroke-width="1.3" aria-hidden="true"><rect x="15" y="3.4" width="16.4" height="16.4" rx="2.2" transform="rotate(45 15 3.4)" /><circle cx="15" cy="15" r="3.2" /></svg>
+          <span style="font-size: 13px; font-weight: 600; color: #0B1F3A; line-height: 1.24;">Herramienta a medida</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; border-top: 1px solid #E6DED2; padding: 36px 20px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 20px;">
+    <div style="display: flex; flex-direction: column; gap: 13px;">
+      <div style="width: 58px; height: 58px; border-radius: 999px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="5" stroke="#2F5578" stroke-width="1.5" /><line x1="13" y1="1.5" x2="13" y2="4.8" stroke="#2F5578" stroke-width="1.5" stroke-linecap="round" /><line x1="13" y1="21.2" x2="13" y2="24.5" stroke="#2F5578" stroke-width="1.5" stroke-linecap="round" /><line x1="1.5" y1="13" x2="4.8" y2="13" stroke="#2F5578" stroke-width="1.5" stroke-linecap="round" /><line x1="21.2" y1="13" x2="24.5" y2="13" stroke="#2F5578" stroke-width="1.5" stroke-linecap="round" /></svg>
+      </div>
+      <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #0B1F3A;">Más claridad</h3>
+      <p style="font-size: 14px; line-height: 1.55; color: #4E5865;">Información organizada para entender y decidir mejor.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 13px;">
+      <div style="width: 58px; height: 58px; border-radius: 999px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="10" stroke="#2F5578" stroke-width="1.5" /><path d="M13 7.2V13l4.2 2.6" stroke="#2F5578" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </div>
+      <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #0B1F3A;">Menos trabajo repetitivo</h3>
+      <p style="font-size: 14px; line-height: 1.55; color: #4E5865;">Automatizamos tareas que consumen tiempo y energía.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 13px;">
+      <div style="width: 58px; height: 58px; border-radius: 999px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="5" cy="9" r="3" stroke="#2F5578" stroke-width="1.5" /><circle cx="21" cy="9" r="3" stroke="#2F5578" stroke-width="1.5" /><circle cx="13" cy="19" r="3" stroke="#2F5578" stroke-width="1.5" /><path d="M7.4 10.6 11 16.8M18.6 10.6 15 16.8M8 9h10" stroke="#2F5578" stroke-width="1.4" stroke-linecap="round" /></svg>
+      </div>
+      <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #0B1F3A;">Mejor coordinación</h3>
+      <p style="font-size: 14px; line-height: 1.55; color: #4E5865;">Procesos, personas e información trabajando de forma más ordenada.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 13px;">
+      <div style="width: 58px; height: 58px; border-radius: 999px; background: #FBEDD3; display: flex; align-items: center; justify-content: center;">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="13" y="2.2" width="15.2" height="15.2" rx="2" transform="rotate(45 13 2.2)" stroke="#8A6215" stroke-width="1.5" /><circle cx="13" cy="13" r="3" stroke="#8A6215" stroke-width="1.5" /></svg>
+      </div>
+      <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; color: #0B1F3A;">Soluciones adecuadas</h3>
+      <p style="font-size: 14px; line-height: 1.55; color: #4E5865;">Desde mejoras puntuales hasta soluciones a medida.</p>
+    </div>
+  </section>
+
+  <section style="background: #E7EEF5; padding: 40px 20px 44px;">
+    <div style="display: flex; flex-direction: column; gap: 11px; margin-bottom: 24px;">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Soluciones</span>
+      <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.12; letter-spacing: -0.018em; color: #0B1F3A;">Soluciones para cada necesidad</h2>
+      <span style="width: 90px; height: 1px; background: #D6A13C; margin-top: 4px;"></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #E8A72C; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+          <div style="width: 46px; height: 46px; border-radius: 8px; background: #FBEDD3; display: flex; align-items: center; justify-content: center;">
+            <svg width="25" height="25" viewBox="0 0 30 30" fill="none" aria-hidden="true"><line x1="4" y1="10" x2="26" y2="10" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><line x1="4" y1="20" x2="26" y2="20" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><circle cx="11" cy="10" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /><circle cx="20" cy="20" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /></svg>
+          </div>
+          <span style="font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6215; line-height: 1.25; text-align: right;">Punto de partida<br />frecuente</span>
+        </div>
+        <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.16; color: #0B1F3A;">Mejoras puntuales</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Optimizamos flujos y organizamos información para que tu negocio funcione mejor.</p>
+      </article>
+      <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #3D6690; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 11px;">
+        <div style="width: 46px; height: 46px; border-radius: 8px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.2" stroke="#0B1F3A" stroke-width="1.5" /><line x1="2" y1="9" x2="22" y2="9" stroke="#3D6690" stroke-width="1.5" /><circle cx="5.4" cy="6.5" r="0.8" fill="#3D6690" /></svg>
+        </div>
+        <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.16; color: #0B1F3A;">Páginas web</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Creamos sitios claros, profesionales y enfocados en comunicar y generar oportunidades.</p>
+      </article>
+      <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #3D6690; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 11px;">
+        <div style="width: 46px; height: 46px; border-radius: 8px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><path d="M11.4 13.6 8.8 16l2.6 2.4" stroke="#3D6690" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+        <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.16; color: #0B1F3A;">Automatizaciones</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Eliminamos tareas repetitivas con soluciones prácticas que ahorran tiempo y reducen errores.</p>
+      </article>
+      <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #1C5A50; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 11px;">
+        <div style="width: 46px; height: 46px; border-radius: 8px; background: #DCE9E5; display: flex; align-items: center; justify-content: center;">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="17.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><line x1="10.4" y1="12" x2="13.6" y2="12" stroke="#1C5A50" stroke-width="1.6" stroke-linecap="round" /></svg>
+        </div>
+        <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.16; color: #0B1F3A;">Integraciones</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Conectamos herramientas y datos para que la información fluya donde debe estar.</p>
+      </article>
+      <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #0B1F3A; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 11px;">
+        <div style="width: 46px; height: 46px; border-radius: 8px; background: #F1ECE3; display: flex; align-items: center; justify-content: center;">
+          <svg width="25" height="25" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="15" y="3.4" width="16.4" height="16.4" rx="2.2" transform="rotate(45 15 3.4)" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="15" cy="15" r="3.2" stroke="#8A6215" stroke-width="1.5" /></svg>
+        </div>
+        <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.16; color: #0B1F3A;">Sistemas a medida</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Construimos herramientas y sistemas adaptados cuando la operación necesita algo más específico.</p>
+      </article>
+    </div>
+  </section>
+
+  <section style="background: #0B1F3A; padding: 40px 20px 44px;">
+    <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.15; letter-spacing: -0.018em; color: #F7F3EC; text-wrap: pretty;">No necesitas saber qué herramienta usar. <span style="font-style: italic;">Solo necesitas saber qué quieres mejorar.</span></h2>
+    <p style="margin-top: 18px; font-size: 15.5px; line-height: 1.62; color: rgba(247,243,236,0.84);">Podemos comenzar por una dificultad concreta: una tarea que consume demasiado tiempo, información desordenada, un proceso que no fluye o una presencia digital que necesita mejorar.</p>
+    <div style="margin-top: 18px; display: flex; gap: 14px;">
+      <span style="width: 28px; height: 1px; background: #D6A13C; flex-shrink: 0; margin-top: 12px;"></span>
+      <p style="font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.5; color: #F7F3EC;">Convertimos esa necesidad en una solución clara, útil y proporcional.</p>
+    </div>
+    <div style="margin-top: 26px; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: #183452; border: 1px dashed rgba(214,161,60,.5); display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; gap: 7px;">
+      <span style="font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #D6A13C;">pausa-editorial-v2-mobile.png</span>
+      <span style="font-size: 12px; line-height: 1.5; color: rgba(247,243,236,0.72);">Mesa, documentos, libreta y portátil cerrado. Sin personas reconocibles. Luz natural, menor dominante beige, un objeto navy o azul identidad. Sin texto embebido. 4:3.</span>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; padding: 34px 20px 38px; display: flex; flex-direction: column; gap: 22px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #1C5A50;">03</span>
+      <span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1C5A50;">Resultado</span>
+      <span style="flex: 1; height: 1px; background: #E6DED2;"></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="padding-top: 16px; border-top: 1px solid #1C5A50; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #1C5A50;">01</span>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; line-height: 1.04; letter-spacing: -0.02em; color: #0B1F3A;">Claridad</span>
+        <span style="font-size: 14.5px; line-height: 1.5; color: #62676F;">Una sola entrada, sin buscar en seis sitios.</span>
+      </div>
+      <div style="padding-top: 16px; border-top: 1px solid #1C5A50; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #1C5A50;">02</span>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; line-height: 1.04; letter-spacing: -0.02em; color: #0B1F3A;">Seguimiento</span>
+        <span style="font-size: 14.5px; line-height: 1.5; color: #62676F;">Se ve qué falta y quién lo tiene.</span>
+      </div>
+      <div style="padding-top: 16px; border-top: 2px solid #E8A72C; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215;">03</span>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; line-height: 1.04; letter-spacing: -0.02em; color: #0B1F3A;">Acción</span>
+        <span style="font-size: 14.5px; line-height: 1.5; color: #62676F;">Se decide, se responde y queda hecho.</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="width: 120px; height: 1px; background: #D6A13C;"></span>
+      <span style="font-size: 11.5px; color: #62676F;">Ocho piezas dispersas → un registro claro.</span>
+    </div>
+  </section>
+
+  <section style="background: #F1ECE3; border-top: 1px solid #E6DED2; padding: 36px 20px 40px;">
+    <div style="display: flex; flex-direction: column; gap: 11px; margin-bottom: 20px;">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Situaciones que podemos resolver</span>
+      <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.14; letter-spacing: -0.016em; color: #0B1F3A;">Problemas cotidianos que frenan el trabajo</h2>
+    </div>
+    <ul style="display: flex; flex-direction: column;">
+      <li style="display: flex; align-items: center; gap: 16px; min-height: 78px; padding: 18px 0; border-top: 1px solid #C9BFAE;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215; align-self: flex-start; padding-top: 4px;">01</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M4.5 6.2 12 4l2 7.6" stroke="#2F5578" stroke-width="1.2" stroke-linejoin="round" /><rect x="8.5" y="7.5" width="11" height="14" rx="1.4" stroke="#2F5578" stroke-width="1.2" /><line x1="11.4" y1="12" x2="16.6" y2="12" stroke="#E8A72C" stroke-width="1.4" stroke-linecap="round" /><line x1="11.4" y1="16" x2="15" y2="16" stroke="#E8A72C" stroke-width="1.4" stroke-linecap="round" opacity="0.5" /></svg>
+        <span style="font-size: 16px; line-height: 1.38; color: #10233F;">Información desordenada</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 16px; min-height: 78px; padding: 18px 0; border-top: 1px solid #DDD4C6;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215; align-self: flex-start; padding-top: 4px;">02</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M5 10.5A8 8 0 0 1 20.4 9" stroke="#2F5578" stroke-width="1.2" stroke-linecap="round" /><path d="M21 15.5A8 8 0 0 1 5.6 17" stroke="#2F5578" stroke-width="1.2" stroke-linecap="round" /><path d="M17.6 8.4 20.8 9l-.7 3.2" stroke="#E8A72C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 17.6 5.2 17l.7-3.2" stroke="#E8A72C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span style="font-size: 16px; line-height: 1.38; color: #10233F;">Tareas que consumen tiempo</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 16px; min-height: 78px; padding: 18px 0; border-top: 1px solid #DDD4C6;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215; align-self: flex-start; padding-top: 4px;">03</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 20c4.5 0 3-6 7.5-6s3.2-8 8.5-8" stroke="#2F5578" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 3.4" /><circle cx="4" cy="20" r="1.8" stroke="#2F5578" stroke-width="1.2" /><circle cx="20.4" cy="6" r="1.8" stroke="#E8A72C" stroke-width="1.4" /></svg>
+        <span style="font-size: 16px; line-height: 1.38; color: #10233F;">Procesos difíciles de seguir</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 16px; min-height: 78px; padding: 18px 0; border-top: 1px solid #DDD4C6;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215; align-self: flex-start; padding-top: 4px;">04</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><rect x="4" y="3.5" width="16" height="18" rx="1.6" stroke="#2F5578" stroke-width="1.2" /><path d="M7.6 9.2 9 10.6l2.6-2.6" stroke="#E8A72C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /><line x1="13.6" y1="9.4" x2="16.6" y2="9.4" stroke="#2F5578" stroke-width="1.2" stroke-linecap="round" /><line x1="7.6" y1="15.4" x2="16.6" y2="15.4" stroke="#2F5578" stroke-width="1.2" stroke-linecap="round" opacity="0.45" /></svg>
+        <span style="font-size: 16px; line-height: 1.38; color: #10233F;">Falta de seguimiento</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 16px; min-height: 78px; padding: 18px 0; border-top: 1px solid #DDD4C6;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215; align-self: flex-start; padding-top: 4px;">05</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M10.6 8.4 8.2 6a3.7 3.7 0 0 0-5.2 5.2l2.4 2.4" stroke="#2F5578" stroke-width="1.2" stroke-linecap="round" /><path d="M13.4 15.6 15.8 18a3.7 3.7 0 0 0 5.2-5.2l-2.4-2.4" stroke="#2F5578" stroke-width="1.2" stroke-linecap="round" /><line x1="10.4" y1="13.6" x2="13.6" y2="10.4" stroke="#E8A72C" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 3" /></svg>
+        <span style="font-size: 16px; line-height: 1.38; color: #10233F;">Herramientas desconectadas</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 16px; min-height: 78px; padding: 18px 0; border-top: 1px solid #DDD4C6; border-bottom: 1px solid #DDD4C6;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215; align-self: flex-start; padding-top: 4px;">06</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><rect x="2.8" y="4.6" width="18.4" height="15" rx="1.8" stroke="#2F5578" stroke-width="1.2" /><line x1="2.8" y1="9.2" x2="21.2" y2="9.2" stroke="#2F5578" stroke-width="1.2" /><circle cx="6.2" cy="6.9" r="0.9" fill="#E8A72C" /><line x1="7" y1="13.4" x2="14" y2="13.4" stroke="#E8A72C" stroke-width="1.4" stroke-linecap="round" /></svg>
+        <span style="font-size: 16px; line-height: 1.38; color: #10233F;">Web o herramienta específica</span>
+      </li>
+    </ul>
+  </section>
+
+  <section style="background: #FFFFFF; padding: 38px 20px 42px; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 11px;">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Ejemplo de implementación</span>
+      <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 29px; line-height: 1.12; letter-spacing: -0.018em; color: #0B1F3A;">Del desorden a la claridad</h2>
+      <p style="font-size: 15px; line-height: 1.6; color: #4E5865;">Una necesidad concreta puede comenzar con información dispersa, seguimiento manual o falta de coordinación. Organizamos la situación y construimos una respuesta práctica.</p>
+    </div>
+
+    <div style="display: flex; gap: 16px;">
+      <div style="display: flex; flex-direction: column; align-items: center; padding-top: 6px; flex-shrink: 0;">
+        <span style="width: 9px; height: 9px; border-radius: 999px; border: 1px solid #B4603A;"></span>
+        <span style="width: 1px; flex: 1; background: #D6A13C;"></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 13px; flex: 1;">
+        <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: #E4DED4;">
+          <img src="assets/images/home/caso-01-situacion.png" alt="Mesa de trabajo con papeles y libretas dispersas." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 54%; filter: saturate(0.72) contrast(1.04);" />
+          <span style="position: absolute; inset: 0; background: rgba(180,96,58,0.10); mix-blend-mode: multiply;"></span>
+          <span style="position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #B4603A;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px;">
+          <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8F4526;">01</span>
+          <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1.2; color: #0B1F3A;">Situación inicial</h3>
+          <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Información dispersa, seguimiento manual y poco tiempo para priorizar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; margin-top: -20px;">
+      <div style="display: flex; flex-direction: column; align-items: center; padding-top: 6px; flex-shrink: 0;">
+        <span style="width: 9px; height: 9px; border-radius: 999px; border: 1px solid #3D6690;"></span>
+        <span style="width: 1px; flex: 1; background: #D6A13C;"></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 13px; flex: 1;">
+        <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: #DCE3EB;">
+          <img src="assets/images/home/caso-02-intervencion.png" alt="Persona escribiendo en una libreta junto al portátil." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 58% 50%; filter: saturate(0.86);" />
+          <span style="position: absolute; inset: 0; background: rgba(61,102,144,0.09); mix-blend-mode: multiply;"></span>
+          <span style="position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #3D6690;"></span>
+          <span style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px;">
+            <span style="display: block; height: 1px; background: rgba(247,243,236,0.9);"></span>
+            <span style="display: block; height: 1px; width: 72%; background: rgba(247,243,236,0.7);"></span>
+            <span style="display: block; height: 1px; width: 46%; background: rgba(247,243,236,0.5);"></span>
+          </span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px;">
+          <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #2F5578;">02</span>
+          <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.2; color: #0B1F3A;">Nuestra intervención</h3>
+          <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Diseñamos una solución simple para capturar, organizar y centralizar la información clave.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; margin-top: -20px;">
+      <div style="display: flex; flex-direction: column; align-items: center; padding-top: 6px; flex-shrink: 0;">
+        <span style="width: 9px; height: 9px; border-radius: 999px; background: #1C5A50;"></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 13px; flex: 1;">
+        <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: #DDE7E3; border: 1px dashed #A8C0B8; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; gap: 6px; box-shadow: 0 20px 44px -24px rgba(11,31,58,0.35);">
+          <span style="position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #1C5A50;"></span>
+          <span style="font-size: 9.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #1C5A50;">caso-03-mejora-v2-mobile.png</span>
+          <span style="font-size: 11.5px; line-height: 1.45; color: #3E5B54;">Persona distinta a la del Hero o manos sin rostro dominante. Mesa más despejada, menos papeles, información accesible, mayor luminosidad. Continuidad material con 01 y 02. Sin celebración ni dashboard dominante. 4:3.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #1C5A50;">03</span>
+          <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2; color: #0B1F3A;">Mejora obtenida</h3>
+          <p style="font-size: 14.5px; line-height: 1.55; color: #4E5865;">Más claridad para decidir, menos tiempo buscando información y mejor coordinación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #F7F3EC; border-top: 1px solid #E6DED2; padding: 36px 20px 40px; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Cómo trabajamos</span>
+      <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.14; letter-spacing: -0.016em; color: #0B1F3A;">Un proceso simple y enfocado</h2>
+      <span style="font-size: 12px; color: #62676F;">Paso 02 de 4</span>
+    </div>
+    <div style="display: flex; flex-direction: column;">
+      <div style="display: flex; gap: 18px;">
+        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+          <span style="width: 56px; height: 56px; border-radius: 999px; background: #E7EEF5; border: 1px solid #3D6690; display: flex; align-items: center; justify-content: center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7.4" stroke="#2F5578" stroke-width="1.5" /><line x1="16.4" y1="16.4" x2="21" y2="21" stroke="#2F5578" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </span>
+          <span style="width: 2px; flex: 1; background: #E8A72C; min-height: 24px;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 24px; flex: 1;">
+          <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #2F5578;">01</span>
+          <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Entendemos</h3>
+          <p style="font-size: 14px; line-height: 1.5; color: #62676F;">Escuchamos tu necesidad y comprendemos cómo funciona hoy tu operación.</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 18px;">
+        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+          <span style="width: 56px; height: 56px; border-radius: 999px; background: #FBEDD3; border: 1px solid #E8A72C; display: flex; align-items: center; justify-content: center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="4" y1="19" x2="20" y2="19" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /><line x1="7.5" y1="19" x2="7.5" y2="12" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /><line x1="12" y1="19" x2="12" y2="7.5" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /><line x1="16.5" y1="19" x2="16.5" y2="14" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </span>
+          <span style="width: 2px; flex: 1; background: #DDD4C6; min-height: 24px;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 24px; flex: 1;">
+          <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215;">02</span>
+          <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Analizamos</h3>
+          <p style="font-size: 14px; line-height: 1.5; color: #4E5865;">Identificamos qué está causando fricción y dónde existen oportunidades de mejora.</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 18px;">
+        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+          <span style="width: 56px; height: 56px; border-radius: 999px; border: 1px solid #DDD4C6; display: flex; align-items: center; justify-content: center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18.5 6 12l8.6-8.6a2.2 2.2 0 0 1 3.1 3.1L9.1 15 4 18.5Z" stroke="#8B95A2" stroke-width="1.5" stroke-linejoin="round" /></svg>
+          </span>
+          <span style="width: 2px; flex: 1; background: #DDD4C6; min-height: 24px;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 24px; flex: 1;">
+          <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #62676F;">03</span>
+          <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Diseñamos</h3>
+          <p style="font-size: 14px; line-height: 1.5; color: #62676F;">Proponemos una solución adecuada, proporcional y adaptada a tu realidad.</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 18px;">
+        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+          <span style="width: 56px; height: 56px; border-radius: 999px; border: 1px solid #DDD4C6; display: flex; align-items: center; justify-content: center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 15.5 8 11l3.4 3.4L20 6" stroke="#8B95A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.6 6H20v4.4" stroke="#8B95A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; flex: 1;">
+          <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #62676F;">04</span>
+          <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Implementamos y mejoramos</h3>
+          <p style="font-size: 14px; line-height: 1.5; color: #62676F;">Ponemos la solución en marcha, la probamos y ajustamos para obtener resultados sostenibles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #E7EEF5; padding: 38px 20px 42px; display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 11px;">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Una solución a tu medida</span>
+      <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 29px; line-height: 1.12; letter-spacing: -0.018em; color: #0B1F3A;">La solución correcta no siempre es <span style="font-style: italic; font-weight: 400;">la más grande.</span></h2>
+      <p style="font-size: 15px; line-height: 1.6; color: #4E5865;">A veces basta con corregir un flujo, organizar información o mejorar una página. Otras necesidades requieren automatización, integración o una solución personalizada. Definimos el nivel adecuado sin agregar complejidad innecesaria.</p>
+    </div>
+    <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #62676F;">Lo disponible</span>
+    <div style="padding: 26px 20px 20px; background: #FFFFFF; border-radius: 8px;">
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 44px); gap: 10px;">
+        <div style="position: relative; grid-column: span 2; grid-row: span 2; margin: -8px; padding: 8px; border: 1px solid #E8A72C; border-radius: 4px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px;">
+          <span style="position: absolute; left: 9px; top: -8px; background: #FFFFFF; padding: 0 6px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Lo necesario</span>
+          <span style="border-radius: 3px; background: #0B1F3A;"></span>
+          <span style="border-radius: 3px; background: #0B1F3A;"></span>
+          <span style="border-radius: 3px; background: #0B1F3A;"></span>
+          <span style="border-radius: 3px; background: #0B1F3A;"></span>
+        </div>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+        <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="width: 40px; height: 1px; background: #E8A72C;"></span>
+      <span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">La solución adecuada</span>
+    </div>
+  </section>
+
+  <section style="position: relative; overflow: hidden; background: #0B1F3A; padding: 42px 20px 46px;">
+    <div aria-hidden="true" style="position: absolute; right: -30%; top: -10%; width: 78%; height: 120%; background: #071730; border-radius: 999px 0 0 999px;"></div>
+    <svg viewBox="0 0 520 420" fill="none" aria-hidden="true" style="position: absolute; right: -60px; top: 0; height: 100%; width: auto; opacity: 0.5;">
+      <path d="M520 6C330 66 214 190 236 414" stroke="#D6A13C" stroke-width="1.6" opacity="0.5" />
+      <path d="M520 92C382 140 300 234 316 414" stroke="#D6A13C" stroke-width="1.3" opacity="0.34" />
+    </svg>
+    <span aria-hidden="true" style="position: absolute; right: 22%; top: 15%; width: 8px; height: 8px; border-radius: 999px; background: #E8A72C;"></span>
+    <span aria-hidden="true" style="position: absolute; right: 20.4%; top: 13.4%; width: 24px; height: 24px; border-radius: 999px; border: 1px solid rgba(232,167,44,0.42);"></span>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 17px;">
+      <span style="width: 56px; height: 2px; background: #E8A72C;"></span>
+      <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.018em; color: #F7F3EC;">Cuéntanos qué está dificultando tu trabajo.</h2>
+      <p style="font-size: 15.5px; line-height: 1.62; color: rgba(247,243,236,0.86);">No necesitas llegar con la solución definida. Podemos ayudarte a entender el problema y encontrar el siguiente paso.</p>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+        <a href="#m" style="display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 15px 24px; border-radius: 8px; background: #E8A72C; color: #3A2704; font-size: 15.5px; font-weight: 600; box-shadow: 0 16px 34px -20px rgba(232,167,44,0.7);">Háblanos de tu necesidad</a>
+        <a href="#m" style="display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 15px 24px; border-radius: 8px; background: transparent; border: 1px solid rgba(247,243,236,0.52); color: #F7F3EC; font-size: 15.5px; font-weight: 500;">Conocer cómo trabajamos</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #F1ECE3; border-top: 2px solid #E8A72C; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 24px;">
+    <img src="assets/logo-horizontal.png" alt="HCS Logic" style="height: 44px; width: auto; display: block;" />
+    <p style="font-size: 14px; line-height: 1.6; color: #4E5865;">Soluciones adaptadas a tu realidad, no al revés.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div style="display: flex; flex-direction: column; gap: 11px;">
+        <h3 style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Navegación</h3>
+        <a href="#m" style="font-size: 14px; color: #183452; padding: 3px 0;">Soluciones</a>
+        <a href="#m" style="font-size: 14px; color: #183452; padding: 3px 0;">Cómo trabajamos</a>
+        <a href="#m" style="font-size: 14px; color: #183452; padding: 3px 0;">Proyectos</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 11px;">
+        <h3 style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Contacto</h3>
+        <a href="#m" style="font-size: 14px; color: #183452; padding: 3px 0;">Diagnóstico y contacto</a>
+        <a href="mailto:hilcarr@gmail.com" style="font-size: 14px; color: #183452; padding: 3px 0;">hilcarr@gmail.com</a>
+      </div>
+    </div>
+    <div style="padding-top: 14px; border-top: 1px solid #E6DED2;">
+      <p style="font-size: 12.5px; color: #62676F;">© 2026 HCS Logic</p>
+    </div>
+  </footer>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}"></script>
+</body>
+</html>

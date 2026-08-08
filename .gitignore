@@ -1,0 +1,54 @@
+# Dependencias y build (Astro/Node)
+node_modules/
+dist/
+.astro/
+.output/
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Entorno y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credential*
+*secret*
+
+# Configuracion MCP local
+.mcp.json
+.claude/settings.local.json
+
+# Artefactos temporales de Playwright
+.playwright-mcp/
+playwright-report/
+test-results/
+
+# Capturas de revision ad hoc (no documentacion deliberada)
+/*.png
+/*.jpg
+/*.jpeg
+/screenshots/
+06-claude-code/review-screenshots/
+05-claude-design/screenshots/
+
+# Backup / snapshot fuera de control de versiones
+/HCS Logic -Commercial Website - Clean Rebuild.zip
+
+# Biblioteca visual: material de inbox sin procesar
+03-brand-assets/home-visual-library/00-inbox/
+
+# Biblioteca visual: pools curados pero no promovidos a produccion/Home
+# (los 174 assets fueron revisados y seleccionados en las 11 etapas de
+# curacion; siguen en disco local. Solo salen del repo git por peso.
+# Los promovidos a produccion viven en 07-selected-for-home/, que si se versiona)
+03-brand-assets/home-visual-library/01-scenes-problem/
+03-brand-assets/home-visual-library/02-scenes-transformation/
+03-brand-assets/home-visual-library/03-objects/
+03-brand-assets/home-visual-library/04-icons/
+03-brand-assets/home-visual-library/05-photos/
+03-brand-assets/home-visual-library/05-scenes/
+03-brand-assets/home-visual-library/06-motion-assets/

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HCS Logic | Consultoría de Soluciones Reales</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: EB Garamond & Hanken Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#0a192f", /* Navy profundo */
+                        "on-tertiary-container": "#848480",
+                        "tertiary": "#000000",
+                        "surface-tint": "#515f78",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-primary-fixed": "#0a192f",
+                        "inverse-surface": "#303030",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#d4af37", /* Dorado suave */
+                        "outline-variant": "#e5e5e5",
+                        "primary": "#0a192f",
+                        "secondary-fixed": "#f4d068",
+                        "surface-container": "#fbf9f8",
+                        "on-background": "#1b1c1c",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#e0e7ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#44474d",
+                        "on-secondary-fixed": "#261900",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#fbf9f8", /* Marfil cálido */
+                        "tertiary-fixed": "#e4e2dd",
+                        "on-secondary-container": "#5a4315",
+                        "secondary-container": "#f8e1a1",
+                        "inverse-primary": "#b9c7e4",
+                        "tertiary-container": "#1b1c19",
+                        "on-surface": "#1b1c1c",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "surface-container-low": "#fbf9f8",
+                        "outline": "#d1d5db",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface-variant": "#f4f1ee",
+                        "surface": "#fbf9f8",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#d6e3ff",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "surface-bright": "#ffffff",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "surface-dim": "#dbd9d9",
+                        "surface-container-high": "#f4f1ee",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#39475f",
+                        "secondary": "#d4af37" /* Dorado suave */
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem",
+                        "2xl": "1rem"
+                    },
+                    "spacing": {
+                        "gutter": "32px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["EB Garamond", "serif"],
+                        "body-md": ["Hanken Grotesk", "sans-serif"],
+                        "display-lg-mobile": ["EB Garamond", "serif"],
+                        "headline-md": ["EB Garamond", "serif"],
+                        "label-caps": ["Hanken Grotesk", "sans-serif"],
+                        "display-lg": ["EB Garamond", "serif"],
+                        "body-lg": ["Hanken Grotesk", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "500", "letterSpacing": "-0.01em" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600", "textTransform": "uppercase" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .editorial-shadow {
+            box-shadow: 0 10px 40px -10px rgba(10, 25, 47, 0.08);
+        }
+        .editorial-shadow-sm {
+            box-shadow: 0 4px 12px -2px rgba(10, 25, 47, 0.05);
+        }
+        .gold-pill {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #b38b1d;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+        }
+        .soft-transition {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background antialiased overflow-x-hidden bg-background">
+<!-- 1. Header -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background/95 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<img alt="HCS LOGIC" class="w-auto h-8 md:h-10" src="https://lh3.googleusercontent.com/aida/AP1WRLtMhWywFu_lpXJfo31PyxbK8itX47ZzrupqfF7MvnRBD6Xwv1qw-emMZhHk4KajD6i_D8fk-h63KXFvFgQfXtmIkDlHcRi5pCJdY2ZXxBhn0aDlvsGY8lb13ZqP3Ilhrk-7jv0zjaCiuCAR35MGCdyV4ODrxAgPPWxfKSDb7odeQmCPS0X_vcEmyPsPH9OGk_S26NC-8d2XXUFZWg87nv0hxmCSlH-WZrPxAiZ5CwIfHF7QKLov1nL2hw"/>
+</div>
+<nav class="hidden md:flex gap-10">
+<a class="font-label-caps text-label-caps text-primary relative nav-link-active hover:text-secondary soft-transition" href="#">Soluciones</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary soft-transition" href="#">Cómo trabajamos</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary soft-transition" href="#">Casos</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary soft-transition" href="#">Nosotros</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary soft-transition" href="#">Recursos</a>
+</nav>
+<button class="bg-primary-container text-white px-8 py-3 rounded-full font-label-caps text-label-caps hover:bg-black soft-transition transform active:scale-95">
+            Hablemos
+        </button>
+</div>
+</header>
+<main class="mt-24 md:mt-32">
+<!-- 2. Hero -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20">
+<div class="grid md:grid-cols-2 gap-12 md:gap-gutter items-center">
+<div class="max-w-xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-primary-container mb-8 leading-tight">
+                    Resolvemos problemas reales. Construimos soluciones que hacen avanzar tu negocio.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed max-w-md">
+                    Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras puntuales hasta sistemas personalizados.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-container text-white px-8 py-4 rounded-full font-label-caps text-label-caps hover:bg-black soft-transition text-center">
+                        Cuéntanos qué necesitas mejorar
+                    </button>
+<button class="border border-outline text-primary-container px-8 py-4 rounded-full font-label-caps text-label-caps hover:border-primary-container soft-transition text-center bg-white/50 backdrop-blur-sm">
+                        Explorar soluciones
+                    </button>
+</div>
+</div>
+<div class="relative h-[500px] md:h-[650px] w-full">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-[90%] md:w-[85%] h-full z-0 rounded-2xl overflow-hidden editorial-shadow">
+<img alt="Colaboración profesional" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsJAGH0Dz634PBUpYW08DoWVXUVhDpocEdJr1xkRrxOmcmksBCSsbEiqRwf3tujvFuE8HWPZ6hJ5MpBf1ZNHbuQ3L2dYseJE1PyvUwlyylucFh69bfyRiL8yTjiuVmxzXyTfbvZt1-cfIyukTWtkGX82AWpymK4kkywQz4Rs_aMCTDk72kWZA_w_6uNIEcDn81pxPULSvyEIUyDLdz42VFjgHZCrlOgdrk7i4gP90HPbMWWI-aa9II_HBw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/20 to-transparent"></div>
+</div>
+<!-- Floating Cards Asimétricas -->
+<div class="absolute top-16 left-0 bg-white/95 backdrop-blur-md p-5 rounded-xl editorial-shadow-sm z-10 w-64">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-xl">language</span>
+</div>
+<div>
+<h4 class="font-label-caps text-primary text-[11px] mb-1">Presencia Digital</h4>
+<p class="text-xs text-on-surface-variant">Páginas web claras</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-32 -left-4 bg-primary-container text-white p-5 rounded-xl editorial-shadow-sm z-20 w-72">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-xl">bolt</span>
+</div>
+<div>
+<h4 class="font-label-caps text-white text-[11px] mb-1">Automatización</h4>
+<p class="text-xs text-on-primary-container">Menos trabajo repetitivo</p>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="h-1.5 flex-1 bg-white/20 rounded-full overflow-hidden"><div class="h-full w-2/3 bg-secondary-fixed rounded-full"></div></div>
+</div>
+</div>
+<div class="absolute bottom-8 right-8 bg-white/95 backdrop-blur-md p-5 rounded-xl editorial-shadow-sm z-10 w-60">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">architecture</span>
+</div>
+<div>
+<h4 class="font-label-caps text-primary text-[11px] mb-1">Herramientas a medida</h4>
+<p class="text-xs text-on-surface-variant">Soluciones específicas</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Beneficios rápidos -->
+<section class="py-12 md:py-20 mt-12 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-gutter">
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<span class="material-symbols-outlined text-secondary text-3xl mb-4 font-light">visibility</span>
+<h3 class="font-label-caps text-primary mb-2">Más claridad</h3>
+<p class="text-sm text-on-surface-variant max-w-[200px]">Visibilidad total de tu operación.</p>
+</div>
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<span class="material-symbols-outlined text-secondary text-3xl mb-4 font-light">history</span>
+<h3 class="font-label-caps text-primary mb-2">Menos trabajo repetitivo</h3>
+<p class="text-sm text-on-surface-variant max-w-[200px]">Libera tiempo para lo que importa.</p>
+</div>
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<span class="material-symbols-outlined text-secondary text-3xl mb-4 font-light">groups</span>
+<h3 class="font-label-caps text-primary mb-2">Mejor coordinación</h3>
+<p class="text-sm text-on-surface-variant max-w-[200px]">Tu equipo alineado y eficiente.</p>
+</div>
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<span class="material-symbols-outlined text-secondary text-3xl mb-4 font-light">check_circle</span>
+<h3 class="font-label-caps text-primary mb-2">Soluciones adecuadas</h3>
+<p class="text-sm text-on-surface-variant max-w-[200px]">Escalables y proporcionales.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Soluciones para cada necesidad -->
+<section class="py-24 md:py-32 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 md:mb-24">
+<span class="font-label-caps text-secondary tracking-widest block mb-4">Soluciones</span>
+<h2 class="font-headline-md text-primary-container">Soluciones para cada necesidad</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Row 1: 2 Cards (Larger) -->
+<div class="md:col-span-7 bg-white p-10 md:p-14 rounded-2xl flex flex-col justify-between hover:editorial-shadow soft-transition relative overflow-hidden group border border-outline-variant/50">
+<div class="absolute top-6 left-6 md:top-8 md:left-8 gold-pill px-4 py-1.5 rounded-full text-[10px] font-label-caps whitespace-nowrap z-10">PUNTO DE PARTIDA FRECUENTE</div>
+<div class="mt-12 mb-8 text-secondary transform group-hover:-translate-y-2 soft-transition">
+<span class="material-symbols-outlined text-5xl font-light">edit_note</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-primary mb-4">1. Mejoras puntuales</h3>
+<p class="text-body-md text-on-surface-variant leading-relaxed max-w-md">Optimizamos flujos y organizamos información clave para generar impacto rápido y claridad inmediata en tu día a día.</p>
+</div>
+</div>
+<div class="md:col-span-5 bg-primary-container text-white p-10 md:p-14 rounded-2xl flex flex-col justify-between hover:editorial-shadow soft-transition group">
+<div class="mb-8 text-secondary-fixed transform group-hover:-translate-y-2 soft-transition">
+<span class="material-symbols-outlined text-5xl font-light">architecture</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-white mb-4">5. Sistemas a medida</h3>
+<p class="text-body-md text-on-primary-container leading-relaxed">Herramientas adaptadas a tu operación específica. Construimos lo que necesitas cuando las soluciones estándar no son suficientes.</p>
+</div>
+</div>
+<!-- Row 2: 3 Cards (Regular) -->
+<div class="md:col-span-4 bg-white p-10 rounded-2xl flex flex-col hover:editorial-shadow soft-transition group border border-outline-variant/50">
+<div class="mb-6 text-primary transform group-hover:-translate-y-1 soft-transition">
+<span class="material-symbols-outlined text-4xl font-light">language</span>
+</div>
+<h3 class="font-label-caps text-primary mb-3">2. Páginas web</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Sitios profesionales enfocados en comunicar y convertir.</p>
+</div>
+<div class="md:col-span-4 bg-white p-10 rounded-2xl flex flex-col hover:editorial-shadow soft-transition group border border-outline-variant/50">
+<div class="mb-6 text-primary transform group-hover:-translate-y-1 soft-transition">
+<span class="material-symbols-outlined text-4xl font-light">bolt</span>
+</div>
+<h3 class="font-label-caps text-primary mb-3">3. Automatizaciones</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Eliminamos tareas repetitivas con flujos prácticos.</p>
+</div>
+<div class="md:col-span-4 bg-white p-10 rounded-2xl flex flex-col hover:editorial-shadow soft-transition group border border-outline-variant/50">
+<div class="mb-6 text-primary transform group-hover:-translate-y-1 soft-transition">
+<span class="material-symbols-outlined text-4xl font-light">link</span>
+</div>
+<h3 class="font-label-caps text-primary mb-3">4. Integraciones</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Conectamos tus herramientas para que todo fluya.</p>
+</div>
+</div>
+</section>
+<!-- 5. Pausa Editorial (Navy) -->
+<section class="bg-primary-container text-white py-0 overflow-hidden">
+<div class="grid md:grid-cols-[52%_48%] items-stretch min-h-[500px] md:min-h-[600px]">
+<div class="py-20 md:py-32 px-margin-mobile md:px-margin-desktop md:pl-[max(64px,calc((100vw-1280px)/2+64px))] flex flex-col justify-center">
+<h2 class="font-display-lg-mobile md:font-display-lg mb-8 leading-tight text-white max-w-2xl">
+                    No necesitas saber qué herramienta usar. Solo necesitas saber qué quieres mejorar.
+                </h2>
+<p class="font-body-lg text-on-primary-container mb-10 max-w-md leading-relaxed">
+                    Nosotros ayudamos a convertir esa necesidad en una solución clara, útil y proporcional.
+                </p>
+<p class="font-headline-sm text-secondary italic">Acompañamos el proceso de principio a fin.</p>
+</div>
+<div class="relative min-h-[400px] md:min-h-full">
+<img alt="Conversación profesional natural" class="absolute inset-0 w-full h-full object-cover object-center opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsJAGH0Dz634PBUpYW08DoWVXUVhDpocEdJr1xkRrxOmcmksBCSsbEiqRwf3tujvFuE8HWPZ6hJ5MpBf1ZNHbuQ3L2dYseJE1PyvUwlyylucFh69bfyRiL8yTjiuVmxzXyTfbvZt1-cfIyukTWtkGX82AWpymK4kkywQz4Rs_aMCTDk72kWZA_w_6uNIEcDn81pxPULSvyEIUyDLdz42VFjgHZCrlOgdrk7i4gP90HPbMWWI-aa9II_HBw"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container via-primary-container/40 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- 6. Situaciones que podemos resolver -->
+<section class="py-24 md:py-32 bg-surface-container">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 md:mb-20">
+<span class="font-label-caps text-secondary tracking-widest block mb-4">CONTEXTO</span>
+<h2 class="font-headline-md text-primary-container">Situaciones que podemos resolver</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-12">
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 editorial-shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl font-light">description</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-snug">Información desordenada</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 editorial-shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl font-light">sync_problem</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-snug">Tareas que consumen tiempo</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 editorial-shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl font-light">schema</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-snug">Procesos difíciles de seguir</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 editorial-shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl font-light">assignment_late</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-snug">Falta de seguimiento</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 editorial-shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl font-light">link_off</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-snug">Herramientas desconectadas</p>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 editorial-shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl font-light">language</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-snug">Web o herramienta específica</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Caso destacado -->
+<section class="py-24 md:py-32 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+<div class="lg:w-[35%]">
+<div class="sticky top-32">
+<span class="font-label-caps text-secondary tracking-widest block mb-6">Ejemplo de implementación</span>
+<h2 class="font-headline-md text-primary-container mb-8">Del desorden a la claridad</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed text-lg">
+                        Gestionar trabajos en hojas dispersas causaba pérdida de datos. Implementamos una centralización que devolvió el control.
+                    </p>
+</div>
+</div>
+<div class="lg:w-[65%] grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="flex flex-col group">
+<div class="aspect-[4/3] bg-surface-variant overflow-hidden rounded-xl mb-6 editorial-shadow-sm">
+<img alt="Estado inicial" class="w-full h-full object-cover grayscale group-hover:grayscale-0 soft-transition duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLsJAGH0Dz634PBUpYW08DoWVXUVhDpocEdJr1xkRrxOmcmksBCSsbEiqRwf3tujvFuE8HWPZ6hJ5MpBf1ZNHbuQ3L2dYseJE1PyvUwlyylucFh69bfyRiL8yTjiuVmxzXyTfbvZt1-cfIyukTWtkGX82AWpymK4kkywQz4Rs_aMCTDk72kWZA_w_6uNIEcDn81pxPULSvyEIUyDLdz42VFjgHZCrlOgdrk7i4gP90HPbMWWI-aa9II_HBw"/>
+</div>
+<div class="flex gap-4">
+<span class="font-headline-sm text-secondary">01</span>
+<div>
+<h4 class="font-label-caps text-primary mb-2">Situación inicial</h4>
+<p class="text-sm text-on-surface-variant">Datos dispersos y manuales.</p>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col group">
+<div class="aspect-[4/3] bg-surface-variant overflow-hidden rounded-xl mb-6 editorial-shadow-sm">
+<img alt="Intervención" class="w-full h-full object-cover group-hover:scale-105 soft-transition duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLsJAGH0Dz634PBUpYW08DoWVXUVhDpocEdJr1xkRrxOmcmksBCSsbEiqRwf3tujvFuE8HWPZ6hJ5MpBf1ZNHbuQ3L2dYseJE1PyvUwlyylucFh69bfyRiL8yTjiuVmxzXyTfbvZt1-cfIyukTWtkGX82AWpymK4kkywQz4Rs_aMCTDk72kWZA_w_6uNIEcDn81pxPULSvyEIUyDLdz42VFjgHZCrlOgdrk7i4gP90HPbMWWI-aa9II_HBw"/>
+</div>
+<div class="flex gap-4">
+<span class="font-headline-sm text-secondary">02</span>
+<div>
+<h4 class="font-label-caps text-primary mb-2">Intervención</h4>
+<p class="text-sm text-on-surface-variant">Centralización de procesos.</p>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col group">
+<div class="aspect-[4/3] bg-surface-variant overflow-hidden rounded-xl mb-6 editorial-shadow-sm">
+<img alt="Resultado" class="w-full h-full object-cover group-hover:scale-105 soft-transition duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLsJAGH0Dz634PBUpYW08DoWVXUVhDpocEdJr1xkRrxOmcmksBCSsbEiqRwf3tujvFuE8HWPZ6hJ5MpBf1ZNHbuQ3L2dYseJE1PyvUwlyylucFh69bfyRiL8yTjiuVmxzXyTfbvZt1-cfIyukTWtkGX82AWpymK4kkywQz4Rs_aMCTDk72kWZA_w_6uNIEcDn81pxPULSvyEIUyDLdz42VFjgHZCrlOgdrk7i4gP90HPbMWWI-aa9II_HBw"/>
+</div>
+<div class="flex gap-4">
+<span class="font-headline-sm text-secondary">03</span>
+<div>
+<h4 class="font-label-caps text-primary mb-2">Mejora obtenida</h4>
+<p class="text-sm text-on-surface-variant">Claridad total y coordinación.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Cómo trabajamos -->
+<section class="py-24 md:py-32 bg-white">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-20 md:mb-28">
+<span class="font-label-caps text-secondary tracking-widest block mb-4">Nuestro Método</span>
+<h2 class="font-headline-md text-primary-container">Un proceso simple y enfocado</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-16 md:gap-8">
+<div class="flex flex-col items-center text-center px-4">
+<div class="w-12 h-12 mb-6 text-primary border border-outline-variant rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl font-light">chat_bubble</span>
+</div>
+<h4 class="font-label-caps text-primary mb-4">Entendemos</h4>
+<p class="text-sm text-on-surface-variant max-w-[220px] leading-relaxed">Escuchamos tu necesidad y tu forma de operar.</p>
+</div>
+<div class="flex flex-col items-center text-center px-4">
+<div class="w-12 h-12 mb-6 text-primary border border-outline-variant rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl font-light">manage_search</span>
+</div>
+<h4 class="font-label-caps text-primary mb-4">Analizamos</h4>
+<p class="text-sm text-on-surface-variant max-w-[220px] leading-relaxed">Identificamos los cuellos de botella reales.</p>
+</div>
+<div class="flex flex-col items-center text-center px-4">
+<div class="w-12 h-12 mb-6 text-primary border border-outline-variant rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl font-light">draw</span>
+</div>
+<h4 class="font-label-caps text-primary mb-4">Diseñamos</h4>
+<p class="text-sm text-on-surface-variant max-w-[220px] leading-relaxed">Proponemos la solución técnica adecuada.</p>
+</div>
+<div class="flex flex-col items-center text-center px-4">
+<div class="w-12 h-12 mb-6 text-primary border border-outline-variant rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl font-light">rocket_launch</span>
+</div>
+<h4 class="font-label-caps text-primary mb-4">Implementamos</h4>
+<p class="text-sm text-on-surface-variant max-w-[220px] leading-relaxed">Ponemos en marcha resultados y optimizamos.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. Flexibilidad -->
+<section class="py-24 md:py-32 bg-surface-container">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+<div class="order-2 md:order-1 relative rounded-2xl overflow-hidden editorial-shadow h-[400px] md:h-[600px]">
+<img alt="Ambiente de trabajo cálido" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsJAGH0Dz634PBUpYW08DoWVXUVhDpocEdJr1xkRrxOmcmksBCSsbEiqRwf3tujvFuE8HWPZ6hJ5MpBf1ZNHbuQ3L2dYseJE1PyvUwlyylucFh69bfyRiL8yTjiuVmxzXyTfbvZt1-cfIyukTWtkGX82AWpymK4kkywQz4Rs_aMCTDk72kWZA_w_6uNIEcDn81pxPULSvyEIUyDLdz42VFjgHZCrlOgdrk7i4gP90HPbMWWI-aa9II_HBw"/>
+</div>
+<div class="order-1 md:order-2">
+<span class="font-label-caps text-secondary tracking-widest block mb-8">Enfoque</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-primary-container mb-12 leading-tight">
+                        La solución correcta no siempre es la más grande.
+                    </h2>
+<div class="space-y-8">
+<p class="font-body-lg text-on-surface-variant leading-relaxed">
+                            Algunas necesidades se resuelven organizando mejor la información. Otras requieren una automatización compleja.
+                        </p>
+<p class="font-headline-sm text-primary-container italic border-l border-secondary pl-8 py-2">
+                            "Nuestro trabajo es encontrar el nivel adecuado de intervención y convertirlo en algo útil y sostenible."
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. CTA Final -->
+<section class="bg-primary-container text-white py-32 md:py-40">
+<div class="max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-display-lg-mobile md:font-display-lg mb-10 leading-tight">¿Cuéntanos qué está dificultando tu trabajo?</h2>
+<p class="font-body-lg text-on-primary-container mb-16 max-w-2xl mx-auto leading-relaxed">Estamos listos para analizar tu situación y proponer mejoras reales.</p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+<button class="bg-secondary text-primary-container px-10 py-4 rounded-full font-label-caps hover:bg-white soft-transition w-full sm:w-auto text-center">
+                    Háblanos de tu necesidad
+                </button>
+<button class="border border-white/30 text-white px-10 py-4 rounded-full font-label-caps hover:bg-white/10 soft-transition w-full sm:w-auto text-center">
+                    Conocer cómo trabajamos
+                </button>
+</div>
+</div>
+</section>
+</main>
+<!-- 11. Footer -->
+<footer class="bg-primary-container text-white pt-24 pb-12 border-t border-white/10">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-12 gap-12 md:gap-16 mb-20">
+<div class="col-span-2 md:col-span-4">
+<img alt="HCS LOGIC" class="h-8 md:h-10 w-auto brightness-0 invert mb-8" src="https://lh3.googleusercontent.com/aida/AP1WRLtMhWywFu_lpXJfo31PyxbK8itX47ZzrupqfF7MvnRBD6Xwv1qw-emMZhHk4KajD6i_D8fk-h63KXFvFgQfXtmIkDlHcRi5pCJdY2ZXxBhn0aDlvsGY8lb13ZqP3Ilhrk-7jv0zjaCiuCAR35MGCdyV4ODrxAgPPWxfKSDb7odeQmCPS0X_vcEmyPsPH9OGk_S26NC-8d2XXUFZWg87nv0hxmCSlH-WZrPxAiZ5CwIfHF7QKLov1nL2hw"/>
+<p class="font-body-md text-on-primary-container max-w-sm leading-relaxed text-sm">
+                    Consultoría de soluciones reales. Ayudamos a empresas a organizarse, trabajar mejor y avanzar con tecnología adaptada.
+                </p>
+</div>
+<div class="col-span-1 md:col-span-2">
+<h5 class="font-label-caps text-secondary/70 mb-6">Navegación</h5>
+<ul class="space-y-4 text-sm text-on-primary-container">
+<li><a class="hover:text-secondary soft-transition" href="#">Soluciones</a></li>
+<li><a class="hover:text-secondary soft-transition" href="#">Proceso</a></li>
+<li><a class="hover:text-secondary soft-transition" href="#">Nosotros</a></li>
+<li><a class="hover:text-secondary soft-transition" href="#">Recursos</a></li>
+</ul>
+</div>
+<div class="col-span-1 md:col-span-2">
+<h5 class="font-label-caps text-secondary/70 mb-6">Soluciones</h5>
+<ul class="space-y-4 text-sm text-on-primary-container">
+<li><a class="hover:text-secondary soft-transition" href="#">Automatizaciones</a></li>
+<li><a class="hover:text-secondary soft-transition" href="#">Webs &amp; Portales</a></li>
+<li><a class="hover:text-secondary soft-transition" href="#">Integraciones</a></li>
+<li><a class="hover:text-secondary soft-transition" href="#">Software a medida</a></li>
+</ul>
+</div>
+<div class="col-span-2 md:col-span-4 md:pl-12">
+<h5 class="font-label-caps text-secondary/70 mb-6">Contacto</h5>
+<p class="text-sm text-on-primary-container mb-2">¿Tienes un reto para nosotros?</p>
+<a class="text-xl md:text-2xl font-headline-sm hover:text-secondary soft-transition block mb-8" href="mailto:hola@hcslogic.com">hola@hcslogic.com</a>
+<div class="flex gap-6">
+<a class="text-on-primary-container hover:text-white soft-transition" href="#"><span class="material-symbols-outlined text-xl font-light">share</span></a>
+<a class="text-on-primary-container hover:text-white soft-transition" href="#"><span class="material-symbols-outlined text-xl font-light">link</span></a>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-wrap justify-center md:justify-start items-center gap-6 text-xs text-on-primary-container">
+<p>© 2024 HCS Logic. Todos los derechos reservados.</p>
+<a class="hover:text-white soft-transition" href="#">Privacidad</a>
+<a class="hover:text-white soft-transition" href="#">Términos</a>
+</div>
+<div>
+<span class="text-[10px] uppercase tracking-widest text-secondary/50 font-semibold">Hecho con claridad</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+</body></html>

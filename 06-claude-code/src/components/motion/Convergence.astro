@@ -1,0 +1,219 @@
+---
+// Convergencia v2.1 — Fase V2.1-E. Sustituye por completo al escenario de seis píldoras
+// de la Fase 5.5 (spec §7 + v2.1-responsive-decisions.md §6, reglas R6 1-9).
+//
+// Modelo: 8 piezas heterogéneas (Dispersión) → 6 filas normalizadas (Normalización) →
+// 3 columnas abiertas (Resultado). Tres estados EXCLUYENTES que se sustituyen en capas,
+// no cuatro fases acumulativas. Se retiran ResizeObserver + transform:scale() (regla 9),
+// el raíl dorado, las trayectorias offset-path y la lista de tres checks.
+//
+// Geometría: cada pieza declara --x/--y/--w/--rot en unidades del lienzo de referencia y
+// se posiciona en % de ese lienzo (fórmula aprobada en §6). Ningún valor mágico atado a
+// un ancho concreto, ningún recálculo en JS.
+//
+// Progressive enhancement: el HTML servido NO lleva data-conv-state. Sin JS el CSS base
+// muestra solo Resultado (regla 7); bajo html.js las tres capas esperan a opacidad 0 y el
+// script escribe el atributo. Así no hay parpadeo de Resultado antes de la secuencia —
+// única desviación respecto al brief §2.1, que proponía servir data-conv-state="resultado"
+// (con ese enfoque, el cambio a Dispersión al entrar en viewport se ve como un rebobinado).
+//
+// Cierre técnico V2.1-E: estilos y máquina de estados viven en convergence.css /
+// convergence-motion.ts (componente por encima de 800 líneas). Mismo DOM, mismo modelo de
+// estados, mismo comportamiento — solo cambia dónde vive el código.
+import './convergence.css';
+
+interface Props {
+  showControls?: boolean;
+  triggerOnView?: boolean;
+}
+
+const { showControls = false, triggerOnView = false } = Astro.props;
+
+// Iconos de origen — los seis de la Fase 5.5, reutilizados tal cual (brief §1.6).
+// La Nota incompleta no lleva icono y el Duplicado reutiliza el de correo (R-6).
+const icons = {
+  documento:
+    '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6" /><path d="M9 17h4" />',
+  correo: '<rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" />',
+  mensaje: '<path d="M20 12a7 7 0 0 1-7 7H8l-4 3v-5.5A7 7 0 0 1 11 5h2a7 7 0 0 1 7 7Z" />',
+  formulario:
+    '<rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8" /><path d="M8 12h8" /><path d="M8 16h4" />',
+  llamada:
+    '<path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" />',
+  hoja: '<rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /><path d="M9 9v11" /><path d="M3 15h18" />',
+};
+
+// Normalización — spec §7, tabla del estado intermedio. Copy literal, no se reinterpreta.
+const rows = [
+  { origen: 'documento', quien: 'Comercial Vega', cuando: '12 mar', pide: 'Presupuesto revisado', estado: 'Completo', tono: 'ok' },
+  { origen: 'correo', quien: 'Pedido 4471', cuando: '12 mar', pide: 'Confirmar envío', estado: 'Duplicado fusionado', tono: 'friccion' },
+  { origen: 'mensaje', quien: 'Taller Ríos', cuando: '13 mar', pide: 'Estado del envío', estado: 'Completo', tono: 'ok' },
+  { origen: 'llamada', quien: 'Llamada 14:20', cuando: '13 mar', pide: 'Cambio de dirección', estado: 'Registrado', tono: 'ok' },
+  { origen: 'formulario', quien: 'Alta web', cuando: '14 mar', pide: 'Solicitud de contacto', estado: 'Importe pendiente', tono: 'friccion' },
+  { origen: 'hoja', quien: 'Control de pedidos', cuando: '14 mar', pide: 'Cuadrar cantidades', estado: 'Completo', tono: 'ok' },
+] as const;
+
+const check = '<path d="m4 12.5 5 5L20 6.5" />';
+---
+
+<div class="convergence" data-convergence data-trigger={triggerOnView ? 'view' : 'load'}>
+  <div class="convergence__stage" data-conv-stage>
+    {/* Orden del DOM = orden narrativo y de lectura (regla 5 de §2 responsive) */}
+
+    <div class="convergence__layer convergence__layer--dispersion" data-conv-layer="dispersion" aria-hidden="true">
+      <div class="convergence__canvas">
+        <div class="convergence__piece convergence__piece--documento" style="--i: 0">
+          <span class="convergence__piece-rule" aria-hidden="true"></span>
+          <svg class="convergence__piece-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons.documento} />
+          <span class="convergence__lines">
+            <i style="--len: 100%"></i><i style="--len: 92%"></i><i style="--len: 96%"></i><i style="--len: 78%"></i><i style="--len: 88%"></i>
+          </span>
+        </div>
+
+        <div class="convergence__piece convergence__piece--correo" style="--i: 1">
+          <span class="convergence__piece-head">
+            <svg class="convergence__piece-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons.correo} />
+            <span class="convergence__piece-title">Pedido 4471</span>
+          </span>
+          <span class="convergence__lines">
+            <i style="--len: 94%"></i><i style="--len: 70%"></i>
+          </span>
+        </div>
+
+        <div class="convergence__piece convergence__piece--mensaje" style="--i: 2">
+          <svg class="convergence__piece-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons.mensaje} />
+          <span class="convergence__lines">
+            <i style="--len: 64%"></i>
+          </span>
+        </div>
+
+        <div class="convergence__piece convergence__piece--nota" style="--i: 3">
+          <span class="convergence__piece-note">falta el importe…</span>
+        </div>
+
+        <div class="convergence__piece convergence__piece--llamada" style="--i: 4">
+          <span class="convergence__piece-head">
+            <svg class="convergence__piece-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons.llamada} />
+            <span class="convergence__piece-title">Llamada 14:20</span>
+          </span>
+          <span class="convergence__piece-tag">sin registrar</span>
+        </div>
+
+        <div class="convergence__piece convergence__piece--formulario" style="--i: 5">
+          <svg class="convergence__piece-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons.formulario} />
+          <span class="convergence__fields">
+            <i></i><i></i><i class="is-missing"></i>
+          </span>
+        </div>
+
+        <div class="convergence__piece convergence__piece--duplicado" style="--i: 6">
+          <span class="convergence__piece-head">
+            <svg class="convergence__piece-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons.correo} />
+            <span class="convergence__piece-title">Pedido 4471</span>
+          </span>
+          <span class="convergence__piece-tag convergence__piece-tag--strong">DUPLICADO</span>
+        </div>
+
+        <div class="convergence__piece convergence__piece--hoja" style="--i: 7">
+          <svg class="convergence__piece-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons.hoja} />
+          <span class="convergence__grid">
+            <i></i><i></i><i></i><i></i>
+            <i></i><i class="is-marked"></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </div>
+      </div>
+
+      <p class="convergence__counter">
+        <span class="convergence__counter-number">8</span>
+        piezas en seis formatos distintos, una duplicada y una incompleta.
+      </p>
+    </div>
+
+    <div class="convergence__layer convergence__layer--normalizacion" data-conv-layer="normalizacion" aria-hidden="true">
+      <table class="convergence__table">
+        <thead>
+          <tr>
+            <th class="convergence__col-origen"><span class="convergence__vh">Origen</span></th>
+            <th class="convergence__col-quien">Quién</th>
+            <th class="convergence__col-cuando">Cuándo</th>
+            <th class="convergence__col-pide">Qué pide</th>
+            <th class="convergence__col-estado">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr style={`--i: ${i}`}>
+              <td class="convergence__col-origen">
+                <svg class="convergence__row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[row.origen]} />
+              </td>
+              <td class="convergence__col-quien">
+                {row.quien}
+                {/* Duplicado deliberado de "Cuándo": en 768-1023 la columna propia se
+                    oculta y el dato se lee bajo Quién (tabla §6). Capa decorativa y
+                    aria-hidden, así que no se anuncia dos veces. */}
+                <span class="convergence__cuando-inline">{row.cuando}</span>
+              </td>
+              <td class="convergence__col-cuando">{row.cuando}</td>
+              <td class="convergence__col-pide">{row.pide}</td>
+              <td class="convergence__col-estado">
+                <span class={`convergence__status convergence__status--${row.tono}`}>
+                  {row.tono === 'ok' && (
+                    <svg class="convergence__status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={check} />
+                  )}
+                  {row.estado}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p class="convergence__counter">
+        <span class="convergence__counter-arrow">8 <span aria-hidden="true">→</span> 6</span>
+        registros con los mismos campos. El duplicado se fusiona; la nota pasa a ser un dato pendiente.
+      </p>
+    </div>
+
+    {/* Única capa no decorativa: contenido real, persistente y accesible (brief §2.2) */}
+    <div class="convergence__layer convergence__layer--resultado" data-conv-layer="resultado">
+      <ol class="convergence__result-cols">
+        <li class="convergence__result-col convergence__result-col--claridad" style="--i: 0">
+          <span class="convergence__result-rule" aria-hidden="true"></span>
+          <span class="convergence__result-index" aria-hidden="true">01</span>
+          <h3 class="convergence__result-title">Claridad</h3>
+          <p class="convergence__result-support">Una sola entrada, sin buscar en seis sitios.</p>
+        </li>
+        <li class="convergence__result-col convergence__result-col--seguimiento" style="--i: 1">
+          <span class="convergence__result-rule" aria-hidden="true"></span>
+          <span class="convergence__result-index" aria-hidden="true">02</span>
+          <h3 class="convergence__result-title">Seguimiento</h3>
+          <p class="convergence__result-support">Se ve qué falta y quién lo tiene.</p>
+        </li>
+        <li class="convergence__result-col convergence__result-col--accion" style="--i: 2">
+          <span class="convergence__result-rule" aria-hidden="true"></span>
+          <span class="convergence__result-index" aria-hidden="true">03</span>
+          <h3 class="convergence__result-title">Acción</h3>
+          <p class="convergence__result-support">Se decide, se responde y queda hecho.</p>
+        </li>
+      </ol>
+
+      <p class="convergence__result-closing" style="--i: 3">
+        <span class="convergence__result-hairline" aria-hidden="true"></span>
+        Ocho piezas dispersas → un registro claro.
+      </p>
+    </div>
+  </div>
+
+  {showControls && (
+    <div class="convergence__footer">
+      <span data-phase-label>Estado: Resultado</span>
+      <button type="button" data-replay>Reproducir</button>
+    </div>
+  )}
+</div>
+
+<script>
+  import './convergence-motion.ts';
+</script>

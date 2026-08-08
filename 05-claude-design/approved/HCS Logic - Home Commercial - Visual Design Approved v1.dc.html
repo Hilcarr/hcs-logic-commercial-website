@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { margin: 0; background: #F7F3EC; color: #10233F; font-family: "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: #0B1F3A; text-decoration: none; }
+  a:hover { color: #8A6215; }
+  h1, h2, h3, h4, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  button { font: inherit; }
+</style>
+</helmet>
+
+<div style="background: #F7F3EC; color: #10233F; font-family: 'Source Sans 3', system-ui, sans-serif;">
+
+<header id="inicio" ref="{{ headerRef }}" style="position: {{ headerPosition }}; top: 0; z-index: 60; background: #F7F3EC; height: 71px; border-bottom: 1px solid {{ headerBorder }}; box-shadow: {{ headerShadow }}; transition: box-shadow 240ms cubic-bezier(.16,1,.3,1);">
+  <div style="max-width: 1280px; margin: 0 auto; height: 100%; padding: 0 clamp(24px, 5vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+    <a href="#inicio" onClick="{{ closeAll }}" style="display: flex; align-items: center; flex-shrink: 0;">
+      <sc-if value="{{ wideLogo }}" hint-placeholder-val="{{ true }}">
+        <img src="assets/logo-horizontal.png" alt="HCS Logic" style="height: {{ logoHeight }}; width: auto; display: block; transition: height 240ms cubic-bezier(.16,1,.3,1);" />
+      </sc-if>
+      <sc-if value="{{ compactLogo }}" hint-placeholder-val="{{ false }}">
+        <img src="assets/logo-horizontal-compact.png" alt="HCS Logic" style="height: {{ logoHeight }}; width: auto; display: block;" />
+      </sc-if>
+    </a>
+
+    <nav aria-label="Principal" style="display: {{ navDisplay }}; align-items: center; gap: clamp(18px, 2.4vw, 34px);">
+      <div style="position: relative;" onMouseEnter="{{ openSol }}" onMouseLeave="{{ closeSol }}">
+        <button type="button" ref="{{ solTriggerRef }}" aria-haspopup="true" aria-controls="menu-soluciones" aria-expanded="{{ solOpen }}" onClick="{{ toggleSol }}" onKeyDown="{{ onTriggerKey }}" style="display: flex; align-items: center; gap: 7px; background: transparent; border: 0; padding: 6px 0; cursor: pointer; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: {{ solTriggerColor }};">
+          Soluciones
+          <svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true" style="transform: {{ solChevron }}; transition: transform 200ms cubic-bezier(.16,1,.3,1);">
+            <path d="M1 1.2 4.5 4.6 8 1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <sc-if value="{{ solOpen }}" hint-placeholder-val="{{ false }}">
+          <div id="menu-soluciones" style="position: absolute; top: calc(100% + 14px); left: -18px; min-width: 17rem; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 8px; padding: 8px; box-shadow: 0 24px 60px -24px rgba(11,31,58,0.22); display: flex; flex-direction: column;">
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 11px 14px; border-radius: 6px; font-size: 14px; color: #183452;" style-hover="background: #F7F3EC; color: #0B1F3A;">Mejoras puntuales</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 11px 14px; border-radius: 6px; font-size: 14px; color: #183452;" style-hover="background: #F7F3EC; color: #0B1F3A;">Páginas web</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 11px 14px; border-radius: 6px; font-size: 14px; color: #183452;" style-hover="background: #F7F3EC; color: #0B1F3A;">Automatizaciones e integraciones</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 11px 14px; border-radius: 6px; font-size: 14px; color: #183452;" style-hover="background: #F7F3EC; color: #0B1F3A;">Herramientas y sistemas a medida</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="margin-top: 6px; padding: 11px 14px; border-top: 1px solid #E6DED2; font-size: 13.5px; font-weight: 600; color: #8A6215;" style-hover="color: #8A6215;">Ver todas las soluciones</a>
+          </div>
+        </sc-if>
+      </div>
+      <a href="#como-trabajamos" onClick="{{ closeAll }}" style="font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: #62676F;" style-hover="color: #8A6215;">Cómo trabajamos</a>
+      <a href="#proyectos" onClick="{{ closeAll }}" style="font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: #62676F;" style-hover="color: #8A6215;">Proyectos</a>
+      <sc-if value="{{ showNosotros }}" hint-placeholder-val="{{ false }}"><a href="#nosotros" onClick="{{ closeAll }}" style="font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: #62676F;" style-hover="color: #8A6215;">Nosotros</a></sc-if>
+      <sc-if value="{{ showRecursos }}" hint-placeholder-val="{{ false }}"><a href="#recursos" onClick="{{ closeAll }}" style="font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: #62676F;" style-hover="color: #8A6215;">Recursos</a></sc-if>
+      <a href="#contacto" onClick="{{ closeAll }}" style="margin-left: 8px; background: #0B1F3A; color: #FFFFFF; font-size: 14px; font-weight: 600; padding: 12px 26px; border-radius: 8px; transition: background 200ms cubic-bezier(.16,1,.3,1);" style-hover="background: #071730; color: #FFFFFF;">Hablemos</a>
+    </nav>
+
+    <button type="button" aria-label="Abrir menú" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="display: {{ burgerDisplay }}; align-items: center; gap: 10px; background: transparent; border: 1px solid #E6DED2; border-radius: 8px; padding: 10px 14px; color: #0B1F3A; cursor: pointer; min-height: 44px;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+        <line x1="0" y1="1" x2="18" y2="1" stroke="#0B1F3A" stroke-width="1.5" />
+        <line x1="0" y1="6" x2="18" y2="6" stroke="#0B1F3A" stroke-width="1.5" />
+        <line x1="0" y1="11" x2="18" y2="11" stroke="#0B1F3A" stroke-width="1.5" />
+      </svg>
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">Menú</span>
+    </button>
+  </div>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top: 1px solid #E6DED2; background: #F7F3EC; padding: 8px clamp(24px, 5vw, 64px) 28px; max-height: calc(100vh - 72px); overflow-y: auto;">
+      <nav aria-label="Menú móvil" style="display: flex; flex-direction: column;">
+        <button type="button" ref="{{ solMobileRef }}" aria-controls="menu-soluciones-movil" aria-expanded="{{ solOpen }}" onClick="{{ toggleSol }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: transparent; border: 0; border-bottom: 1px solid #E6DED2; padding: 17px 0; font-size: 17px; font-weight: 500; color: #0B1F3A; text-align: left; cursor: pointer; min-height: 48px;">
+          Soluciones
+          <svg width="11" height="7" viewBox="0 0 9 6" fill="none" aria-hidden="true" style="transform: {{ solChevron }}; transition: transform 200ms cubic-bezier(.16,1,.3,1);">
+            <path d="M1 1.2 4.5 4.6 8 1.2" stroke="#62676F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <sc-if value="{{ solOpen }}" hint-placeholder-val="{{ false }}">
+          <div id="menu-soluciones-movil" style="display: flex; flex-direction: column; padding: 6px 0 10px 14px; border-bottom: 1px solid #E6DED2; border-left: 1px solid #D6A13C; margin-left: 2px;">
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 12px 0; font-size: 15.5px; color: #183452;">Mejoras puntuales</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 12px 0; font-size: 15.5px; color: #183452;">Páginas web</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 12px 0; font-size: 15.5px; color: #183452;">Automatizaciones e integraciones</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 12px 0; font-size: 15.5px; color: #183452;">Herramientas y sistemas a medida</a>
+            <a href="#soluciones" onClick="{{ closeAll }}" style="padding: 12px 0; font-size: 15px; font-weight: 600; color: #8A6215;">Ver todas las soluciones</a>
+          </div>
+        </sc-if>
+        <a href="#como-trabajamos" onClick="{{ closeAll }}" style="padding: 17px 0; font-size: 17px; font-weight: 500; color: #0B1F3A; border-bottom: 1px solid #E6DED2;">Cómo trabajamos</a>
+        <a href="#proyectos" onClick="{{ closeAll }}" style="padding: 17px 0; font-size: 17px; font-weight: 500; color: #0B1F3A; border-bottom: 1px solid #E6DED2;">Proyectos</a>
+        <sc-if value="{{ showNosotros }}" hint-placeholder-val="{{ false }}"><a href="#nosotros" onClick="{{ closeAll }}" style="padding: 17px 0; font-size: 17px; font-weight: 500; color: #0B1F3A; border-bottom: 1px solid #E6DED2;">Nosotros</a></sc-if>
+        <sc-if value="{{ showRecursos }}" hint-placeholder-val="{{ false }}"><a href="#recursos" onClick="{{ closeAll }}" style="padding: 17px 0; font-size: 17px; font-weight: 500; color: #0B1F3A; border-bottom: 1px solid #E6DED2;">Recursos</a></sc-if>
+        <a href="#contacto" onClick="{{ closeAll }}" style="margin-top: 22px; background: #0B1F3A; color: #FFFFFF; text-align: center; font-size: 15px; font-weight: 600; padding: 16px 24px; border-radius: 8px; min-height: 52px; display: flex; align-items: center; justify-content: center;" style-hover="color: #FFFFFF;">Hablemos</a>
+      </nav>
+    </div>
+  </sc-if>
+</header>
+
+<main>
+
+  <section aria-labelledby="hero-titulo" style="max-width: 1280px; margin: 0 auto; padding: clamp(28px, 3.4vw, 52px) clamp(24px, 5vw, 64px) clamp(16px, 1.6vw, 24px);">
+    <div style="display: grid; grid-template-columns: {{ heroCols }}; gap: clamp(36px, 4vw, 56px); align-items: center;">
+
+      <div style="max-width: 38rem;">
+        <h1 id="hero-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(2.25rem, 4vw, 3.75rem); line-height: 1.06; letter-spacing: -0.02em; color: #0B1F3A; text-wrap: pretty;">
+          Resolvemos problemas reales.<br />Construimos soluciones que hacen avanzar <span style="font-style: italic; font-weight: 400;">tu negocio.</span>
+        </h1>
+
+        <p style="margin-top: clamp(20px, 2vw, 26px); font-size: clamp(1.0625rem, 1.1vw, 1.125rem); line-height: 1.62; color: #62676F; max-width: 32rem; text-wrap: pretty;">
+          Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras puntuales y páginas web hasta automatizaciones, integraciones y sistemas personalizados.
+        </p>
+
+        <div style="margin-top: clamp(24px, 2.4vw, 32px); display: flex; flex-wrap: wrap; gap: 14px;">
+          <a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 30px; border-radius: 8px; background: #0B1F3A; color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: 0.005em; box-shadow: 0 8px 24px -12px rgba(11,31,58,0.10); transition: background 200ms cubic-bezier(.16,1,.3,1);" style-hover="background: #071730; color: #FFFFFF;">Cuéntanos qué necesitas mejorar</a>
+          <a href="#soluciones" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 30px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6DED2; color: #0B1F3A; font-size: 15px; font-weight: 600; transition: border-color 200ms cubic-bezier(.16,1,.3,1);" style-hover="border-color: #0B1F3A; color: #0B1F3A;">Explorar soluciones</a>
+        </div>
+
+        <div style="margin-top: clamp(20px, 2.2vw, 26px); display: flex; align-items: center; gap: 11px;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="flex-shrink: 0;">
+            <circle cx="10" cy="10" r="9" stroke="#D6A13C" stroke-width="1.2" />
+            <path d="M6 10.2 8.7 12.8 14 7.5" stroke="#8A6215" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span style="font-size: 14.5px; color: #62676F;">Soluciones adaptadas a tu realidad, no al revés.</span>
+        </div>
+      </div>
+
+      <div style="position: relative; display: flex; flex-direction: column; width: 100%; max-width: {{ heroVisualMax }}; margin-inline: {{ heroVisualMargin }}; padding: 0 0 clamp(20px, 2.2vw, 30px) clamp(0px, 1.4vw, 18px);">
+
+        <div style="position: relative; width: 100%; aspect-ratio: {{ heroRatio }}; border-radius: 14px; overflow: hidden; background-color: #F1ECE3; box-shadow: 0 30px 70px -28px rgba(11,31,58,0.20);">
+          <sc-if value="{{ wideLogo }}" hint-placeholder-val="{{ true }}">
+            <img src="assets/images/home/hero-conversacion-desktop.png" alt="Dos personas conversando sobre una necesidad de trabajo, con laptop, libreta y documentos sobre la mesa." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: {{ heroImgPos }};" />
+          </sc-if>
+          <sc-if value="{{ compactLogo }}" hint-placeholder-val="{{ false }}">
+            <img src="assets/images/home/hero-conversacion-mobile.png" alt="Dos personas conversando sobre una necesidad de trabajo, con laptop, libreta y documentos sobre la mesa." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 58% 42%;" />
+          </sc-if>
+        </div>
+
+        <div style="position: absolute; left: -8px; bottom: 0; z-index: 2; width: min(21rem, 78%); background: #FBF8F2; border-radius: 4px; padding: clamp(16px, 1.7vw, 21px) clamp(18px, 2vw, 24px); box-shadow: 0 18px 44px -26px rgba(11,31,58,0.30); transform: rotate(-1.3deg);">
+          <p style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(1.0625rem, 1.15vw, 1.1875rem); line-height: 1.45; color: #0B1F3A; text-wrap: pretty;">Necesitamos mejorar el seguimiento y organizar la información.</p>
+        </div>
+
+        <sc-if value="{{ showSecondOverlay }}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; right: -12px; top: 19%; z-index: 2; display: flex; align-items: baseline; gap: 9px; background: rgba(251,248,242,0.94); border-radius: 3px; padding: 9px 14px; box-shadow: 0 8px 20px -16px rgba(11,31,58,0.30);">
+            <span style="width: 14px; height: 1px; background: #D6A13C; flex-shrink: 0; transform: translateY(-4px);"></span>
+            <span style="font-size: 12.5px; font-weight: 500; color: #183452; line-height: 1.35; max-width: 8.5rem;">Una solución adaptada a tu operación.</span>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showBeneficios }}" hint-placeholder-val="{{ true }}">
+    <section aria-label="Beneficios" style="background: #F1ECE3; border-top: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;">
+      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(32px, 3.4vw, 46px) clamp(24px, 5vw, 64px); display: grid; grid-template-columns: {{ benCols }}; gap: clamp(28px, 3vw, 40px);">
+
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-left: 0;">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <circle cx="13" cy="13" r="5" stroke="#D6A13C" stroke-width="1.2" />
+            <line x1="13" y1="1" x2="13" y2="4.5" stroke="#D6A13C" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="13" y1="21.5" x2="13" y2="25" stroke="#D6A13C" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="1" y1="13" x2="4.5" y2="13" stroke="#D6A13C" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="21.5" y1="13" x2="25" y2="13" stroke="#D6A13C" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <h3 style="font-size: 15.5px; font-weight: 600; color: #0B1F3A;">Más claridad</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #4E5865; max-width: 17rem;">Información organizada para entender y decidir mejor.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-left: {{ benPad }}; border-left: {{ benDivider }};">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <circle cx="13" cy="13" r="10" stroke="#D6A13C" stroke-width="1.2" />
+            <path d="M13 7.5V13l4 2.5" stroke="#D6A13C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h3 style="font-size: 15.5px; font-weight: 600; color: #0B1F3A;">Menos trabajo repetitivo</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #4E5865; max-width: 17rem;">Automatizamos tareas que consumen tiempo y energía.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-left: {{ benPad }}; border-left: {{ benDivider }};">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <circle cx="5" cy="9" r="3" stroke="#D6A13C" stroke-width="1.2" />
+            <circle cx="21" cy="9" r="3" stroke="#D6A13C" stroke-width="1.2" />
+            <circle cx="13" cy="19" r="3" stroke="#D6A13C" stroke-width="1.2" />
+            <path d="M7.4 10.6 11 16.8M18.6 10.6 15 16.8M8 9h10" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+          <h3 style="font-size: 15.5px; font-weight: 600; color: #0B1F3A;">Mejor coordinación</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #4E5865; max-width: 17rem;">Procesos, personas e información trabajando de forma más ordenada.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-left: {{ benPad }}; border-left: {{ benDivider }};">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <rect x="13" y="2" width="15.6" height="15.6" rx="2" transform="rotate(45 13 2)" stroke="#D6A13C" stroke-width="1.2" />
+            <circle cx="13" cy="13" r="3" stroke="#D6A13C" stroke-width="1.2" />
+          </svg>
+          <h3 style="font-size: 15.5px; font-weight: 600; color: #0B1F3A;">Soluciones adecuadas</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #4E5865; max-width: 17rem;">Desde mejoras puntuales hasta soluciones a medida.</p>
+        </div>
+
+      </div>
+    </section>
+  </sc-if>
+
+  <section id="soluciones" aria-labelledby="soluciones-titulo" style="scroll-margin-top: 88px; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 4.2vw, 68px) clamp(24px, 5vw, 64px) clamp(36px, 3.8vw, 72px);">
+
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 40rem; margin-bottom: clamp(40px, 4.4vw, 64px);">
+      <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Soluciones</span>
+      <h2 id="soluciones-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(2rem, 3.4vw, 3.125rem); line-height: 1.1; letter-spacing: -0.018em; color: #0B1F3A; text-wrap: pretty;">Soluciones para cada necesidad</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: {{ solFeatureCols }}; gap: clamp(20px, 2.2vw, 28px); align-items: stretch;">
+
+      <article style="background: #FFFFFF; border-radius: 8px; padding: clamp(32px, 3.4vw, 52px); box-shadow: 0 8px 24px -12px rgba(11,31,58,0.10); display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <line x1="4" y1="10" x2="26" y2="10" stroke="#183452" stroke-width="1.3" stroke-linecap="round" />
+            <line x1="4" y1="20" x2="26" y2="20" stroke="#183452" stroke-width="1.3" stroke-linecap="round" />
+            <circle cx="11" cy="10" r="3.4" fill="#F7F3EC" stroke="#D6A13C" stroke-width="1.3" />
+            <circle cx="20" cy="20" r="3.4" fill="#F7F3EC" stroke="#D6A13C" stroke-width="1.3" />
+          </svg>
+          <span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6215; border: 1px solid #E6DED2; border-radius: 999px; padding: 6px 13px;">Punto de partida frecuente</span>
+        </div>
+        <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.625rem, 2.2vw, 2.125rem); line-height: 1.15; letter-spacing: -0.014em; color: #0B1F3A;">Mejoras puntuales</h3>
+        <p style="font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.65; color: #4E5865; max-width: 28rem; text-wrap: pretty;">Optimizamos flujos y organizamos información para que tu negocio funcione mejor.</p>
+      </article>
+
+      <article style="background: #183452; border-radius: 8px; padding: clamp(32px, 3.4vw, 52px); display: flex; flex-direction: column; gap: 20px;">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect x="15" y="2.6" width="17.5" height="17.5" rx="2.4" transform="rotate(45 15 2.6)" stroke="#D6A13C" stroke-width="1.3" />
+          <circle cx="15" cy="15" r="3.2" stroke="#F7F3EC" stroke-width="1.3" />
+        </svg>
+        <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.5rem, 2vw, 1.9375rem); line-height: 1.15; letter-spacing: -0.014em; color: #F7F3EC;">Sistemas a medida</h3>
+        <p style="font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.65; color: rgba(247,243,236,0.76); max-width: 26rem; text-wrap: pretty;">Construimos herramientas y sistemas adaptados cuando la operación necesita algo más específico.</p>
+      </article>
+
+    </div>
+
+    <div style="display: grid; grid-template-columns: {{ solSecondaryCols }}; gap: clamp(28px, 3vw, 48px); margin-top: clamp(24px, 2.4vw, 38px); padding-top: clamp(26px, 2.6vw, 38px); border-top: 1px solid #E6DED2;">
+
+      <article style="display: flex; flex-direction: column; gap: 14px; padding-left: 0;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2.2" stroke="#183452" stroke-width="1.25" />
+          <line x1="2" y1="9" x2="22" y2="9" stroke="#D6A13C" stroke-width="1.25" />
+        </svg>
+        <h3 style="font-size: 17px; font-weight: 600; color: #0B1F3A;">Páginas web</h3>
+        <p style="font-size: 15px; line-height: 1.62; color: #4E5865; max-width: 21rem; text-wrap: pretty;">Creamos sitios claros, profesionales y enfocados en comunicar y generar oportunidades.</p>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 14px; padding-left: {{ solPad }}; border-left: {{ solDivider }};">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="#183452" stroke-width="1.25" stroke-linecap="round" />
+          <path d="M11.4 13.6 8.8 16l2.6 2.4" stroke="#D6A13C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h3 style="font-size: 17px; font-weight: 600; color: #0B1F3A;">Automatizaciones</h3>
+        <p style="font-size: 15px; line-height: 1.62; color: #4E5865; max-width: 21rem; text-wrap: pretty;">Eliminamos tareas repetitivas con soluciones prácticas que ahorran tiempo y reducen errores.</p>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 14px; padding-left: {{ solPad }}; border-left: {{ solDivider }};">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="6.5" cy="12" r="3.4" stroke="#183452" stroke-width="1.25" />
+          <circle cx="17.5" cy="12" r="3.4" stroke="#183452" stroke-width="1.25" />
+          <line x1="10.2" y1="12" x2="13.8" y2="12" stroke="#D6A13C" stroke-width="1.25" stroke-linecap="round" />
+        </svg>
+        <h3 style="font-size: 17px; font-weight: 600; color: #0B1F3A;">Integraciones</h3>
+        <p style="font-size: 15px; line-height: 1.62; color: #4E5865; max-width: 21rem; text-wrap: pretty;">Conectamos herramientas y datos para que la información fluya donde debe estar.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="pausa-titulo" style="scroll-margin-top: 88px; background: #0B1F3A; color: #F7F3EC;">
+    <div style="display: grid; grid-template-columns: {{ pausaCols }}; align-items: stretch;">
+
+      <div style="display: flex; align-items: center; padding: {{ pausaTextPad }};">
+      <div style="max-width: 34rem;">
+        <h2 id="pausa-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.375rem); line-height: 1.13; letter-spacing: -0.018em; color: #F7F3EC; text-wrap: pretty;">
+          No necesitas saber qué herramienta usar.<br /><span style="font-style: italic;">Solo necesitas saber qué quieres mejorar.</span>
+        </h2>
+
+        <p style="margin-top: clamp(26px, 2.8vw, 38px); font-size: clamp(1.0625rem, 1.15vw, 1.1875rem); line-height: 1.68; color: rgba(247,243,236,0.86); max-width: 31rem; text-wrap: pretty;">
+          Podemos comenzar por una dificultad concreta: una tarea que consume demasiado tiempo, información desordenada, un proceso que no fluye o una presencia digital que necesita mejorar.
+        </p>
+
+        <div style="margin-top: clamp(16px, 1.7vw, 22px); display: flex; align-items: flex-start; gap: 16px;">
+          <span style="width: 34px; height: 1px; background: #D6A13C; flex-shrink: 0; margin-top: 13px;"></span>
+          <p style="font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(1.125rem, 1.35vw, 1.375rem); line-height: 1.5; color: #F7F3EC; max-width: 26rem; text-wrap: pretty;">Convertimos esa necesidad en una solución clara, útil y proporcional.</p>
+        </div>
+      </div>
+
+      </div>
+
+      <div style="width: {{ pausaImgWidth }}; height: {{ pausaImgHeight }}; aspect-ratio: {{ pausaRatio }}; min-height: {{ pausaMinH }}; margin: {{ pausaImgMargin }}; border-radius: {{ pausaRadius }}; overflow: hidden; background-color: #183452;">
+        <img src="assets/images/home/pausa-editorial-desktop.png" alt="Profesional de un pequeño negocio trabajando con laptop, libreta y documentos en luz natural." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: {{ pausaImgPos }};" />
+      </div>
+
+    </div>
+  </section>
+
+  <section id="situaciones" aria-labelledby="situaciones-titulo" style="scroll-margin-top: 88px; background: #F1ECE3;">
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(36px, 3.8vw, 64px) clamp(24px, 5vw, 64px) clamp(56px, 6vw, 100px);">
+
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 34rem; margin-bottom: clamp(20px, 2.2vw, 30px);">
+        <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Situaciones que podemos resolver</span>
+        <h2 id="situaciones-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.625rem, 2.6vw, 2.375rem); line-height: 1.14; letter-spacing: -0.016em; color: #0B1F3A; text-wrap: pretty;">Problemas cotidianos que frenan el trabajo</h2>
+      </div>
+
+      <ul style="display: grid; grid-template-columns: {{ sitCols }}; column-gap: clamp(32px, 4vw, 72px);">
+
+        <li style="display: flex; align-items: center; gap: 18px; min-height: 86px; padding: clamp(20px, 2.2vw, 28px) 0; border-top: 1px solid #E6DED2;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M4.5 6.2 12 4l2 7.6" stroke="#183452" stroke-width="1.1" stroke-linejoin="round" /><rect x="8.5" y="7.5" width="11" height="14" rx="1.4" stroke="#183452" stroke-width="1.1" /><line x1="11.4" y1="12" x2="16.6" y2="12" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" /><line x1="11.4" y1="16" x2="15" y2="16" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" opacity="0.5" /></svg>
+          <span style="font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.4; color: #10233F; text-wrap: pretty;">Información desordenada</span>
+        </li>
+
+        <li style="display: flex; align-items: center; gap: 18px; min-height: 86px; padding: clamp(20px, 2.2vw, 28px) 0; border-top: 1px solid #E6DED2;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M5 10.5A8 8 0 0 1 20.4 9" stroke="#183452" stroke-width="1.1" stroke-linecap="round" /><path d="M21 15.5A8 8 0 0 1 5.6 17" stroke="#183452" stroke-width="1.1" stroke-linecap="round" /><path d="M17.6 8.4 20.8 9l-.7 3.2" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 17.6 5.2 17l.7-3.2" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span style="font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.4; color: #10233F; text-wrap: pretty;">Tareas que consumen tiempo</span>
+        </li>
+
+        <li style="display: flex; align-items: center; gap: 18px; min-height: 86px; padding: clamp(20px, 2.2vw, 28px) 0; border-top: 1px solid #E6DED2;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 20c4.5 0 3-6 7.5-6s3.2-8 8.5-8" stroke="#183452" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="1 3.4" /><circle cx="4" cy="20" r="1.8" stroke="#183452" stroke-width="1.1" /><circle cx="20.4" cy="6" r="1.8" stroke="#D6A13C" stroke-width="1.1" /></svg>
+          <span style="font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.4; color: #10233F; text-wrap: pretty;">Procesos difíciles de seguir</span>
+        </li>
+
+        <li style="display: flex; align-items: center; gap: 18px; min-height: 86px; padding: clamp(20px, 2.2vw, 28px) 0; border-top: 1px solid #E6DED2;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><rect x="4" y="3.5" width="16" height="18" rx="1.6" stroke="#183452" stroke-width="1.1" /><path d="M7.6 9.2 9 10.6l2.6-2.6" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" /><line x1="13.6" y1="9.4" x2="16.6" y2="9.4" stroke="#183452" stroke-width="1.1" stroke-linecap="round" /><line x1="7.6" y1="15.4" x2="16.6" y2="15.4" stroke="#183452" stroke-width="1.1" stroke-linecap="round" opacity="0.45" /></svg>
+          <span style="font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.4; color: #10233F; text-wrap: pretty;">Falta de seguimiento</span>
+        </li>
+
+        <li style="display: flex; align-items: center; gap: 18px; min-height: 86px; padding: clamp(20px, 2.2vw, 28px) 0; border-top: 1px solid #E6DED2;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><path d="M10.6 8.4 8.2 6a3.7 3.7 0 0 0-5.2 5.2l2.4 2.4" stroke="#183452" stroke-width="1.1" stroke-linecap="round" /><path d="M13.4 15.6 15.8 18a3.7 3.7 0 0 0 5.2-5.2l-2.4-2.4" stroke="#183452" stroke-width="1.1" stroke-linecap="round" /><line x1="10.4" y1="13.6" x2="13.6" y2="10.4" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="1 3" /></svg>
+          <span style="font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.4; color: #10233F; text-wrap: pretty;">Herramientas desconectadas</span>
+        </li>
+
+        <li style="display: flex; align-items: center; gap: 18px; min-height: 86px; padding: clamp(20px, 2.2vw, 28px) 0; border-top: 1px solid #E6DED2;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;"><rect x="2.8" y="4.6" width="18.4" height="15" rx="1.8" stroke="#183452" stroke-width="1.1" /><line x1="2.8" y1="9.2" x2="21.2" y2="9.2" stroke="#183452" stroke-width="1.1" /><circle cx="6.2" cy="6.9" r="0.9" fill="#D6A13C" /><line x1="7" y1="13.4" x2="14" y2="13.4" stroke="#D6A13C" stroke-width="1.1" stroke-linecap="round" /></svg>
+          <span style="font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.4; color: #10233F; text-wrap: pretty;">Web o herramienta específica</span>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <section id="proyectos" aria-labelledby="caso-titulo" style="scroll-margin-top: 88px; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 4.6vw, 80px) clamp(24px, 5vw, 64px) clamp(56px, 6vw, 100px);">
+    <div style="display: grid; grid-template-columns: {{ casoCols }}; gap: clamp(36px, 4.4vw, 76px); align-items: start;">
+
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 24rem;">
+        <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Ejemplo de implementación</span>
+        <h2 id="caso-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.875rem, 3vw, 2.75rem); line-height: 1.1; letter-spacing: -0.018em; color: #0B1F3A; text-wrap: pretty;">Del desorden a la claridad</h2>
+        <span style="width: 46px; height: 1px; background: #D6A13C; margin: 4px 0;"></span>
+        <p style="font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.65; color: #4E5865; text-wrap: pretty;">Una necesidad concreta puede comenzar con información dispersa, seguimiento manual o falta de coordinación. Organizamos la situación y construimos una respuesta práctica.</p>
+      </div>
+
+      <ol style="display: grid; grid-template-columns: {{ casoStepCols }}; gap: clamp(24px, 2.8vw, 40px);">
+
+        <li style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="width: 100%; aspect-ratio: {{ casoRatio }}; border-radius: 14px; overflow: hidden; border: 1px solid #E6DED2; background-color: #F1ECE3;">
+            <img src="assets/images/home/caso-01-situacion.png" alt="Mesa de trabajo con papeles, notas adhesivas y libretas dispersas antes de la intervención." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 54%;" />
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 12px; padding-top: 4px; border-top: 1px solid #E6DED2;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: #8A6215; padding-top: 12px;">01</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px;">
+              <h3 style="font-size: 16.5px; font-weight: 600; color: #0B1F3A;">Situación inicial</h3>
+              <p style="font-size: 15px; line-height: 1.6; color: #4E5865; text-wrap: pretty;">Información dispersa, seguimiento manual y poco tiempo para priorizar.</p>
+            </div>
+          </div>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="width: 100%; aspect-ratio: {{ casoRatio }}; border-radius: 14px; overflow: hidden; border: 1px solid #E6DED2; background-color: #F1ECE3;">
+            <img src="assets/images/home/caso-02-intervencion.png" alt="Persona escribiendo en una libreta junto al portátil, definiendo la solución sobre la mesa de trabajo." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 58% 50%;" />
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 12px; padding-top: 4px; border-top: 1px solid #E6DED2;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: #8A6215; padding-top: 12px;">02</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px;">
+              <h3 style="font-size: 16.5px; font-weight: 600; color: #0B1F3A;">Nuestra intervención</h3>
+              <p style="font-size: 15px; line-height: 1.6; color: #4E5865; text-wrap: pretty;">Diseñamos una solución simple para capturar, organizar y centralizar la información clave.</p>
+            </div>
+          </div>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="width: 100%; aspect-ratio: {{ casoRatio }}; border-radius: 14px; overflow: hidden; border: 1px solid #E6DED2; background-color: #F1ECE3;">
+            <img src="assets/images/home/caso-03-mejora.png" alt="Persona trabajando en el portátil con la información ya organizada y accesible." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 52% 50%;" />
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 12px; padding-top: 4px; border-top: 1px solid #E6DED2;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: #8A6215; padding-top: 12px;">03</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px;">
+              <h3 style="font-size: 16.5px; font-weight: 600; color: #0B1F3A;">Mejora obtenida</h3>
+              <p style="font-size: 15px; line-height: 1.6; color: #4E5865; text-wrap: pretty;">Más claridad para decidir, menos tiempo buscando información y mejor coordinación.</p>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <section id="como-trabajamos" aria-labelledby="proceso-titulo" style="scroll-margin-top: 88px; background: #F1ECE3;">
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 6vw, 100px) clamp(24px, 5vw, 64px) clamp(24px, 2.4vw, 40px);">
+
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 34rem; margin-bottom: clamp(36px, 4vw, 60px);">
+        <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Cómo trabajamos</span>
+        <h2 id="proceso-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.016em; color: #0B1F3A; text-wrap: pretty;">Un proceso simple y enfocado</h2>
+      </div>
+
+      <ol style="display: grid; grid-template-columns: {{ pasoCols }}; column-gap: clamp(28px, 3.4vw, 56px); row-gap: clamp(28px, 3vw, 44px);">
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.4vw, 30px) 0 0; border-top: 1px solid #D6A13C;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; letter-spacing: 0.04em; color: #8A6215;">01</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.4" stroke="#183452" stroke-width="1.1" />
+              <line x1="16.4" y1="16.4" x2="21" y2="21" stroke="#183452" stroke-width="1.1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 style="font-size: clamp(1.125rem, 1.4vw, 1.3125rem); font-weight: 600; color: #0B1F3A;">Entendemos</h3>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.4vw, 30px) 0 0; border-top: 1px solid #E6DED2;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; letter-spacing: 0.04em; color: #8A6215;">02</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <line x1="4" y1="19" x2="20" y2="19" stroke="#183452" stroke-width="1.1" stroke-linecap="round" />
+              <line x1="7.5" y1="19" x2="7.5" y2="12" stroke="#183452" stroke-width="1.1" stroke-linecap="round" />
+              <line x1="12" y1="19" x2="12" y2="7.5" stroke="#183452" stroke-width="1.1" stroke-linecap="round" />
+              <line x1="16.5" y1="19" x2="16.5" y2="14" stroke="#183452" stroke-width="1.1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 style="font-size: clamp(1.125rem, 1.4vw, 1.3125rem); font-weight: 600; color: #0B1F3A;">Analizamos</h3>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.4vw, 30px) 0 0; border-top: 1px solid #E6DED2;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; letter-spacing: 0.04em; color: #8A6215;">03</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18.5 6 12l8.6-8.6a2.2 2.2 0 0 1 3.1 3.1L9.1 15 4 18.5Z" stroke="#183452" stroke-width="1.1" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 style="font-size: clamp(1.125rem, 1.4vw, 1.3125rem); font-weight: 600; color: #0B1F3A;">Diseñamos</h3>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.4vw, 30px) 0 0; border-top: 1px solid #E6DED2;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; letter-spacing: 0.04em; color: #8A6215;">04</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3.5 15.5 8 11l3.4 3.4L20 6" stroke="#183452" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.6 6H20v4.4" stroke="#183452" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 style="font-size: clamp(1.125rem, 1.4vw, 1.3125rem); font-weight: 600; color: #0B1F3A;">Implementamos y mejoramos</h3>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="flexibilidad-titulo" style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 4.4vw, 64px) clamp(24px, 5vw, 64px);">
+    <div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 8px; box-shadow: 0 24px 60px -24px rgba(11,31,58,0.14); padding: clamp(36px, 4.4vw, 76px); display: grid; grid-template-columns: {{ flexCols }}; gap: clamp(32px, 4vw, 72px); align-items: center;">
+
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 32rem;">
+        <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Una solución a tu medida</span>
+        <h2 id="flexibilidad-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.875rem, 3.2vw, 2.875rem); line-height: 1.1; letter-spacing: -0.018em; color: #0B1F3A; text-wrap: pretty;">La solución correcta no siempre es <span style="font-style: italic; font-weight: 400;">la más grande.</span></h2>
+        <p style="font-size: clamp(1.0625rem, 1.15vw, 1.1875rem); line-height: 1.68; color: #4E5865; max-width: 30rem; text-wrap: pretty;">A veces basta con corregir un flujo, organizar información o mejorar una página. Otras necesidades requieren automatización, integración o una solución personalizada. Definimos el nivel adecuado sin agregar complejidad innecesaria.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: clamp(20px, 2.2vw, 30px); justify-self: {{ flexJustify }}; width: 100%; max-width: 22rem;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Lo necesario</span>
+          <span style="height: 3px; width: 46%; background: #183452; border-radius: 999px;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #62676F;">Lo excesivo</span>
+          <span style="height: 3px; width: 100%; background: repeating-linear-gradient(90deg, #E6DED2 0 7px, transparent 7px 13px); border-radius: 999px;"></span>
+        </div>
+        <span style="height: 1px; background: #D6A13C; width: 46%;"></span>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="cta-titulo" style="position: relative; overflow: hidden; scroll-margin-top: 88px; background: #0B1F3A; color: #F7F3EC;">
+    <svg viewBox="0 0 520 420" fill="none" aria-hidden="true" focusable="false" style="position: absolute; right: -40px; top: 0; height: 100%; width: auto; opacity: 0.08; pointer-events: none;">
+      <path d="M520 6C330 66 214 190 236 414" stroke="#D6A13C" stroke-width="1.4" />
+      <path d="M520 92C382 140 300 234 316 414" stroke="#D6A13C" stroke-width="1.1" />
+    </svg>
+    <span aria-hidden="true" style="position: absolute; right: 9%; top: 26%; width: 5px; height: 5px; border-radius: 999px; background: #D6A13C; opacity: 0.5; box-shadow: 0 0 14px 4px rgba(214,161,60,0.16); pointer-events: none;"></span>
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(44px, 4.8vw, 80px) clamp(24px, 5vw, 64px) clamp(52px, 5.6vw, 92px); display: grid; grid-template-columns: {{ ctaCols }}; gap: clamp(32px, 4vw, 72px); align-items: end;">
+
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 30rem;">
+        <span style="width: 46px; height: 1px; background: #D6A13C;"></span>
+        <h2 id="cta-titulo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.875rem, 3.4vw, 3.125rem); line-height: 1.09; letter-spacing: -0.018em; color: #F7F3EC; text-wrap: pretty;">Cuéntanos qué está dificultando tu trabajo.</h2>
+        <p style="font-size: clamp(1.0625rem, 1.15vw, 1.1875rem); line-height: 1.68; color: rgba(247,243,236,0.86); max-width: 28rem; text-wrap: pretty;">No necesitas llegar con la solución definida. Podemos ayudarte a entender el problema y encontrar el siguiente paso.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: {{ ctaBtnGap }}; justify-self: {{ ctaJustify }}; padding-bottom: 6px; width: {{ ctaBtnWidth }};">
+        <a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; flex: {{ ctaBtnFlex }}; padding: 15px 32px; border-radius: 8px; background: #F7F3EC; color: #0B1F3A; font-size: 15.5px; font-weight: 600; letter-spacing: 0.005em; transition: background 200ms cubic-bezier(.16,1,.3,1);" style-hover="background: #FFFFFF; color: #0B1F3A;" style-focus="outline: 2px solid #D6A13C; outline-offset: 3px;">Háblanos de tu necesidad</a>
+        <a href="#como-trabajamos" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; flex: {{ ctaBtnFlex }}; padding: 15px 30px; border-radius: 8px; background: transparent; border: 1px solid rgba(247,243,236,0.52); color: #F7F3EC; font-size: 15.5px; font-weight: 500; transition: border-color 200ms cubic-bezier(.16,1,.3,1);" style-hover="border-color: #F7F3EC; color: #F7F3EC;" style-focus="outline: 2px solid #D6A13C; outline-offset: 3px;">Conocer cómo trabajamos</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer style="background: #F1ECE3; border-top: 1px solid #E6DED2;">
+  <div style="max-width: 1280px; margin: 0 auto; padding: clamp(36px, 4.2vw, 72px) clamp(24px, 5vw, 64px) clamp(20px, 2.4vw, 34px);">
+
+    <div style="display: grid; grid-template-columns: {{ footCols }}; column-gap: clamp(32px, 3.6vw, 64px); row-gap: {{ footRowGap }}; align-items: start;">
+
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 20rem;">
+        <a href="#inicio" style="display: inline-flex;">
+          <img src="assets/logo-horizontal.png" alt="HCS Logic" style="height: 50px; width: auto; display: block;" />
+        </a>
+        <p style="font-size: 14.5px; line-height: 1.62; color: #4E5865; text-wrap: pretty;">Soluciones adaptadas a tu realidad, no al revés.</p>
+      </div>
+
+      <nav aria-label="Navegación del pie" style="display: flex; flex-direction: column; gap: 14px;">
+        <h3 style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Navegación</h3>
+        <a href="#soluciones" style="font-size: 14.5px; color: #183452; padding: 3px 0;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 2px;">Soluciones</a>
+        <a href="#como-trabajamos" style="font-size: 14.5px; color: #183452; padding: 3px 0;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 2px;">Cómo trabajamos</a>
+        <a href="#proyectos" style="font-size: 14.5px; color: #183452; padding: 3px 0;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 2px;">Proyectos</a>
+        <sc-if value="{{ showNosotros }}" hint-placeholder-val="{{ false }}"><a href="#nosotros" style="font-size: 14.5px; color: #183452; padding: 3px 0;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 2px;">Nosotros</a></sc-if>
+      </nav>
+
+      <nav aria-label="Información" style="display: flex; flex-direction: column; gap: 14px;">
+        <h3 style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Información</h3>
+        <sc-if value="{{ showRecursos }}" hint-placeholder-val="{{ false }}"><a href="#recursos" style="font-size: 14.5px; color: #183452; padding: 3px 0;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 2px;">Recursos</a></sc-if>
+        <a href="#contacto" style="font-size: 14.5px; color: #183452; padding: 3px 0;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 2px;">Diagnóstico y contacto</a>
+        <span style="font-size: 14.5px; color: #62676F; padding: 3px 0;">Política de privacidad <span style="font-size: 11.5px; font-style: italic; letter-spacing: 0.04em;">· próximamente</span></span>
+      </nav>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <h3 style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Contacto</h3>
+        <a href="mailto:hilcarr@gmail.com" style="font-size: 14.5px; color: #183452; padding: 3px 0;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 2px;">hilcarr@gmail.com</a>
+        <a href="#contacto" style="margin-top: 4px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14.5px; font-weight: 600; color: #0B1F3A; align-self: start;" style-hover="color: #8A6215;" style-focus="outline: 2px solid #8A6215; outline-offset: 3px;">Hablemos<span style="width: 16px; height: 1px; background: #D6A13C;"></span></a>
+      </div>
+
+    </div>
+
+    <div style="margin-top: {{ footBarTop }}; padding-top: 18px; border-top: 1px solid #E6DED2;">
+      <p style="font-size: 13px; color: #62676F;">© {{ year }} HCS Logic</p>
+    </div>
+
+  </div>
+</footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroAnnotations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Placeholders&quot;},&quot;showBeneficios&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Secciones&quot;},&quot;stickyHeader&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Header&quot;},&quot;showNosotros&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegación&quot;},&quot;showRecursos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegación&quot;}}">
+class Component extends DCLogic {
+  state = { narrow: false, compact: false, stack: false, menu: false, sol: false, scrolled: false };
+  headerRef = React.createRef();
+  solTriggerRef = React.createRef();
+  solMobileRef = React.createRef();
+
+  componentDidMount() {
+    this.mq = window.matchMedia("(max-width: 1000px)");
+    this.mqCompact = window.matchMedia("(max-width: 640px)");
+    this.mqStack = window.matchMedia("(max-width: 800px)");
+    this.sync = () => this.setState({
+      narrow: this.mq.matches,
+      compact: this.mqCompact.matches,
+      stack: this.mqStack.matches,
+      menu: this.mq.matches ? this.state.menu : false
+    });
+    this.sync();
+    this.mq.addEventListener("change", this.sync);
+    this.mqCompact.addEventListener("change", this.sync);
+    this.mqStack.addEventListener("change", this.sync);
+    this.onScroll = () => {
+      const s = window.scrollY > 24;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      if (this.state.sol) {
+        this.setState({ sol: false });
+        const t = this.state.narrow ? this.solMobileRef.current : this.solTriggerRef.current;
+        if (t) t.focus();
+      } else if (this.state.menu) {
+        this.setState({ menu: false });
+      }
+    };
+    this.onDocClick = (e) => {
+      const h = this.headerRef.current;
+      if (!h || h.contains(e.target)) return;
+      if (this.state.sol || this.state.menu) this.setState({ sol: false, menu: false });
+    };
+    document.addEventListener("keydown", this.onKeyDown);
+    document.addEventListener("pointerdown", this.onDocClick);
+  }
+
+  componentDidUpdate() {
+    const lock = this.state.narrow && this.state.menu;
+    document.body.style.overflow = lock ? "hidden" : "";
+  }
+
+  componentWillUnmount() {
+    if (this.mq) this.mq.removeEventListener("change", this.sync);
+    if (this.mqCompact) this.mqCompact.removeEventListener("change", this.sync);
+    if (this.mqStack) this.mqStack.removeEventListener("change", this.sync);
+    if (this.onScroll) window.removeEventListener("scroll", this.onScroll);
+    if (this.onKeyDown) document.removeEventListener("keydown", this.onKeyDown);
+    if (this.onDocClick) document.removeEventListener("pointerdown", this.onDocClick);
+    document.body.style.overflow = "";
+  }
+
+  renderVals() {
+    const narrow = this.state.narrow;
+    return {
+      headerPosition: (this.props.stickyHeader ?? true) ? "sticky" : "relative",
+      navDisplay: narrow ? "none" : "flex",
+      burgerDisplay: narrow ? "inline-flex" : "none",
+      menuOpen: narrow && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu, sol: false })),
+      closeMenu: () => this.setState({ menu: false }),
+      closeAll: () => this.setState({ menu: false, sol: false }),
+      solOpen: this.state.sol,
+      toggleSol: () => this.setState(s => ({ sol: !s.sol })),
+      openSol: () => { if (!narrow) this.setState({ sol: true }); },
+      closeSol: () => { if (!narrow) this.setState({ sol: false }); },
+      solChevron: this.state.sol ? "rotate(180deg)" : "rotate(0deg)",
+      solTriggerColor: this.state.sol ? "#0B1F3A" : "#183452",
+      compactLogo: this.state.compact,
+      wideLogo: !this.state.compact,
+      logoHeight: this.state.scrolled ? "36px" : "42px",
+      headerBorder: this.state.scrolled ? "#DCD2C2" : "#E6DED2",
+      headerShadow: this.state.scrolled ? "0 8px 24px -18px rgba(11,31,58,0.28)" : "none",
+      benCols: !narrow ? "repeat(4, minmax(0, 1fr))" : (this.state.compact ? "1fr" : "repeat(2, minmax(0, 1fr))"),
+      benDivider: narrow && this.state.compact ? "none" : "1px solid #E6DED2",
+      benPad: narrow && this.state.compact ? "0px" : "clamp(16px, 2vw, 28px)",
+      annotations: this.props.heroAnnotations ?? false,
+      heroCols: narrow ? "1fr" : "48fr 52fr",
+      heroRatio: narrow ? "4 / 3" : "1 / 1.35",
+      heroVisualMax: narrow ? "34rem" : "none",
+      heroVisualMargin: narrow ? "auto" : "0",
+      showSecondOverlay: !narrow,
+      solFeatureCols: narrow ? "1fr" : "56fr 44fr",
+      pausaCols: narrow ? "1fr" : "52fr 48fr",
+      casoCols: narrow ? "1fr" : "32fr 68fr",
+      casoStepCols: this.state.stack ? "1fr" : "repeat(3, minmax(0, 1fr))",
+      casoRatio: this.state.compact ? "4 / 3" : "3 / 2",
+      pasoCols: this.state.compact ? "1fr" : (narrow ? "repeat(2, minmax(0, 1fr))" : "repeat(4, minmax(0, 1fr))"),
+      flexCols: narrow ? "1fr" : "60fr 40fr",
+      flexJustify: narrow ? "start" : "end",
+      ctaCols: narrow ? "1fr" : "58fr 42fr",
+      ctaJustify: narrow ? "start" : "end",
+      ctaBtnGap: this.state.compact ? "10px" : "14px",
+      ctaBtnWidth: this.state.compact ? "100%" : "auto",
+      ctaBtnFlex: this.state.compact ? "1 1 100%" : "0 0 auto",
+      footCols: this.state.compact ? "1fr" : (narrow ? "repeat(2, minmax(0, 1fr))" : "1.4fr 1fr 1fr 1fr"),
+      year: new Date().getFullYear(),
+      footRowGap: this.state.compact ? "26px" : "clamp(32px, 3.6vw, 64px)",
+      footBarTop: this.state.compact ? "26px" : "clamp(32px, 3.4vw, 52px)",
+      showRecursos: this.props.showRecursos ?? false,
+      showNosotros: this.props.showNosotros ?? false,
+      headerRef: this.headerRef,
+      solTriggerRef: this.solTriggerRef,
+      solMobileRef: this.solMobileRef,
+      onTriggerKey: (e) => {
+        if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); this.setState({ sol: true }); }
+      },
+      sitCols: this.state.compact ? "1fr" : (narrow ? "repeat(2, minmax(0, 1fr))" : "repeat(3, minmax(0, 1fr))"),
+      pausaRatio: narrow ? "3 / 2" : "auto",
+      pausaMinH: narrow ? "0" : "clamp(420px, 33vw, 560px)",
+      pausaRadius: narrow ? "14px" : "0",
+      pausaImgWidth: narrow ? "auto" : "100%",
+      pausaImgHeight: narrow ? "auto" : "100%",
+      pausaImgPos: narrow ? "58% 38%" : "62% 42%",
+      heroImgPos: narrow ? "60% 40%" : "56% 38%",
+      pausaImgMargin: narrow ? "0 clamp(24px, 5vw, 64px) clamp(44px, 5vw, 76px)" : "0",
+      pausaTextPad: narrow
+        ? "clamp(44px, 5vw, 76px) clamp(24px, 5vw, 64px) clamp(32px, 3.6vw, 44px)"
+        : "clamp(52px, 5.6vw, 96px) clamp(40px, 4.4vw, 76px) clamp(52px, 5.6vw, 96px) max(24px, calc((100vw - 1280px) / 2))",
+      solSecondaryCols: this.state.compact ? "1fr" : "repeat(3, minmax(0, 1fr))",
+      solDivider: this.state.compact ? "none" : "1px solid #E6DED2",
+      solPad: this.state.compact ? "0px" : "clamp(20px, 2.4vw, 36px)",
+      showBeneficios: this.props.showBeneficios ?? true
+    };
+  }
+}
+
+</script>
+</body>
+</html>

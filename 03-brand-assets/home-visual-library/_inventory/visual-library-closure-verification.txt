@@ -1,0 +1,12 @@
+﻿HCS Logic — Visual Asset Library — Verificación de cierre
+Fecha: 2026-08-07 08:53:05
+
+Registros totales: 362
+Seleccionados: 174
+Preliminary-grouped pendientes: 0
+Fuentes faltantes en 00-inbox: 0
+Archivos seleccionados faltantes en destino: 0
+Filas seleccionadas inválidas: 0
+Rutas destino duplicadas: 0
+
+RESULTADO: CIERRE CORRECTO

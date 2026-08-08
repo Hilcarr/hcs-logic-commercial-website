@@ -1,0 +1,387 @@
+---
+// CTA final v2.1 — Fase V2.1-G. Copy literal de home-copy.md §CTA final (sin cambios).
+// Spec: visual-rebalancing-v2.1-spec.md §17. Motion: motion-spec.md §D (restricciones).
+//
+// Sustituye el botón principal marfil-sobre-navy de v1 por ámbar (acción), añade el
+// filete superior de 2px, la elipse de profundidad, el tercer arco y el punto de
+// confirmación estático con anillo — sin glow permanente, sin pulso, sin loop.
+---
+
+<section id="contacto" aria-labelledby="cta-titulo" class="final-cta" data-final-cta>
+  <span class="final-cta__ellipse" aria-hidden="true"></span>
+  <svg viewBox="0 0 520 420" fill="none" aria-hidden="true" focusable="false" class="final-cta__curves icon-gold-line">
+    <path pathLength="1" d="M520 -20C300 30 200 160 224 414" stroke="currentColor" stroke-width="1.2" class="final-cta__arc final-cta__arc--1" />
+    <path pathLength="1" d="M520 40C350 92 250 210 268 414" stroke="currentColor" stroke-width="1.2" class="final-cta__arc final-cta__arc--2" />
+    <path pathLength="1" d="M520 100C382 148 300 240 316 414" stroke="currentColor" stroke-width="1.2" class="final-cta__arc final-cta__arc--3" />
+  </svg>
+  <span class="final-cta__confirm" aria-hidden="true">
+    <span class="final-cta__ring"></span>
+    <span class="final-cta__dot"></span>
+  </span>
+
+  <div class="final-cta__inner">
+    <div class="final-cta__text">
+      <span class="final-cta__hairline" aria-hidden="true"></span>
+      <h2 id="cta-titulo">Cuéntanos qué está dificultando tu trabajo.</h2>
+      <p>No necesitas llegar con la solución definida. Podemos ayudarte a entender el problema y encontrar el siguiente paso.</p>
+    </div>
+
+    <div class="final-cta__actions">
+      <a href="#contacto" class="final-cta__primary">Háblanos de tu necesidad</a>
+      <a href="#como-trabajamos" class="final-cta__secondary">Conocer cómo trabajamos</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    position: relative;
+    overflow: clip;
+    scroll-margin-top: 88px;
+    background: var(--color-navy);
+    color: var(--color-ivory);
+    /* v2.1 §17 — filete superior de 2px ámbar (antes 1px dorado en el Home v1) */
+    border-top: 2px solid var(--color-amber);
+  }
+
+  /* Elipse de profundidad — sangra por la derecha, bajo los arcos. Estática, sin motion. */
+  .final-cta__ellipse {
+    position: absolute;
+    top: 50%;
+    right: -18%;
+    width: 62%;
+    aspect-ratio: 1 / 1.35;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--color-navy-ink);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .final-cta__curves {
+    position: absolute;
+    right: -40px;
+    top: 0;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Tres trazos escalonados, opacidad creciente hacia el más cercano al contenido
+     (0.08 → 0.5, spec §17) — no es una animación de opacidad, es el reposo de cada trazo */
+  .final-cta__arc--1 {
+    opacity: 0.08;
+  }
+
+  .final-cta__arc--2 {
+    opacity: 0.24;
+  }
+
+  .final-cta__arc--3 {
+    opacity: 0.5;
+  }
+
+  /* Punto de confirmación — 9px sólido + anillo de 26px al 42%. Estático: sin brillo
+     permanente (retirado el box-shadow difuso de la Fase 6), sin pulso, sin loop. */
+  .final-cta__confirm {
+    position: absolute;
+    right: 9%;
+    top: 26%;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .final-cta__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-amber);
+    opacity: 0.42;
+  }
+
+  .final-cta__dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-pill);
+    background: var(--color-amber);
+  }
+
+  .final-cta__inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(44px, 4.8vw, 80px) clamp(24px, 5vw, 64px) clamp(52px, 5.6vw, 92px);
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+    gap: clamp(32px, 4vw, 72px);
+    align-items: end;
+  }
+
+  .final-cta__text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 30rem;
+  }
+
+  .final-cta__hairline {
+    width: 46px;
+    height: 1px;
+    background: var(--color-gold-line);
+  }
+
+  .final-cta__text h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.875rem, 3.4vw, 3.125rem);
+    line-height: 1.09;
+    letter-spacing: -0.018em;
+    color: var(--color-ivory);
+    text-wrap: pretty;
+  }
+
+  .final-cta__text p {
+    font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
+    line-height: 1.68;
+    color: rgba(247, 243, 236, 0.86);
+    max-width: 28rem;
+    text-wrap: pretty;
+  }
+
+  /* Botones apilados en columna (§17): el principal deja de competir en la misma línea */
+  .final-cta__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-self: end;
+    padding-bottom: 6px;
+    width: auto;
+    min-width: 15.5rem;
+  }
+
+  .final-cta__primary,
+  .final-cta__secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    flex: 0 0 auto;
+    font-size: 15.5px;
+  }
+
+  /* Botón principal ámbar — antes marfil sobre navy (§17) */
+  .final-cta__primary {
+    background: var(--color-amber);
+    color: var(--color-amber-ink);
+    padding: 15px 32px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    box-shadow: 0 10px 26px -10px rgba(232, 167, 44, 0.55);
+    transition:
+      background 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .final-cta__primary:hover,
+  .final-cta__primary:focus-visible {
+    background: #f0b545;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -10px rgba(232, 167, 44, 0.65);
+  }
+
+  .final-cta__secondary {
+    background: transparent;
+    border: 1px solid rgba(247, 243, 236, 0.52);
+    color: var(--color-ivory);
+    padding: 15px 30px;
+    font-weight: 500;
+    transition:
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .final-cta__secondary:hover,
+  .final-cta__secondary:focus-visible {
+    border-color: var(--color-ivory);
+    transform: translateY(-2px);
+  }
+
+  .final-cta__primary:focus-visible {
+    outline: 2px solid var(--color-ivory);
+    outline-offset: 3px;
+  }
+
+  .final-cta__secondary:focus-visible {
+    outline: 2px solid var(--color-gold-line);
+    outline-offset: 3px;
+  }
+
+  /* ---------------------------------------------------------------------------
+     768–1023 — dos columnas si respira; conserva la composición horizontal
+     --------------------------------------------------------------------------- */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .final-cta__actions {
+      min-width: 13.5rem;
+    }
+
+    .final-cta__ellipse {
+      right: -26%;
+      width: 70%;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     ≤767 — una columna, botones a ancho completo, decoración contenida
+     --------------------------------------------------------------------------- */
+  @media (max-width: 767px) {
+    .final-cta__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .final-cta__actions {
+      justify-self: start;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .final-cta__primary,
+    .final-cta__secondary {
+      width: 100%;
+      min-height: 54px;
+    }
+
+    /* Arcos simplificados: solo el más visible, para no competir con el texto en una
+       columna estrecha. La elipse se contiene dentro del área segura de la sección. */
+    .final-cta__arc--1,
+    .final-cta__arc--2 {
+      display: none;
+    }
+
+    .final-cta__ellipse {
+      right: -38%;
+      width: 90%;
+      opacity: 0.7;
+    }
+
+    .final-cta__confirm {
+      right: 6%;
+      top: 14%;
+    }
+  }
+
+  /* ============================================================
+     Motion — arcos y elipse siempre visibles en reposo (son decoración estática de
+     fondo, no requieren revelado). Solo el texto, los botones y el trazado inicial
+     de los arcos + entrada del punto/anillo dependen de html.js. Sin loop, sin pulso.
+     ============================================================ */
+  :global(html.js) .final-cta__text {
+    opacity: 0;
+    transform: translateY(var(--shift-m));
+    transition:
+      opacity var(--dur-m) var(--ease-entrada),
+      transform var(--dur-m) var(--ease-entrada);
+  }
+
+  :global(html.js) .final-cta__actions {
+    opacity: 0;
+    transform: translateY(var(--shift-s));
+    transition:
+      opacity var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 2),
+      transform var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 2);
+  }
+
+  /* a11y: si el foco de teclado llega a los botones antes de que el
+     IntersectionObserver dispare el reveal (viewport corto, zoom alto),
+     no debe quedar un enlace focuseado pero invisible. */
+  :global(html.js) .final-cta__actions:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Los arcos se dibujan una sola vez (stroke-dashoffset), sin tocar su opacidad de
+     reposo — la opacidad es fija (0.08/0.24/0.5), el motion solo anima el trazado */
+  :global(html.js) .final-cta__arc {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--dur-xl) var(--ease-entrada);
+  }
+
+  :global(html.js) .final-cta__arc--2 {
+    transition-delay: var(--stagger);
+  }
+
+  :global(html.js) .final-cta__arc--3 {
+    transition-delay: calc(var(--stagger) * 2);
+  }
+
+  /* Entrada breve del punto y anillo — una sola vez, sin pulso posterior */
+  :global(html.js) .final-cta__confirm {
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 3),
+      transform var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 3);
+  }
+
+  :global(html.js) .final-cta.is-revealed .final-cta__text {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html.js) .final-cta.is-revealed .final-cta__actions {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html.js) .final-cta.is-revealed .final-cta__arc {
+    stroke-dashoffset: 0;
+  }
+
+  :global(html.js) .final-cta.is-revealed .final-cta__confirm {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .final-cta__text,
+    .final-cta__actions,
+    .final-cta__confirm {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .final-cta__arc {
+      transition: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
+
+<script>
+  import { revealOnView, primeWillChange } from '../../scripts/reveal-on-view';
+
+  const section = document.querySelector<HTMLElement>('[data-final-cta]');
+  if (section) {
+    const text = section.querySelector<HTMLElement>('.final-cta__text');
+    const actions = section.querySelector<HTMLElement>('.final-cta__actions');
+    const arcs = section.querySelectorAll<HTMLElement>('.final-cta__arc');
+    const confirm = section.querySelector<HTMLElement>('.final-cta__confirm');
+
+    revealOnView(section, () => {
+      primeWillChange([text, actions, confirm, ...arcs], 'opacity, transform, stroke-dashoffset');
+      section.classList.add('is-revealed');
+    });
+  }
+</script>

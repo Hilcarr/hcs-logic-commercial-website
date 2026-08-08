@@ -1,0 +1,177 @@
+---
+// Beneficios v2.1 — visual-rebalancing-v2.1-spec.md §25 #4 y §11 (aprobado):
+// fondo blanco, círculo 68px, icono 34px, titular serif 20px, sin tarjetas. Copy literal
+// de home-copy.md §Beneficios, sin cambios respecto a v1.
+// Fase V2.1-C — primer componente reescrito con el lenguaje visual v2.1: azul identidad
+// en los tres primeros círculos, ámbar en el cuarto (cierre de la fila).
+const items = [
+  {
+    title: 'Más claridad',
+    text: 'Información organizada para entender y decidir mejor.',
+  },
+  {
+    title: 'Menos trabajo repetitivo',
+    text: 'Automatizamos tareas que consumen tiempo y energía.',
+  },
+  {
+    title: 'Mejor coordinación',
+    text: 'Procesos, personas e información trabajando de forma más ordenada.',
+  },
+  {
+    title: 'Soluciones adecuadas',
+    text: 'Desde mejoras puntuales hasta soluciones a medida.',
+  },
+];
+---
+
+<section aria-label="Beneficios" class="benefits">
+  <div class="benefits__grid">
+    <div class="benefits__item">
+      <div class="benefits__circle benefits__circle--identity">
+        <svg width="34" height="34" viewBox="0 0 26 26" fill="none" aria-hidden="true" class="icon-identity">
+          <circle cx="13" cy="13" r="5" stroke="currentColor" stroke-width="1.2" />
+          <line x1="13" y1="1" x2="13" y2="4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <line x1="13" y1="21.5" x2="13" y2="25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <line x1="1" y1="13" x2="4.5" y2="13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <line x1="21.5" y1="13" x2="25" y2="13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h3>{items[0].title}</h3>
+      <p>{items[0].text}</p>
+    </div>
+
+    <div class="benefits__item">
+      <div class="benefits__circle benefits__circle--identity">
+        <svg width="34" height="34" viewBox="0 0 26 26" fill="none" aria-hidden="true" class="icon-identity">
+          <circle cx="13" cy="13" r="10" stroke="currentColor" stroke-width="1.2" />
+          <path d="M13 7.5V13l4 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h3>{items[1].title}</h3>
+      <p>{items[1].text}</p>
+    </div>
+
+    <div class="benefits__item">
+      <div class="benefits__circle benefits__circle--identity">
+        <svg width="34" height="34" viewBox="0 0 26 26" fill="none" aria-hidden="true" class="icon-identity">
+          <circle cx="5" cy="9" r="3" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="21" cy="9" r="3" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="13" cy="19" r="3" stroke="currentColor" stroke-width="1.2" />
+          <path d="M7.4 10.6 11 16.8M18.6 10.6 15 16.8M8 9h10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h3>{items[2].title}</h3>
+      <p>{items[2].text}</p>
+    </div>
+
+    <div class="benefits__item">
+      <div class="benefits__circle benefits__circle--amber">
+        <svg width="34" height="34" viewBox="0 0 26 26" fill="none" aria-hidden="true" class="icon-amber">
+          <rect x="13" y="2" width="15.6" height="15.6" rx="2" transform="rotate(45 13 2)" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="13" cy="13" r="3" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </div>
+      <h3>{items[3].title}</h3>
+      <p>{items[3].text}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    background: var(--color-white);
+  }
+
+  .benefits__grid {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(48px, 5vw, 72px) clamp(24px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(28px, 3vw, 40px);
+    row-gap: clamp(36px, 4vw, 48px);
+  }
+
+  .benefits__item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .benefits__circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition:
+      box-shadow 200ms var(--ease-suave),
+      transform 200ms var(--ease-suave);
+  }
+
+  .benefits__circle--identity {
+    background: var(--color-blue-surface);
+  }
+
+  .benefits__circle--amber {
+    background: var(--color-amber-surface);
+  }
+
+  /* Microinteracción — hover/focus legítimo únicamente (mouse). No hay elemento
+     interactivo dentro de .benefits__item: sin :focus-within, sin tabindex añadido. */
+  .benefits__item:hover .benefits__circle {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--color-gold-line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .benefits__circle {
+      transition: none !important;
+    }
+  }
+
+  .benefits__item h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.125rem, 1.3vw, 1.25rem);
+    line-height: 1.2;
+    color: var(--color-navy);
+  }
+
+  .benefits__item p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--color-text-body);
+    max-width: 17rem;
+  }
+
+  /* 1024–1279: cuatro columnas si conservan aire suficiente. Verificado en la Fase
+     V2.1-C — el texto no se comprime en este rango, se conserva la rejilla de 4. */
+
+  /* 768–1023 y 641–767: 2×2, mandato explícito del handoff (no condicional). */
+  @media (max-width: 1023px) {
+    .benefits__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ≤640: 2×2 se mantiene, círculos más pequeños. Nunca una columna salvo problema
+     documentado — no lo hay: el contenido cabe con holgura en 2×2 a 390. */
+  @media (max-width: 640px) {
+    .benefits__circle {
+      width: 58px;
+      height: 58px;
+    }
+
+    .benefits__circle svg {
+      width: 29px;
+      height: 29px;
+    }
+
+    .benefits__grid {
+      row-gap: 32px;
+    }
+  }
+</style>

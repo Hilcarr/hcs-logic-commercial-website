@@ -1,0 +1,103 @@
+---
+// Vista aislada de prueba — motion-spec.md §B: "Antes de integrarlo en el Home hace falta
+// decisión de ubicación y aprobación de copy. No añadir secciones por iniciativa propia."
+// Esta página NO forma parte del Home ni de su navegación.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Convergence from '../../components/motion/Convergence.astro';
+---
+
+<BaseLayout title="Convergencia — prototipo aislado de Motion">
+  <main class="dev-page">
+    <header class="dev-page__header">
+      <span class="eyebrow">Prototipo aislado · Motion Language</span>
+      <h1>Convergencia de información</h1>
+      <p>
+        Dispersión → Normalización → Resultado. Los tres estados del escenario v2.1 (Fase V2.1-E),
+        con el control «Reproducir» que nunca existe en el Home. Estado final estable, sin bucle.
+      </p>
+    </header>
+
+    <Convergence showControls={true} />
+
+    <ol class="dev-page__legend">
+      <li>
+        <span class="dev-page__legend-title">01 · Dispersión</span>
+        <p>Ocho piezas de formato, tamaño y rotación distintos, una duplicada y una incompleta.</p>
+      </li>
+      <li>
+        <span class="dev-page__legend-title">02 · Normalización</span>
+        <p>Una estructura común de cuatro campos y seis registros: 8 → 6.</p>
+      </li>
+      <li>
+        <span class="dev-page__legend-title">03 · Resultado</span>
+        <p>Claridad, seguimiento y acción. Permanece indefinidamente, sin bucle.</p>
+      </li>
+    </ol>
+  </main>
+</BaseLayout>
+
+<style>
+  .dev-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .dev-page__header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dev-page__header h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    color: var(--color-navy);
+  }
+
+  .dev-page__header p {
+    max-width: 60ch;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  .dev-page__legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .dev-page__legend li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-gold-line);
+  }
+
+  .dev-page__legend-title {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
+  }
+
+  .dev-page__legend p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 640px) {
+    .dev-page__legend {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

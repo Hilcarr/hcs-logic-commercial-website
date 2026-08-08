@@ -1,0 +1,174 @@
+---
+// Caso destacado v2.1 — Fase V2.1-F. Copy literal de home-copy.md §Ejemplo de implementación.
+// Spec: visual-rebalancing-v2.1-spec.md §14 · responsive: v2.1-responsive-decisions.md §7 (R3).
+// Motion: motion-spec.md §C (secuencia editorial 01→02→03, una sola vez).
+//
+// Las tres escenas dejan de ser tres columnas iguales y pasan a narrativa escalonada:
+// Situación → Intervención → Mejora. La progresión la portan cuatro elementos que NO se
+// retiran en ningún rango (condición de la aprobación R3): filete de color, número con el
+// color de su etapa, tratamiento tonal de la imagen y conector (3 puntos ≥768 / raíl ≤767).
+//
+// Caso 03 sigue siendo placeholder documentado: caso-03-mejora.png se retiró en la Fase
+// V2.1-B por incumplir la regla de diversidad (mismo protagonista que el Hero). Pendiente
+// de caso-03-mejora-v2-desktop.png / -mobile.png (v2.1-launch-blockers.md BL-2).
+//
+// Los estilos viven en featured-case.css: el componente superaba las 800 líneas del límite
+// del proyecto. Mismo DOM y mismo motion, solo cambia dónde vive el CSS.
+import './featured-case.css';
+
+const steps = [
+  {
+    number: '01',
+    modifier: 'situacion',
+    src: '/assets/images/home/caso-01-situacion.png',
+    alt: 'Mesa de trabajo con papeles, notas adhesivas y libretas dispersas antes de la intervención.',
+    objectPosition: '50% 54%',
+    title: 'Situación inicial',
+    text: 'Información dispersa, seguimiento manual y poco tiempo para priorizar.',
+  },
+  {
+    number: '02',
+    modifier: 'intervencion',
+    src: '/assets/images/home/caso-02-intervencion.png',
+    alt: 'Persona escribiendo en una libreta junto al portátil, definiendo la solución sobre la mesa de trabajo.',
+    objectPosition: '58% 50%',
+    title: 'Nuestra intervención',
+    text: 'Diseñamos una solución simple para capturar, organizar y centralizar la información clave.',
+  },
+  {
+    number: '03',
+    modifier: 'mejora',
+    src: null,
+    placeholder: {
+      label: 'Placeholder · Pendiente',
+      // Versión corta para la caja de 3 columnas. El brief íntegro vive en briefFull
+      // (aria-label) y en v2.1-assets-inventory.md §5 — no se pierde información.
+      brief: ['Persona distinta al Hero', 'Mismo espacio · mesa despejada', 'Menos papeles · más luz', 'Sin celebración ni dashboard'],
+      briefFull: [
+        'Persona distinta a la del Hero, o manos sin rostro dominante',
+        'Mismo espacio de trabajo que Caso 01 y Caso 02',
+        'Mesa más despejada, menos papeles',
+        'Mayor luminosidad',
+        'Sin celebración, sin dashboard dominante',
+      ],
+      ratio: '3:2.05 desktop · 4:3 móvil',
+    },
+    title: 'Mejora obtenida',
+    text: 'Más claridad para decidir, menos tiempo buscando información y mejor coordinación.',
+  },
+];
+---
+
+<section id="proyectos" aria-labelledby="caso-titulo" class="case" data-case>
+  <div class="case__inner">
+    <div class="case__grid">
+      <div class="case__head">
+        <div class="case__text">
+          <span class="eyebrow">Ejemplo de implementación</span>
+          <h2 id="caso-titulo" class="case__title">Del desorden a la claridad</h2>
+          <span class="case__hairline" aria-hidden="true"></span>
+          <p>
+            Una necesidad concreta puede comenzar con información dispersa, seguimiento manual o falta de
+            coordinación. Organizamos la situación y construimos una respuesta práctica.
+          </p>
+        </div>
+
+        {/* Conector de cabecera: resume la progresión antes de verla (§14). Decorativo —
+            la misma información la dan el número y el titular de cada escena. ≤767 se
+            sustituye por el raíl vertical del propio listado. */}
+        <div class="case__connector" aria-hidden="true">
+          <span class="case__connector-dot case__connector-dot--situacion"></span>
+          <span class="case__connector-line"></span>
+          <span class="case__connector-dot case__connector-dot--intervencion"></span>
+          <span class="case__connector-line"></span>
+          <span class="case__connector-dot case__connector-dot--mejora"></span>
+        </div>
+      </div>
+
+      <ol class="case__steps">
+        {steps.map((step) => (
+          <li class={`case__step case__step--${step.modifier}`}>
+            <span class="case__rail-dot" aria-hidden="true"></span>
+
+            <div class="case__scene">
+              <span class="case__rule" aria-hidden="true"></span>
+              <div class="case__image">
+                {step.placeholder ? (
+                  <div
+                    class="case__placeholder"
+                    role="img"
+                    aria-label={`Placeholder de fotografía pendiente: ${step.placeholder.briefFull.join(', ')}. Proporción final: ${step.placeholder.ratio}`}
+                  >
+                    <span class="case__placeholder-eyebrow">{step.placeholder.label}</span>
+                    <div class="case__placeholder-brief">
+                      {step.placeholder.brief.map((line) => (
+                        <span>— {line}</span>
+                      ))}
+                    </div>
+                    <span class="case__placeholder-ratio">{step.placeholder.ratio}</span>
+                  </div>
+                ) : (
+                  <img
+                    src={step.src}
+                    alt={step.alt}
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    style={`object-position: ${step.objectPosition};`}
+                  />
+                )}
+
+                {/* 02 — tres hairlines claras al pie: la estructura apareciendo (§14) */}
+                {step.modifier === 'intervencion' && (
+                  <span class="case__structure" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                )}
+              </div>
+
+              {/* 03 — chip aprobado como copy canónico en la Fase V2.1-F */}
+              {step.modifier === 'mejora' && (
+                <p class="case__chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  Todo en un sitio
+                </p>
+              )}
+            </div>
+
+            <div class="case__caption">
+              <span class="case__hairline-track" aria-hidden="true"></span>
+              <span class="case__number">{step.number}</span>
+              <div class="case__caption-text">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  import { revealOnView, primeWillChange } from '../../scripts/reveal-on-view';
+
+  const section = document.querySelector<HTMLElement>('[data-case]');
+  if (section) {
+    const targets = section.querySelectorAll<HTMLElement>(
+      '.case__text, .case__step, .case__step .case__image img, .case__step .case__placeholder, .case__hairline-track, .case__rule, .case__connector-dot, .case__connector-line'
+    );
+
+    revealOnView(
+      section,
+      () => {
+        primeWillChange([...targets], 'opacity, transform');
+        section.classList.add('is-revealed');
+      },
+      { threshold: 0.25, rootMargin: '0px 0px -10% 0px' }
+    );
+  }
+</script>

@@ -1,0 +1,97 @@
+/* Tokens de diseño — fuente única: CLAUDE.md + visual-rebalancing-v2.1-spec.md
+   (05-claude-design/handoff-v2.1/specs/). No usar los valores provisionales de 03-brand-assets/. */
+
+:root {
+  /* Color — base y superficies v1 */
+  --color-ivory: #f7f3ec;
+  --color-ivory-deep: #f1ece3;
+  --color-navy: #0b1f3a;
+  --color-navy-soft: #183452;
+  --color-navy-ink: #071730;
+  --color-gold-line: #d6a13c; /* solo trazos, hairlines y decoración — nunca texto */
+  --color-gold-text: #8a6215; /* texto dorado sobre marfil/blanco, AA ≥4.5:1 */
+  --color-text: #10233f;
+  --color-muted: #62676f;
+  --color-border: #e6ded2; /* cálido — sobre marfil y blanco */
+  --color-white: #ffffff;
+
+  /*
+   * Regla de los tres dorados (crítica, Fase V2.1-0) — no son intercambiables:
+   *   --color-gold-line  #D6A13C  solo trazo/hairline/filete decorativo. Nunca texto.
+   *   --color-amber       #E8A72C  solo acción: CTA, riel activo, marco, índices.
+   *                                 Nunca texto sobre marfil o blanco.
+   *   --color-gold-text  #8A6215  el ÚNICO dorado que puede ser texto sobre marfil o blanco.
+   * El ámbar no sustituye al dorado decorativo: conviven con funciones distintas.
+   */
+
+  /* Color — acentos funcionales v2.1 (Visual Rebalancing v2.1, ver v2.1-tokens-inventory.md) */
+  --color-blue-identity: #3d6690; /* 4,54:1 sobre blanco. Trazo, filete, conector, borde de estado. NUNCA texto */
+  --color-blue-identity-text: #2f5578; /* 6,62:1 sobre marfil. Todo texto en azul identidad */
+  --color-blue-surface: #e7eef5; /* superficie de sección y fondo de cuadro de icono */
+  --color-amber: #e8a72c; /* acción: CTA, filete de acción, riel activo, marco. Solo sobre navy o como trazo */
+  --color-amber-surface: #fbedd3; /* fondo de icono y de paso activo */
+  --color-terracotta: #b4603a; /* necesidad y fricción. Solo trazo y velo. Nunca en botones ni CTA */
+  --color-terracotta-text: #8f4526; /* 5,74:1 sobre marfil. Texto de fricción */
+  --color-teal: #1c5a50; /* 6,93:1 sobre blanco. Resultado y confirmación. Solo cuando hay resultado real */
+  --color-text-body: #4e5865; /* 7,54:1 sobre blanco. Cuerpo de texto largo */
+
+  /* Color — auxiliares de superficie v2.1 (uso único y documentado, no son colores de marca) */
+  --color-teal-surface: #dce9e5; /* fondo de cuadro de icono verde */
+  --color-amber-ink: #3a2704; /* 8,4:1. Texto sobre botón ámbar */
+  --color-border-cool: #d4e1ec; /* hairline y borde de tarjeta sobre azul claro #E7EEF5 */
+  --color-outline-dashed: #c3ceda; /* contorno discontinuo — SOLO los módulos no seleccionados de Flexibilidad */
+  --color-icon-idle: #8b95a2; /* trazo de icono «en espera» de Cómo trabajamos. Decorativo, nunca texto */
+  --color-border-idle: #ddd4c6; /* borde de círculo en espera y tramo pendiente del riel */
+
+  /* Tipografía */
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Source Sans 3', system-ui, sans-serif;
+
+  /* Espaciado (base 8px) */
+  --space-unit: 8px;
+  --container-max: 1280px;
+  --margin-sm: 24px;
+  --margin-md: 40px;
+  --margin-lg: 64px;
+
+  /* Radios */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 8px; /* botón y tarjeta */
+  --radius-lg: 14px; /* media */
+  --radius-pill: 999px; /* píldora de etiqueta */
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-md: 0 8px 24px -12px rgba(11, 31, 58, 0.1);
+  --shadow-lg: 0 24px 60px -24px rgba(11, 31, 58, 0.14);
+
+  /*
+   * Rangos responsive oficiales — v2.1-responsive-decisions.md §1. Documentación de
+   * referencia: las custom properties no son válidas dentro de la condición de un
+   * @media, así que cada componente escribe el número literal en su media query.
+   *   ≥1280      desktop completo    @media (min-width: 1280px)
+   *   1024–1279  desktop compacto    @media (min-width: 1024px) and (max-width: 1279px)
+   *   768–1023   tablet              @media (min-width: 768px) and (max-width: 1023px)
+   *   641–767    tablet estrecha     @media (min-width: 641px) and (max-width: 767px)
+   *   ≤640       móvil               @media (max-width: 640px)
+   * Sustituyen a los antiguos --breakpoint-narrow (1000px) / --breakpoint-stack (800px).
+   * Migración de los componentes existentes: Fases B–G, según v2.1-implementation-plan.md.
+   */
+
+  /* Motion — motion-spec.md §0. Tokens de movimiento, fuente única para los 3 pilotos de Fase 5. */
+  --ease-entrada: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-salida: cubic-bezier(0.4, 0, 1, 1);
+  --ease-suave: cubic-bezier(0.33, 0, 0.2, 1);
+
+  --dur-xs: 240ms;
+  --dur-s: 400ms;
+  --dur-m: 600ms;
+  --dur-l: 900ms;
+  --dur-xl: 1150ms;
+  --stagger: 90ms;
+
+  --shift-s: 8px;
+  --shift-m: 16px;
+  --shift-l: 24px;
+}

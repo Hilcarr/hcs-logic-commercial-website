@@ -1,0 +1,91 @@
+---
+// Fase 5.5 — integración conceptual de Convergence.astro en el Home, en una única
+// ubicación: entre Pausa editorial y Situaciones que podemos resolver.
+// Lectura narrativa: Pausa editorial → información dispersa que converge →
+// claridad, seguimiento y acción → Situaciones concretas que HCS Logic puede resolver.
+// Copy aprobado por el usuario en la sesión de Fase 5.5 (no existía en home-copy.md).
+// Reutiliza Convergence.astro sin duplicar código: triggerOnView dispara la secuencia
+// una sola vez al entrar en el viewport, sin el botón "Reproducir" (showControls por
+// defecto es false).
+import Convergence from '../motion/Convergence.astro';
+---
+
+<section aria-labelledby="convergencia-titulo" class="convergence-section">
+  <div class="convergence-section__inner">
+    <div class="convergence-section__header">
+      <span class="eyebrow">Cómo ordenamos la información</span>
+      <h2 id="convergencia-titulo" class="convergence-section__title">De la dispersión a la acción</h2>
+      <p class="convergence-section__lead">
+        Documentos, mensajes y tareas dispersas se convierten en información clara, seguimiento y acciones
+        concretas.
+      </p>
+    </div>
+
+    <div class="convergence-section__stage">
+      <Convergence triggerOnView={true} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .convergence-section {
+    scroll-margin-top: 88px;
+    background: var(--color-white); /* v2.1 §7. Fase V2.1-E: la alternancia marfil
+      (Dispersión/Normalización) → blanco (Resultado) la resuelve el propio escenario
+      dentro de Convergence.astro, animando su background 600ms. */
+  }
+
+  .convergence-section__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(48px, 5.2vw, 88px) clamp(24px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(32px, 3.6vw, 48px);
+  }
+
+  .convergence-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 34rem;
+    text-align: center;
+  }
+
+  .convergence-section__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.625rem, 2.6vw, 2.375rem);
+    line-height: 1.14;
+    letter-spacing: -0.016em;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  .convergence-section__lead {
+    font-size: clamp(1rem, 1.1vw, 1.0625rem);
+    line-height: 1.62;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  /* Fase V2.1-E (resolución R-4): el escenario necesita más ancho que los 640px de la
+     Fase 5.5 — la tabla de Normalización y las ocho piezas no caben sin comprimirse.
+     ≥1280 ~800px · 1024–1279 700–760px · tablet y móvil, ancho disponible. */
+  .convergence-section__stage {
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .convergence-section__stage {
+      max-width: 760px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .convergence-section__stage {
+      max-width: 800px;
+    }
+  }
+</style>

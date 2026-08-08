@@ -1,0 +1,97 @@
+/* Reset y estilos base — replica los estilos globales del HTML aprobado (helmet/style). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* altura del header sticky aprobado */
+}
+
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--color-navy);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-gold-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* Etiqueta "eyebrow" — compartida entre secciones (Soluciones, Situaciones, Caso destacado,
+   Cómo trabajamos, Flexibilidad). Global a propósito: los estilos por componente de Astro
+   están aislados por defecto y no se heredan entre archivos .astro distintos. */
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-text);
+}
+
+/* Icono con stroke="currentColor" — mismo motivo que .eyebrow: los estilos de Astro
+   están aislados por componente y esta clase se reutiliza en Solutions/Situations/Process. */
+.icon-navy {
+  color: var(--color-navy-soft);
+}
+
+/* Icono con stroke="currentColor" en gold-line — usado en Benefits/Solutions/Situations/
+   Hero/FinalCta para trazos decorativos individuales que no comparten el color de un
+   .icon-navy ancestro. Mismo valor que --color-gold-line, sin cambio visual. */
+.icon-gold-line {
+  color: var(--color-gold-line);
+}
+
+/* Iconos v2.1 — mismo patrón que .icon-navy, uno por acento funcional (v2.1-tokens-inventory.md §8).
+   El SVG usa stroke="currentColor"; el color final lo pone la clase del contenedor, nunca un
+   literal hardcodeado en el atributo del SVG. */
+.icon-identity {
+  color: var(--color-blue-identity);
+}
+
+.icon-amber {
+  color: var(--color-amber);
+}
+
+.icon-terracotta {
+  color: var(--color-terracotta);
+}
+
+.icon-teal {
+  color: var(--color-teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

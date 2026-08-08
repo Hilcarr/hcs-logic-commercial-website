@@ -1,0 +1,453 @@
+---
+// Flexibilidad v2.1 — Fase V2.1-F. Copy de home-copy.md §Flexibilidad (texto sin cambios) y
+// los tres rótulos aprobados de la visualización (spec §16). Responsive: §9 (R5).
+//
+// Sustituye la metáfora de dos barras («Lo necesario» sólida / «Lo excesivo» punteada) por la
+// aprobada en v2.1: 12 módulos propuestos, 4 que resuelven la necesidad. Con las barras se
+// retira también su secuencia de motion y el rótulo «Lo excesivo», que desaparece del copy.
+//
+// Los tres rótulos son los únicos permitidos dentro de la visualización, sin más explicación:
+//   Lo disponible · Lo necesario · La solución adecuada
+//
+// El marco ámbar es un elemento de la propia rejilla (grid-column/grid-row con span), nunca un
+// rectángulo posicionado a mano: así encuadra los cuatro módulos a cualquier ancho, y al
+// transponer de 4×3 a 3×4 sigue anclado a la esquina superior izquierda.
+const OUTER_MODULES = 8;
+---
+
+<section aria-labelledby="flexibilidad-titulo" class="flex-section" data-flex>
+  <div class="flex-section__inner">
+    <div class="flex-section__box">
+      <div class="flex-section__text">
+        <span class="eyebrow">Una solución a tu medida</span>
+        <h2 id="flexibilidad-titulo" class="flex-section__title">
+          La solución correcta no siempre es <em>la más grande.</em>
+        </h2>
+        <p>
+          A veces basta con corregir un flujo, organizar información o mejorar una página. Otras necesidades
+          requieren automatización, integración o una solución personalizada. Definimos el nivel adecuado sin
+          agregar complejidad innecesaria.
+        </p>
+
+        {/* Refuerzo editorial — Home Asset Map v1.1, segunda pasada visual (4 activos, sin correo).
+            Objetos pequeños de la biblioteca visual, recortados a mosaico cuadrado consistente.
+            Decorativos: la idea ya la dice el párrafo de al lado — no añaden copy nuevo. Los
+            pequeños desfaces verticales (--source-offset) son a propósito: evitan la lectura de
+            barra de iconos/toolbar, mismos 4 en desktop y móvil. */}
+        <ul class="flex-section__sources" aria-hidden="true">
+          <li><img src="/assets/images/home/flex-icon-chat.png" alt="" width="128" height="128" decoding="async" /></li>
+          <li><img src="/assets/images/home/flex-icon-pdf.png" alt="" width="128" height="128" decoding="async" /></li>
+          <li><img src="/assets/images/home/flex-icon-checklist.png" alt="" width="128" height="128" decoding="async" /></li>
+          <li><img src="/assets/images/home/flex-icon-voice-note.png" alt="" width="128" height="128" decoding="async" /></li>
+        </ul>
+      </div>
+
+      {/* Visualización decorativa: la idea que ilustra ya está dicha en el párrafo de al lado */}
+      <div class="flex-section__viz" aria-hidden="true">
+        <span class="flex-section__label flex-section__label--available">Lo disponible</span>
+
+        <div class="flex-section__grid">
+          <div class="flex-section__frame">
+            <span class="flex-section__frame-label">Lo necesario</span>
+            <div class="flex-section__frame-grid">
+              <span class="flex-section__module flex-section__module--picked"></span>
+              <span class="flex-section__module flex-section__module--picked"></span>
+              <span class="flex-section__module flex-section__module--picked"></span>
+              <span class="flex-section__module flex-section__module--picked"></span>
+            </div>
+          </div>
+
+          {Array.from({ length: OUTER_MODULES }).map(() => (
+            <span class="flex-section__module"></span>
+          ))}
+        </div>
+
+        <p class="flex-section__outcome">
+          <span class="flex-section__outcome-line"></span>
+          La solución adecuada
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fondo a sangre (Fase V2.1-F): el max-width pasa de la <section> al __inner */
+  .flex-section {
+    background: var(--color-blue-surface); /* v2.1 §16 */
+  }
+
+  .flex-section__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(48px, 5vw, 84px) clamp(24px, 5vw, 64px);
+  }
+
+  .flex-section__box {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(32px, 4.2vw, 72px);
+    display: grid;
+    grid-template-columns: 60fr 40fr;
+    gap: clamp(32px, 4vw, 72px);
+    align-items: center;
+  }
+
+  .flex-section__text {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 32rem;
+  }
+
+  .flex-section__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.875rem, 3.2vw, 2.875rem);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  .flex-section__title em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .flex-section__text p {
+    font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
+    line-height: 1.68;
+    color: var(--color-text-body);
+    max-width: 30rem;
+    text-wrap: pretty;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Refuerzo editorial — fila pequeña de objetos (Home Asset Map v1.1, segunda pasada).
+     Sin sombra ni radio propios: nada que los lea como botón o chip de toolbar — el
+     tratamiento de recorte ya viene resuelto en el propio PNG (§6 del encargo). El
+     desfase vertical alterno (--source-offset) es la única "composición": rompe la
+     alineación perfecta sin convertirlo en una tarjeta ni añadir fondo.
+     --------------------------------------------------------------------------- */
+  .flex-section__sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 26px;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flex-section__sources img {
+    display: block;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+  }
+
+  .flex-section__sources li {
+    transform: translateY(var(--source-offset, 0));
+  }
+
+  .flex-section__sources li:nth-child(2) {
+    --source-offset: -5px;
+  }
+
+  .flex-section__sources li:nth-child(3) {
+    --source-offset: 4px;
+  }
+
+  .flex-section__sources li:nth-child(4) {
+    --source-offset: -3px;
+  }
+
+  /* ≥1024: la columna de texto tiene más aire que le sobra al párrafo — la fila lo
+     aprovecha con más separación, sin estirarse hasta rozar la visualización de la
+     derecha (que vive en su propia columna de la rejilla, nunca comparte ancho). */
+  @media (min-width: 1024px) {
+    .flex-section__sources {
+      gap: 38px;
+    }
+  }
+
+  /* ≤640: aire extra respecto al párrafo y, más abajo, respecto a «Lo disponible» —
+     en una columna, el bloque de texto y la visualización quedan más pegados. */
+  /* El gap se ajusta al hueco real disponible en el ancho mínimo probado del proyecto
+     (360px, v2.1-g-qa-report.md): 4 objetos de 54px con más separación que esta
+     desbordarían a dos filas ahí. En 390–640 sobra aire de todos modos. */
+  @media (max-width: 640px) {
+    .flex-section__sources {
+      margin-top: 34px;
+      gap: 10px;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Visualización — 12 módulos propuestos, 4 que resuelven la necesidad
+     --------------------------------------------------------------------------- */
+  .flex-section__viz {
+    --flex-frame-inset: 9px;
+    --flex-grid-gap: 12px;
+    --flex-module-ratio: 3 / 2;
+    display: flex;
+    flex-direction: column;
+    /* Holgura suficiente para que «Lo necesario», que sobresale del marco, no toque
+       el rótulo «Lo disponible» de arriba */
+    gap: 22px;
+    width: 100%;
+  }
+
+  .flex-section__label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-blue-identity-text);
+  }
+
+  .flex-section__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--flex-grid-gap);
+    /* dense rellena el hueco igual en 4×3 y en 3×4 tras anclar el marco */
+    grid-auto-flow: row dense;
+  }
+
+  /* El marco ocupa 2×2 celdas reales de la rejilla y se ancla a la esquina superior
+     izquierda: si se deja que el grid lo recoloque, «Lo necesario» se desplaza al
+     transponer y la metáfora deja de leerse (§9). */
+  .flex-section__frame {
+    position: relative;
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+    margin: calc(var(--flex-frame-inset) * -1);
+    padding: var(--flex-frame-inset);
+    /* BL-5: --color-amber puro sobre blanco queda en 2,10:1 (bajo 1.4.11). Mezcla local con
+       navy solo en este borde — el token global y el resto de usos del ámbar no cambian. */
+    border: 1px solid color-mix(in srgb, var(--color-amber) 70%, var(--color-navy) 30%);
+    border-radius: var(--radius-sm);
+  }
+
+  /* El rótulo interrumpe el trazo superior del marco, como una leyenda */
+  .flex-section__frame-label {
+    position: absolute;
+    top: 0;
+    left: calc(var(--flex-frame-inset) + 2px);
+    transform: translateY(-50%);
+    padding: 0 6px;
+    background: var(--color-white);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
+    white-space: nowrap;
+  }
+
+  /* Los cuatro módulos elegidos comparten gap con la rejilla exterior, así que se
+     alinean con los ocho de fuera sin cálculos adicionales */
+  .flex-section__frame-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--flex-grid-gap);
+    height: 100%;
+  }
+
+  .flex-section__module {
+    display: block;
+    aspect-ratio: var(--flex-module-ratio);
+    border: 1px dashed var(--color-outline-dashed);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Los cuatro que resuelven la necesidad: navy sólido, sin contorno discontinuo */
+  .flex-section__module--picked {
+    aspect-ratio: auto;
+    border: 0;
+    background: var(--color-navy);
+  }
+
+  .flex-section__outcome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
+  }
+
+  .flex-section__outcome-line {
+    width: 44px;
+    height: 1px;
+    flex-shrink: 0;
+    background: var(--color-gold-line);
+    transform-origin: left center;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Responsive — punto exacto de cambio: 767 (§9)
+     --------------------------------------------------------------------------- */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .flex-section__box {
+      grid-template-columns: 58fr 42fr;
+    }
+
+    .flex-section__viz {
+      --flex-frame-inset: 8px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .flex-section__box {
+      grid-template-columns: 1fr;
+    }
+
+    .flex-section__viz {
+      --flex-frame-inset: 8px;
+      max-width: 480px;
+    }
+  }
+
+  /* ≤767 — transposición a 3×4. El bloque 2×2 sigue anclado arriba a la izquierda. */
+  @media (max-width: 767px) {
+    .flex-section__viz {
+      --flex-frame-inset: 7px;
+      --flex-grid-gap: 10px;
+      max-width: 340px;
+    }
+
+    .flex-section__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .flex-section__viz {
+      max-width: 100%;
+    }
+
+    /* «La solución adecuada» separada de la rejilla para que no colisione (§9) */
+    .flex-section__outcome {
+      margin-top: 14px;
+    }
+  }
+
+  /* ============================================================
+     Motion — secuencia única al entrar en viewport: aparecen los 12 módulos, los
+     ocho no necesarios quedan como contorno, los cuatro elegidos se confirman,
+     aparece el marco ámbar y cierra «La solución adecuada».
+     Sin barras animadas, sin loop, sin cambio de layout.
+     ============================================================ */
+  .flex-section__box,
+  .flex-section__module,
+  .flex-section__frame-label,
+  .flex-section__outcome {
+    opacity: 1;
+    transform: none;
+  }
+
+  .flex-section__frame,
+  .flex-section__outcome-line {
+    opacity: 1;
+  }
+
+  :global(html.js) .flex-section__box {
+    opacity: 0;
+    transform: translateY(var(--shift-m));
+    transition:
+      opacity var(--dur-m) var(--ease-entrada),
+      transform var(--dur-m) var(--ease-entrada);
+  }
+
+  /* Los ocho de fuera entran primero, con stagger corto */
+  :global(html.js) .flex-section__grid > .flex-section__module {
+    opacity: 0;
+    transition: opacity var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 1.5 + var(--mod-delay, 0ms));
+  }
+
+  :global(html.js) .flex-section__grid > .flex-section__module:nth-of-type(2) { --mod-delay: 40ms; }
+  :global(html.js) .flex-section__grid > .flex-section__module:nth-of-type(3) { --mod-delay: 80ms; }
+  :global(html.js) .flex-section__grid > .flex-section__module:nth-of-type(4) { --mod-delay: 120ms; }
+  :global(html.js) .flex-section__grid > .flex-section__module:nth-of-type(5) { --mod-delay: 160ms; }
+  :global(html.js) .flex-section__grid > .flex-section__module:nth-of-type(6) { --mod-delay: 200ms; }
+  :global(html.js) .flex-section__grid > .flex-section__module:nth-of-type(7) { --mod-delay: 240ms; }
+  :global(html.js) .flex-section__grid > .flex-section__module:nth-of-type(8) { --mod-delay: 280ms; }
+
+  /* Los cuatro elegidos se confirman después */
+  :global(html.js) .flex-section__module--picked {
+    opacity: 0;
+    transform: scale(0.94);
+    transition:
+      opacity var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 5 + var(--mod-delay, 0ms)),
+      transform var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 5 + var(--mod-delay, 0ms));
+  }
+
+  :global(html.js) .flex-section__frame-grid .flex-section__module:nth-child(2) { --mod-delay: 50ms; }
+  :global(html.js) .flex-section__frame-grid .flex-section__module:nth-child(3) { --mod-delay: 100ms; }
+  :global(html.js) .flex-section__frame-grid .flex-section__module:nth-child(4) { --mod-delay: 150ms; }
+
+  /* Y por último el marco y el cierre */
+  :global(html.js) .flex-section__frame {
+    opacity: 0;
+    transition: opacity var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 8);
+  }
+
+  :global(html.js) .flex-section__frame-label,
+  :global(html.js) .flex-section__outcome {
+    opacity: 0;
+    transition: opacity var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 9);
+  }
+
+  :global(html.js) .flex-section__outcome-line {
+    transform: scaleX(0);
+    transition: transform var(--dur-s) var(--ease-entrada) calc(var(--stagger) * 9);
+  }
+
+  :global(html.js) .flex-section.is-revealed .flex-section__box,
+  :global(html.js) .flex-section.is-revealed .flex-section__module,
+  :global(html.js) .flex-section.is-revealed .flex-section__frame,
+  :global(html.js) .flex-section.is-revealed .flex-section__frame-label,
+  :global(html.js) .flex-section.is-revealed .flex-section__outcome {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html.js) .flex-section.is-revealed .flex-section__outcome-line {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flex-section__box,
+    .flex-section__module,
+    .flex-section__frame,
+    .flex-section__frame-label,
+    .flex-section__outcome,
+    .flex-section__outcome-line {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { revealOnView, primeWillChange } from '../../scripts/reveal-on-view';
+
+  const section = document.querySelector<HTMLElement>('[data-flex]');
+  if (section) {
+    const targets = section.querySelectorAll<HTMLElement>(
+      '.flex-section__box, .flex-section__module, .flex-section__frame, .flex-section__frame-label, .flex-section__outcome, .flex-section__outcome-line'
+    );
+
+    revealOnView(section, () => {
+      primeWillChange([...targets], 'opacity, transform');
+      section.classList.add('is-revealed');
+    });
+  }
+</script>

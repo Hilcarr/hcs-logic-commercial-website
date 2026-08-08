@@ -1,0 +1,408 @@
+---
+// Soluciones v2.1 — Fase V2.1-D. Reescritura estructural: sustituye la jerarquía 2+3
+// (una tarjeta navy destacada + tres secundarias) por cinco superficies blancas
+// comparables, diferenciadas solo por filete superior + fondo de icono (v2.1-responsive-
+// decisions.md §5, spec v2.1 §6). Copy literal de home-copy.md §Soluciones, sin cambios.
+// Orden invariable en los cinco rangos: Mejoras puntuales · Páginas web · Automatizaciones
+// · Integraciones · Sistemas a medida.
+const solutions = [
+  {
+    accent: 'amber',
+    span: 2,
+    pill: 'Punto de partida frecuente',
+    title: 'Mejoras puntuales',
+    body: 'Optimizamos flujos y organizamos información para que tu negocio funcione mejor.',
+    icon: 'sliders',
+  },
+  {
+    accent: 'identity',
+    span: 2,
+    title: 'Páginas web',
+    body: 'Creamos sitios claros, profesionales y enfocados en comunicar y generar oportunidades.',
+    icon: 'card',
+  },
+  {
+    accent: 'identity',
+    span: 2,
+    title: 'Automatizaciones',
+    body: 'Eliminamos tareas repetitivas con soluciones prácticas que ahorran tiempo y reducen errores.',
+    icon: 'automation',
+  },
+  {
+    accent: 'teal',
+    span: 3,
+    title: 'Integraciones',
+    body: 'Conectamos herramientas y datos para que la información fluya donde debe estar.',
+    icon: 'integration',
+  },
+  {
+    accent: 'navy',
+    span: 3,
+    title: 'Sistemas a medida',
+    body: 'Construimos herramientas y sistemas adaptados cuando la operación necesita algo más específico.',
+    icon: 'custom',
+  },
+];
+---
+
+<section id="soluciones" aria-labelledby="soluciones-titulo" class="solutions">
+  <div class="solutions__inner">
+    <div class="solutions__header">
+      <span class="eyebrow">Soluciones</span>
+      <h2 id="soluciones-titulo" class="solutions__title">Soluciones para cada necesidad</h2>
+    </div>
+
+    <div class="solutions__grid">
+      {
+        solutions.map((item) => (
+          <article class="solutions__card" data-accent={item.accent}>
+            <div class="solutions__card-top">
+              <div class="solutions__icon" aria-hidden="true">
+                {item.icon === 'sliders' && (
+                  <svg width="28" height="28" viewBox="0 0 30 30" fill="none" class="icon-navy">
+                    <line x1="4" y1="10" x2="26" y2="10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    <line x1="4" y1="20" x2="26" y2="20" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    <circle cx="11" cy="10" r="3.4" fill="#F7F3EC" stroke="currentColor" stroke-width="1.3" />
+                    <circle cx="20" cy="20" r="3.4" fill="#F7F3EC" stroke="currentColor" stroke-width="1.3" />
+                  </svg>
+                )}
+                {item.icon === 'card' && (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="icon-navy">
+                    <rect x="2" y="4" width="20" height="16" rx="2.2" stroke="currentColor" stroke-width="1.25" />
+                    <line x1="2" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="1.25" class="icon-gold-line" />
+                  </svg>
+                )}
+                {item.icon === 'automation' && (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="icon-navy">
+                    <path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+                    <path
+                      d="M11.4 13.6 8.8 16l2.6 2.4"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="icon-gold-line"
+                    />
+                  </svg>
+                )}
+                {item.icon === 'integration' && (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="icon-navy">
+                    <circle cx="6.5" cy="12" r="3.4" stroke="currentColor" stroke-width="1.25" />
+                    <circle cx="17.5" cy="12" r="3.4" stroke="currentColor" stroke-width="1.25" />
+                    <line x1="10.2" y1="12" x2="13.8" y2="12" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" class="icon-gold-line" />
+                  </svg>
+                )}
+                {item.icon === 'custom' && (
+                  <svg width="28" height="28" viewBox="0 0 30 30" fill="none" class="icon-navy">
+                    <rect
+                      x="15"
+                      y="2.6"
+                      width="17.5"
+                      height="17.5"
+                      rx="2.4"
+                      transform="rotate(45 15 2.6)"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      class="icon-gold-line"
+                    />
+                    <circle cx="15" cy="15" r="3.2" stroke="currentColor" stroke-width="1.3" />
+                  </svg>
+                )}
+              </div>
+              {item.pill && <span class="solutions__pill">{item.pill}</span>}
+            </div>
+
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .solutions {
+    scroll-margin-top: 88px;
+    background: var(--color-blue-surface);
+  }
+
+  .solutions__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 56px clamp(24px, 5vw, 56px);
+  }
+
+  .solutions__header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 40rem;
+    margin-bottom: clamp(32px, 3.6vw, 48px);
+  }
+
+  .solutions__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.4vw, 3.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  /* Geometría — v2.1-responsive-decisions.md §5. Rejilla de 6 columnas, spans declarados
+     por rango (no calculados), altura de fila igualada con stretch. */
+  .solutions__grid {
+    --sol-cols: 6;
+    --sol-gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(var(--sol-cols), 1fr);
+    gap: var(--sol-gap);
+    align-items: stretch;
+  }
+
+  /* Orden fijo: Mejoras puntuales · Páginas web · Automatizaciones (span 2 cada una) ·
+     Integraciones · Sistemas a medida (span 3 cada una). La segunda fila no debe leerse
+     como más importante por ocupar más ancho: misma tarjeta, mismo padding, mismo icono. */
+  .solutions__grid > article:nth-child(1),
+  .solutions__grid > article:nth-child(2),
+  .solutions__grid > article:nth-child(3) {
+    grid-column: span 2;
+  }
+
+  .solutions__grid > article:nth-child(4),
+  .solutions__grid > article:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  /* Cinco superficies blancas comparables — CLAUDE.md: autorizadas solo si la diferenciación
+     funcional (filete + fondo de icono) nunca se retira y ninguna se lee como básica,
+     estándar o premium. */
+  .solutions__card {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    border-top: 3px solid var(--accent);
+    box-shadow: var(--shadow-sm);
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .solutions__card[data-accent='amber'] {
+    --accent: var(--color-amber);
+    --icon-bg: var(--color-amber-surface);
+  }
+
+  .solutions__card[data-accent='identity'] {
+    --accent: var(--color-blue-identity);
+    --icon-bg: var(--color-blue-surface);
+  }
+
+  .solutions__card[data-accent='teal'] {
+    --accent: var(--color-teal);
+    --icon-bg: var(--color-teal-surface);
+  }
+
+  .solutions__card[data-accent='navy'] {
+    --accent: var(--color-navy);
+    --icon-bg: var(--color-ivory-deep);
+  }
+
+  .solutions__card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .solutions__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background: var(--icon-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 200ms var(--ease-suave);
+  }
+
+  .solutions__card:hover .solutions__icon,
+  .solutions__card:focus-within .solutions__icon {
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .solutions__icon {
+      transition: none !important;
+    }
+  }
+
+  .solutions__pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
+    border: 1px solid var(--color-border-cool);
+    border-radius: var(--radius-pill);
+    padding: 6px 13px;
+    text-align: right;
+  }
+
+  .solutions__card h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    color: var(--color-navy);
+  }
+
+  .solutions__card p {
+    font-size: 15px;
+    line-height: 1.58;
+    color: var(--color-text-body);
+    text-wrap: pretty;
+  }
+
+  /* 1024–1279: idéntico a ≥1280 salvo padding de sección y de tarjeta reducidos. */
+  @media (max-width: 1279px) {
+    .solutions__inner {
+      padding: 40px clamp(24px, 4vw, 40px);
+    }
+
+    .solutions__card {
+      padding: 26px 24px;
+    }
+
+    .solutions__card h3 {
+      font-size: 23px;
+    }
+  }
+
+  /* 768–1023: rejilla de 2 columnas. Sistemas a medida (5ª) ocupa las dos para no dejar
+     una tarjeta huérfana con la mitad del ancho vacía — R2, no es un tratamiento
+     destacado: mismo icono, mismo titular, mismo padding que las otras cuatro. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .solutions__inner {
+      padding: 32px clamp(24px, 4vw, 32px);
+    }
+
+    .solutions__grid {
+      --sol-cols: 2;
+    }
+
+    .solutions__grid > article:nth-child(1),
+    .solutions__grid > article:nth-child(2),
+    .solutions__grid > article:nth-child(3),
+    .solutions__grid > article:nth-child(4) {
+      grid-column: span 1;
+    }
+
+    .solutions__grid > article:nth-child(5) {
+      grid-column: span 2;
+    }
+
+    .solutions__card {
+      padding: 24px 22px;
+    }
+
+    .solutions__icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .solutions__icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .solutions__card h3 {
+      font-size: 23px;
+    }
+  }
+
+  /* 641–767: dos columnas compactas (spec §5, valor por defecto). La quinta ocupa las
+     dos, igual que en 768–1023. Se cae a una columna solo si aparece compresión real
+     al validar — pendiente de verificación visual en esta fase. */
+  @media (min-width: 641px) and (max-width: 767px) {
+    .solutions__inner {
+      padding: 32px 24px;
+    }
+
+    .solutions__grid {
+      --sol-cols: 2;
+      --sol-gap: 14px;
+    }
+
+    .solutions__grid > article:nth-child(1),
+    .solutions__grid > article:nth-child(2),
+    .solutions__grid > article:nth-child(3),
+    .solutions__grid > article:nth-child(4) {
+      grid-column: span 1;
+    }
+
+    .solutions__grid > article:nth-child(5) {
+      grid-column: span 2;
+    }
+
+    .solutions__card {
+      padding: 22px 20px;
+    }
+
+    .solutions__icon {
+      width: 46px;
+      height: 46px;
+    }
+
+    .solutions__icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .solutions__card h3 {
+      font-size: 23px;
+    }
+  }
+
+  /* ≤640: una columna, mismo orden, tarjetas más compactas. */
+  @media (max-width: 640px) {
+    .solutions__inner {
+      padding: 24px 20px;
+    }
+
+    .solutions__grid {
+      --sol-cols: 1;
+      --sol-gap: 12px;
+    }
+
+    .solutions__grid > article:nth-child(1),
+    .solutions__grid > article:nth-child(2),
+    .solutions__grid > article:nth-child(3),
+    .solutions__grid > article:nth-child(4),
+    .solutions__grid > article:nth-child(5) {
+      grid-column: span 1;
+    }
+
+    .solutions__card {
+      padding: 20px 18px;
+    }
+
+    .solutions__icon {
+      width: 46px;
+      height: 46px;
+    }
+
+    .solutions__icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .solutions__card h3 {
+      font-size: 23px;
+    }
+  }
+</style>

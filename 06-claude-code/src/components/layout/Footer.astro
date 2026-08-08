@@ -1,0 +1,188 @@
+---
+// Footer — reconstruye la versión aprobada (HTML v1, líneas 506-546).
+// Nosotros y Recursos no se renderizan: no tienen páginas reales todavía.
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="footer__logo-link" data-close-all>
+          <img src="/assets/logos/header-logo-horizontal.png" alt="HCS Logic" class="footer__logo" width="140" height="50" loading="lazy" />
+        </a>
+        <p class="footer__tagline">Soluciones adaptadas a tu realidad, no al revés.</p>
+      </div>
+
+      <nav aria-label="Navegación del pie" class="footer__col">
+        <h3 class="footer__col-title">Navegación</h3>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#proyectos">Proyectos</a>
+      </nav>
+
+      <nav aria-label="Información" class="footer__col">
+        <h3 class="footer__col-title">Información</h3>
+        <a href="#contacto">Diagnóstico y contacto</a>
+        <span class="footer__muted">Política de privacidad <em>· próximamente</em></span>
+      </nav>
+
+      <div class="footer__col">
+        <h3 class="footer__col-title">Contacto</h3>
+        <a href="mailto:hilcarr@gmail.com">hilcarr@gmail.com</a>
+        <a href="#contacto" class="footer__cta">Hablemos<span class="footer__cta-line" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <p>© {year} HCS Logic</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-ivory-deep);
+    /* v2.1 §18 — antes 1px var(--color-border). Recoge el ámbar del botón del CTA. */
+    border-top: 2px solid var(--color-amber);
+  }
+
+  .footer__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(36px, 4.2vw, 72px) clamp(24px, 5vw, 64px) clamp(20px, 2.4vw, 34px);
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    column-gap: clamp(32px, 3.6vw, 64px);
+    row-gap: clamp(32px, 3.6vw, 64px);
+    align-items: start;
+  }
+
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 20rem;
+  }
+
+  .footer__logo-link {
+    display: inline-flex;
+  }
+
+  .footer__logo {
+    height: 50px;
+    width: auto;
+    display: block;
+  }
+
+  .footer__tagline {
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--color-muted);
+  }
+
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer__col-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
+  }
+
+  .footer__col a {
+    font-size: 14.5px;
+    color: var(--color-navy-soft);
+    padding: 3px 0;
+  }
+
+  .footer__col a:hover {
+    color: var(--color-gold-text);
+  }
+
+  .footer__muted {
+    font-size: 14.5px;
+    color: var(--color-muted);
+    padding: 3px 0;
+  }
+
+  .footer__muted em {
+    font-size: 11.5px;
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  .footer__cta {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--color-navy);
+    align-self: start;
+  }
+
+  .footer__cta:hover {
+    color: var(--color-gold-text);
+  }
+
+  .footer__cta-line {
+    width: 16px;
+    height: 1px;
+    background: var(--color-gold-line);
+  }
+
+  .footer__col a:focus-visible,
+  .footer__logo-link:focus-visible,
+  .footer__cta:focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 2px;
+  }
+
+  .footer__cta:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .footer__bar {
+    margin-top: clamp(32px, 3.4vw, 52px);
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer__bar p {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  /* Breakpoints reales del diseño aprobado */
+  @media (max-width: 1000px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer__bar {
+      margin-top: clamp(32px, 3.6vw, 64px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+      row-gap: 26px;
+    }
+
+    .footer__bar {
+      margin-top: 26px;
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+{
+  "name": "hcs-logic-home",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/source-sans-3": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.0",
+    "astro": "^7.1.6"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

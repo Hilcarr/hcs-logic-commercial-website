@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #EDE7DC; font-family: 'Source Sans 3', system-ui, sans-serif; color: #10233F; }
+  a { color: #8A6215; }
+  a:hover { color: #0B1F3A; }
+</style>
+</helmet>
+
+<section style="display: flex; flex-direction: column; gap: 32px; padding: 48px 48px 64px;">
+
+  <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch;">
+    <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8F4526;">Turno 4 · Mitad inferior · móvil 390</span>
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.1; color: #0B1F3A;">Las cuatro secciones inferiores en móvil</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #62676F;">Lógica propia, no la versión desktop apilada. El desktop está en <a href="HCS Logic - Home inferior en contexto.dc.html">la vista contextual de la mitad inferior</a>.</p>
+  </div>
+
+  <div id="4a" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Caso destacado</span>
+      <div style="width: 390px; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6215;">Ejemplo de implementación</span>
+          <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.12; letter-spacing: -0.018em; color: #0B1F3A;">Del desorden a la claridad</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E5865;">Una necesidad concreta puede comenzar con información dispersa, seguimiento manual o falta de coordinación. Organizamos la situación y construimos una respuesta práctica.</p>
+        </div>
+
+        <div style="display: flex; gap: 16px;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 0; padding-top: 6px; flex-shrink: 0;">
+            <span style="width: 9px; height: 9px; border-radius: 999px; border: 1px solid #B4603A;"></span>
+            <span style="width: 1px; flex: 1; background: #D6A13C;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px; flex: 1;">
+            <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: #E4DED4;">
+              <img src="assets/images/home/caso-01-situacion.png" alt="Mesa de trabajo con papeles y libretas dispersas." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 54%; filter: saturate(0.72) contrast(1.04);" />
+              <span style="position: absolute; inset: 0; background: rgba(180,96,58,0.10); mix-blend-mode: multiply;"></span>
+              <span style="position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #B4603A;"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; padding-bottom: 6px;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #8F4526;">01</span>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1.2; color: #0B1F3A;">Situación inicial</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #4E5865;">Información dispersa, seguimiento manual y poco tiempo para priorizar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 16px; margin-top: -18px;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 0; padding-top: 6px; flex-shrink: 0;">
+            <span style="width: 9px; height: 9px; border-radius: 999px; border: 1px solid #3D6690;"></span>
+            <span style="width: 1px; flex: 1; background: #D6A13C;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px; flex: 1;">
+            <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: #DCE3EB;">
+              <img src="assets/images/home/caso-02-intervencion.png" alt="Persona escribiendo en una libreta junto al portátil." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 58% 50%; filter: saturate(0.86);" />
+              <span style="position: absolute; inset: 0; background: rgba(61,102,144,0.09); mix-blend-mode: multiply;"></span>
+              <span style="position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #3D6690;"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; padding-bottom: 6px;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #2F5578;">02</span>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.2; color: #0B1F3A;">Nuestra intervención</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #4E5865;">Diseñamos una solución simple para capturar, organizar y centralizar la información clave.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 16px; margin-top: -18px;">
+          <div style="display: flex; flex-direction: column; align-items: center; padding-top: 6px; flex-shrink: 0;">
+            <span style="width: 9px; height: 9px; border-radius: 999px; background: #1C5A50;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px; flex: 1;">
+            <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: #DDE7E3; box-shadow: 0 20px 44px -24px rgba(11,31,58,0.35);">
+              <img src="assets/images/home/caso-03-mejora.png" alt="Persona trabajando con la información ya organizada." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 52% 50%; filter: saturate(0.9) brightness(1.06);" />
+              <span style="position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #1C5A50;"></span>
+              <span style="position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 7px; background: rgba(247,243,236,0.94); border-radius: 2px; padding: 6px 10px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1C5A50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>
+                <span style="font-size: 10.5px; font-weight: 600; color: #1C5A50;">Todo en un sitio</span>
+              </span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #1C5A50;">03</span>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2; color: #0B1F3A;">Mejora obtenida</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #4E5865;">Más claridad para decidir, menos tiempo buscando información y mejor coordinación.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Cómo trabajamos</span>
+      <div style="width: 390px; background: #F7F3EC; border: 1px solid #E6DED2; border-radius: 14px; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px;">
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Cómo trabajamos</span>
+          <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.14; letter-spacing: -0.016em; color: #0B1F3A;">Un proceso simple y enfocado</h2>
+          <span style="font-size: 12px; color: #62676F;">Paso 02 de 4</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0;">
+
+          <div style="display: flex; gap: 18px;">
+            <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+              <span style="width: 56px; height: 56px; border-radius: 999px; background: #E7EEF5; border: 1px solid #3D6690; display: flex; align-items: center; justify-content: center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7.4" stroke="#2F5578" stroke-width="1.5" /><line x1="16.4" y1="16.4" x2="21" y2="21" stroke="#2F5578" stroke-width="1.5" stroke-linecap="round" /></svg>
+              </span>
+              <span style="width: 2px; flex: 1; background: #E8A72C; min-height: 26px;"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; padding-bottom: 26px; flex: 1;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #2F5578;">01</span>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Entendemos</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #62676F;">Escuchamos tu necesidad y comprendemos cómo funciona hoy tu operación.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 18px;">
+            <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+              <span style="width: 56px; height: 56px; border-radius: 999px; background: #FBEDD3; border: 1px solid #E8A72C; display: flex; align-items: center; justify-content: center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="4" y1="19" x2="20" y2="19" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /><line x1="7.5" y1="19" x2="7.5" y2="12" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /><line x1="12" y1="19" x2="12" y2="7.5" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /><line x1="16.5" y1="19" x2="16.5" y2="14" stroke="#8A6215" stroke-width="1.5" stroke-linecap="round" /></svg>
+              </span>
+              <span style="width: 2px; flex: 1; background: #DDD4C6; min-height: 26px;"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; padding-bottom: 26px; flex: 1;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215;">02</span>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Analizamos</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4E5865;">Identificamos qué está causando fricción y dónde existen oportunidades de mejora.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 18px;">
+            <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+              <span style="width: 56px; height: 56px; border-radius: 999px; border: 1px solid #DDD4C6; display: flex; align-items: center; justify-content: center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18.5 6 12l8.6-8.6a2.2 2.2 0 0 1 3.1 3.1L9.1 15 4 18.5Z" stroke="#8B95A2" stroke-width="1.5" stroke-linejoin="round" /></svg>
+              </span>
+              <span style="width: 2px; flex: 1; background: #DDD4C6; min-height: 26px;"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; padding-bottom: 26px; flex: 1;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #62676F;">03</span>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Diseñamos</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #62676F;">Proponemos una solución adecuada, proporcional y adaptada a tu realidad.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 18px;">
+            <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+              <span style="width: 56px; height: 56px; border-radius: 999px; border: 1px solid #DDD4C6; display: flex; align-items: center; justify-content: center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 15.5 8 11l3.4 3.4L20 6" stroke="#8B95A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.6 6H20v4.4" stroke="#8B95A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; flex: 1;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #62676F;">04</span>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.16; color: #0B1F3A;">Implementamos y mejoramos</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #62676F;">Ponemos la solución en marcha, la probamos y ajustamos para obtener resultados sostenibles.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Flexibilidad</span>
+      <div style="width: 390px; background: #E7EEF5; border-radius: 14px; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Una solución a tu medida</span>
+          <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.12; letter-spacing: -0.018em; color: #0B1F3A;">La solución correcta no siempre es <span style="font-style: italic; font-weight: 400;">la más grande.</span></h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E5865;">A veces basta con corregir un flujo, organizar información o mejorar una página. Otras necesidades requieren automatización, integración o una solución personalizada. Definimos el nivel adecuado sin agregar complejidad innecesaria.</p>
+        </div>
+
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+          <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #62676F;">Lo disponible</span>
+        </div>
+
+        <div style="padding: 26px 20px 20px; background: #FFFFFF; border-radius: 8px;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 44px); gap: 10px;">
+            <div style="position: relative; grid-column: span 2; grid-row: span 2; margin: -8px; padding: 8px; border: 1px solid #E8A72C; border-radius: 4px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px;">
+              <span style="position: absolute; left: 9px; top: -8px; background: #FFFFFF; padding: 0 6px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Lo necesario</span>
+              <span style="border-radius: 3px; background: #0B1F3A;"></span>
+              <span style="border-radius: 3px; background: #0B1F3A;"></span>
+              <span style="border-radius: 3px; background: #0B1F3A;"></span>
+              <span style="border-radius: 3px; background: #0B1F3A;"></span>
+            </div>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+            <span style="border-radius: 3px; border: 1px dashed #C3CEDA;"></span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 40px; height: 1px; background: #E8A72C;"></span>
+          <span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">La solución adecuada</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">CTA final</span>
+      <div style="width: 390px; border-radius: 14px; overflow: hidden;">
+        <div style="position: relative; overflow: hidden; background: #0B1F3A; padding: 40px 24px 44px;">
+          <div aria-hidden="true" style="position: absolute; right: -30%; top: -10%; width: 78%; height: 120%; background: #071730; border-radius: 999px 0 0 999px;"></div>
+          <svg viewBox="0 0 520 420" fill="none" aria-hidden="true" style="position: absolute; right: -60px; top: 0; height: 100%; width: auto; opacity: 0.5;">
+            <path d="M520 6C330 66 214 190 236 414" stroke="#D6A13C" stroke-width="1.6" opacity="0.5" />
+            <path d="M520 92C382 140 300 234 316 414" stroke="#D6A13C" stroke-width="1.3" opacity="0.34" />
+          </svg>
+          <span aria-hidden="true" style="position: absolute; right: 22%; top: 15%; width: 8px; height: 8px; border-radius: 999px; background: #E8A72C;"></span>
+          <span aria-hidden="true" style="position: absolute; right: 20.4%; top: 13.4%; width: 24px; height: 24px; border-radius: 999px; border: 1px solid rgba(232,167,44,0.42);"></span>
+
+          <div style="position: relative; display: flex; flex-direction: column; gap: 18px;">
+            <span style="width: 56px; height: 2px; background: #E8A72C;"></span>
+            <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.018em; color: #F7F3EC;">Cuéntanos qué está dificultando tu trabajo.</h2>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: rgba(247,243,236,0.86);">No necesitas llegar con la solución definida. Podemos ayudarte a entender el problema y encontrar el siguiente paso.</p>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+              <a href="#4a" style="display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 15px 26px; border-radius: 8px; background: #E8A72C; color: #3A2704; font-size: 15.5px; font-weight: 600; text-decoration: none; box-shadow: 0 16px 34px -20px rgba(232,167,44,0.7);" style-hover="color: #3A2704;">Háblanos de tu necesidad</a>
+              <a href="#4a" style="display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 15px 26px; border-radius: 8px; background: transparent; border: 1px solid rgba(247,243,236,0.52); color: #F7F3EC; font-size: 15.5px; font-weight: 500; text-decoration: none;" style-hover="color: #F7F3EC;">Conocer cómo trabajamos</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: #F1ECE3; border-top: 2px solid #E8A72C; padding: 28px 24px 22px; display: flex; flex-direction: column; gap: 22px;">
+          <img src="assets/logo-horizontal.png" alt="HCS Logic" style="height: 44px; width: auto; display: block;" />
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4E5865;">Soluciones adaptadas a tu realidad, no al revés.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+            <div style="display: flex; flex-direction: column; gap: 11px;">
+              <h3 style="margin: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Navegación</h3>
+              <a href="#4a" style="font-size: 14px; color: #183452; text-decoration: none;">Soluciones</a>
+              <a href="#4a" style="font-size: 14px; color: #183452; text-decoration: none;">Cómo trabajamos</a>
+              <a href="#4a" style="font-size: 14px; color: #183452; text-decoration: none;">Proyectos</a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 11px;">
+              <h3 style="margin: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6215;">Contacto</h3>
+              <a href="#4a" style="font-size: 14px; color: #183452; text-decoration: none;">Diagnóstico y contacto</a>
+              <a href="#4a" style="font-size: 14px; color: #183452; text-decoration: none;">hilcarr@gmail.com</a>
+            </div>
+          </div>
+          <div style="padding-top: 14px; border-top: 1px solid #E6DED2;">
+            <p style="margin: 0; font-size: 12.5px; color: #62676F;">© 2026 HCS Logic</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="margin: 0; max-width: 100ch; font-size: 13px; line-height: 1.6; color: #62676F;">Cada sección tiene lógica propia en móvil. Caso destacado: un raíl vertical con los tres puntos de color conecta las escenas, en lugar del escalonado horizontal. Cómo trabajamos: la progresión pasa a raíl vertical con el tramo recorrido en ámbar. Flexibilidad: la rejilla pasa de 4×3 a 3×4 y el marco «Lo necesario» sigue ocupando 2×2. CTA y Footer viajan juntos para que la transición ámbar se lea en una sola pantalla.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px; padding: 24px 48px 64px; border-top: 1px solid #E6DED2;">
+
+  <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch;">
+    <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #1C5A50;">Turno 3 · Convergencia definitiva</span>
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.1; color: #0B1F3A;">Los tres estados, uno al lado del otro</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #62676F;">Sin animación y sin controles. Ocho piezas fragmentadas → seis registros en una estructura común → tres resultados abiertos.</p>
+  </div>
+
+  <div id="3a" style="display: flex; gap: 24px; align-items: flex-start;">
+
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 902px;">
+      <div style="display: flex; align-items: baseline; gap: 12px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: #8F4526;">01</span>
+        <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8F4526;">Dispersión</span>
+      </div>
+      <div style="width: 902px; height: 502px; border: 1px solid #E6DED2; border-radius: 14px; background: #F7F3EC; overflow: hidden; position: relative;">
+        <div style="position: absolute; inset: 0;">
+
+          <div style="position: absolute; left: 48px; top: 66px; width: 168px; transform: rotate(-6deg); background: #FFFFFF; border: 1px solid #E6DED2; border-top: 3px solid #B4603A; border-radius: 2px; padding: 14px 15px; box-sizing: border-box; box-shadow: 0 14px 30px -20px rgba(11,31,58,.55); display: flex; flex-direction: column; gap: 8px;">
+            <span style="font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #8F4526;">Documento</span>
+            <span style="display: block; height: 4px; width: 92%; background: #E6DED2;"></span>
+            <span style="display: block; height: 4px; background: #E6DED2;"></span>
+            <span style="display: block; height: 4px; width: 78%; background: #E6DED2;"></span>
+            <span style="display: block; height: 4px; width: 88%; background: #E6DED2;"></span>
+            <span style="display: block; height: 4px; width: 46%; background: #E6DED2;"></span>
+          </div>
+
+          <div style="position: absolute; left: 300px; top: 48px; width: 196px; transform: rotate(4deg); background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 4px; padding: 12px 14px; box-sizing: border-box; box-shadow: 0 14px 28px -20px rgba(11,31,58,.5); display: flex; flex-direction: column; gap: 9px;">
+            <span style="display: flex; align-items: center; gap: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+              <span style="font-size: 11px; color: #10233F;">Pedido 4471</span>
+            </span>
+            <span style="display: block; height: 4px; width: 90%; background: #E6DED2;"></span>
+            <span style="display: block; height: 4px; width: 62%; background: #E6DED2;"></span>
+          </div>
+
+          <div style="position: absolute; left: 568px; top: 80px; width: 150px; transform: rotate(-5deg); background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px 14px 14px 2px; padding: 12px 14px; box-sizing: border-box; box-shadow: 0 12px 24px -18px rgba(11,31,58,.5);">
+            <span style="font-size: 12px; color: #10233F; line-height: 1.4;">¿Lo enviaron ya?</span>
+          </div>
+
+          <div style="position: absolute; left: 716px; top: 160px; width: 158px; transform: rotate(5deg); background: #F1ECE3; border: 1px solid #E6DED2; border-left: 3px solid #B4603A; border-radius: 2px; padding: 11px 14px; box-sizing: border-box; display: flex; align-items: center; gap: 10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" /></svg>
+            <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 11.5px; color: #10233F;">Llamada · 14:20</span><span style="font-size: 10px; color: #62676F;">sin registrar</span></span>
+          </div>
+
+          <div style="position: absolute; left: 60px; top: 270px; width: 176px; transform: rotate(3deg); background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 2px; padding: 13px 14px; box-sizing: border-box; box-shadow: 0 12px 26px -20px rgba(11,31,58,.5); display: flex; flex-direction: column; gap: 9px;">
+            <span style="font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #62676F;">Formulario</span>
+            <span style="display: block; height: 15px; border: 1px solid #E6DED2; border-radius: 2px;"></span>
+            <span style="display: block; height: 15px; border: 1px solid #E6DED2; border-radius: 2px;"></span>
+            <span style="display: block; height: 15px; border: 1px solid #B4603A; border-radius: 2px;"></span>
+          </div>
+
+          <div style="position: absolute; left: 330px; top: 330px; width: 190px; transform: rotate(-4deg); background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 2px; box-sizing: border-box; overflow: hidden; box-shadow: 0 14px 28px -20px rgba(11,31,58,.5); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 22px);">
+            <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+            <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2; background: rgba(180,96,58,.14);"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+            <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+            <span style="background: #F1ECE3; border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span></span>
+          </div>
+
+          <div style="position: absolute; left: 536px; top: 252px; width: 196px; transform: rotate(-6deg); background: #F7F3EC; border: 1px dashed #D9CFC0; border-radius: 4px; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+              <span style="display: flex; align-items: center; gap: 8px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                <span style="font-size: 11px; color: #8F4526;">Pedido 4471</span>
+              </span>
+              <span style="font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8F4526;">duplicado</span>
+            </span>
+            <span style="display: block; height: 4px; width: 90%; background: #E6DED2;"></span>
+          </div>
+
+          <div style="position: absolute; left: 300px; top: 190px; width: 138px; transform: rotate(6deg); background: #FBF3D8; border: 1px solid #EBDCA9; border-radius: 2px; padding: 12px 13px; box-sizing: border-box; box-shadow: 0 10px 22px -16px rgba(11,31,58,.45); display: flex; flex-direction: column; gap: 7px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 12px; color: #4A3406; line-height: 1.35;">falta el importe…</span>
+            <span style="display: block; height: 3px; width: 60%; background: #E4D3A0;"></span>
+          </div>
+
+          <div style="position: absolute; left: 48px; top: 440px; display: flex; align-items: center; gap: 14px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1; color: #B4603A;">8</span>
+            <span style="font-size: 12px; line-height: 1.45; color: #62676F; max-width: 26ch;">piezas en seis formatos distintos, una duplicada y una incompleta.</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 902px;">
+      <div style="display: flex; align-items: baseline; gap: 12px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: #2F5578;">02</span>
+        <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #2F5578;">Normalización</span>
+      </div>
+      <div style="width: 902px; height: 502px; border: 1px solid #E6DED2; border-radius: 14px; background: #F7F3EC; overflow: hidden; position: relative;">
+        <div style="position: absolute; left: 40px; right: 40px; top: 34px;">
+
+          <div style="display: grid; grid-template-columns: 30px 1.5fr 1fr 1.7fr 104px; align-items: center; gap: 14px; padding-bottom: 9px; border-bottom: 1px solid #D6A13C;">
+            <span></span>
+            <span style="font-size: 9.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #2F5578;">Quién</span>
+            <span style="font-size: 9.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #2F5578;">Cuándo</span>
+            <span style="font-size: 9.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #2F5578;">Qué pide</span>
+            <span style="font-size: 9.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #2F5578;">Estado</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 30px 1.5fr 1fr 1.7fr 104px; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #E6DED2; background: #FFFFFF;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
+            <span style="font-size: 13px; color: #10233F;">Comercial Vega</span>
+            <span style="font-size: 13px; color: #62676F;">12 mar</span>
+            <span style="font-size: 13px; color: #62676F;">Presupuesto revisado</span>
+            <span style="font-size: 11.5px; color: #1C5A50;">Completo</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 30px 1.5fr 1fr 1.7fr 104px; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #E6DED2; background: #FFFFFF;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+            <span style="font-size: 13px; color: #10233F;">Pedido 4471</span>
+            <span style="font-size: 13px; color: #62676F;">12 mar</span>
+            <span style="font-size: 13px; color: #62676F;">Confirmar envío</span>
+            <span style="font-size: 11.5px; color: #8F4526;">Duplicado fusionado</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 30px 1.5fr 1fr 1.7fr 104px; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #E6DED2; background: #FFFFFF;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7 7 0 0 1-7 7H8l-4 3v-5.5A7 7 0 0 1 11 5h2a7 7 0 0 1 7 7Z" /></svg>
+            <span style="font-size: 13px; color: #10233F;">Taller Ríos</span>
+            <span style="font-size: 13px; color: #62676F;">13 mar</span>
+            <span style="font-size: 13px; color: #62676F;">Estado del envío</span>
+            <span style="font-size: 11.5px; color: #1C5A50;">Completo</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 30px 1.5fr 1fr 1.7fr 104px; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #E6DED2; background: #FFFFFF;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" /></svg>
+            <span style="font-size: 13px; color: #10233F;">Llamada 14:20</span>
+            <span style="font-size: 13px; color: #62676F;">13 mar</span>
+            <span style="font-size: 13px; color: #62676F;">Cambio de dirección</span>
+            <span style="font-size: 11.5px; color: #1C5A50;">Registrado</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 30px 1.5fr 1fr 1.7fr 104px; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #E6DED2; background: #FFFFFF;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8" /><path d="M8 12h8" /></svg>
+            <span style="font-size: 13px; color: #10233F;">Alta web</span>
+            <span style="font-size: 13px; color: #62676F;">14 mar</span>
+            <span style="font-size: 13px; color: #62676F;">Solicitud de contacto</span>
+            <span style="font-size: 11.5px; color: #8F4526;">Importe pendiente</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 30px 1.5fr 1fr 1.7fr 104px; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #E6DED2; background: #FFFFFF;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /><path d="M9 9v11" /></svg>
+            <span style="font-size: 13px; color: #10233F;">Control de pedidos</span>
+            <span style="font-size: 13px; color: #62676F;">14 mar</span>
+            <span style="font-size: 13px; color: #62676F;">Cuadrar cantidades</span>
+            <span style="font-size: 11.5px; color: #1C5A50;">Completo</span>
+          </div>
+
+          <div style="margin-top: 26px; display: flex; align-items: center; gap: 14px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1; color: #8F4526;">8</span>
+            <svg width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true"><path d="M0 5h22" stroke="#D6A13C" stroke-width="1.2" /><path d="m19 1.6 3.4 3.4L19 8.4" stroke="#D6A13C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1; color: #2F5578;">6</span>
+            <span style="font-size: 12px; line-height: 1.45; color: #62676F; max-width: 34ch;">registros con los mismos campos. El duplicado se fusiona; la nota pasa a ser un dato pendiente.</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 902px;">
+      <div style="display: flex; align-items: baseline; gap: 12px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: #1C5A50;">03</span>
+        <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1C5A50;">Resultado</span>
+      </div>
+      <div style="width: 902px; height: 502px; border: 1px solid #E6DED2; border-radius: 14px; background: #FFFFFF; overflow: hidden; position: relative;">
+        <div style="position: absolute; left: 56px; right: 56px; top: 108px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div style="padding: 26px 32px 0 0; border-top: 1px solid #1C5A50; display: flex; flex-direction: column; gap: 14px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #1C5A50;">01</span>
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Claridad</span>
+            <span style="font-size: 14px; line-height: 1.55; color: #62676F;">Una sola entrada, sin buscar en seis sitios.</span>
+          </div>
+          <div style="padding: 26px 32px 0; border-top: 1px solid #1C5A50; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 14px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #1C5A50;">02</span>
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Seguimiento</span>
+            <span style="font-size: 14px; line-height: 1.55; color: #62676F;">Se ve qué falta y quién lo tiene.</span>
+          </div>
+          <div style="padding: 26px 0 0 32px; border-top: 1px solid #E8A72C; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 14px;">
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #8A6215;">03</span>
+            <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Acción</span>
+            <span style="font-size: 14px; line-height: 1.55; color: #62676F;">Se decide, se responde y queda hecho.</span>
+          </div>
+        </div>
+        <div style="position: absolute; left: 56px; top: 372px; display: flex; align-items: center; gap: 14px;">
+          <span style="width: 240px; height: 1px; background: #D6A13C;"></span>
+          <span style="font-size: 11.5px; color: #62676F;">Ocho piezas dispersas → un registro claro.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="margin: 0; max-width: 100ch; font-size: 13px; line-height: 1.6; color: #62676F;">Lo que cambia en 02 respecto a la versión anterior: las piezas no solo se alinean, se <strong style="font-weight: 600; color: #10233F;">convierten en una estructura común</strong> — mismos cuatro campos para las seis fuentes, icono de origen a la izquierda y columna de estado a la derecha. Ahí se lee la correspondencia de campos, la fusión del duplicado y el dato que sigue pendiente. El contador 8 → 6 hace explícita la reducción.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 40px; padding: 24px 48px 64px; border-top: 1px solid #E6DED2;">
+
+  <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch;">
+    <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Turno 2 · Iteración</span>
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.1; color: #0B1F3A;">Azul identidad, Hero editorial, cinco soluciones al mismo nivel</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #62676F;">Menos apariencia de interfaz, más composición. El ritmo de fondos deja de ser una alternancia y pasa a apoyarse en superficie, profundidad y escala.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+
+    <div id="2a" style="display: flex; flex-direction: column; gap: 14px; width: 900px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #2F5578; border-radius: 999px; padding: 4px 12px;">2a</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Sistema cromático v2.1 — con azul identidad</span>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 26px;">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;">
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <div style="height: 64px; border-radius: 8px; background: #0B1F3A;"></div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Base · navy</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;"><span style="font-family: 'Source Serif 4', Georgia, serif;">#0B1F3A</span> · anclaje. 16–18%.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <div style="height: 64px; border-radius: 8px; border: 1px solid #E6DED2; background: linear-gradient(to right, #FFFFFF 0 50%, #F7F3EC 50% 100%);"></div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Superficie</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;"><span style="font-family: 'Source Serif 4', Georgia, serif;">#FFFFFF · #F7F3EC</span> · 25–28% y 42–46%.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <div style="height: 64px; border-radius: 8px; background: #3D6690; position: relative; overflow: hidden;"><span style="position: absolute; left: 0; bottom: 0; width: 100%; height: 22px; background: #E7EEF5;"></span></div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #2F5578;">Identidad · azul</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;"><span style="font-family: 'Source Serif 4', Georgia, serif;">#3D6690</span> · iconos, enlaces, conectores, activos. Superficie <span style="font-family: 'Source Serif 4', Georgia, serif;">#E7EEF5</span>, texto <span style="font-family: 'Source Serif 4', Georgia, serif;">#2F5578</span>. 4–6%.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <div style="height: 64px; border-radius: 8px; border: 1px solid #E6DED2; background: #F7F3EC; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 12px;">
+              <span style="display: block; height: 1px; background: #D6A13C;"></span>
+              <span style="display: block; height: 1px; background: #E6DED2;"></span>
+            </div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Estructura</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;"><span style="font-family: 'Source Serif 4', Georgia, serif;">#D6A13C · #E6DED2</span> · solo trazo.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <div style="height: 64px; border-radius: 8px; background: #B4603A;"></div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8F4526;">Necesidad</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;"><span style="font-family: 'Source Serif 4', Georgia, serif;">#B4603A</span> · fricción. 1–2%.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <div style="height: 64px; border-radius: 8px; background: #E8A72C;"></div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Acción</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;"><span style="font-family: 'Source Serif 4', Georgia, serif;">#E8A72C</span> · CTA y energía. 3–4%.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <div style="height: 64px; border-radius: 8px; background: #1C5A50;"></div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1C5A50;">Resultado</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;"><span style="font-family: 'Source Serif 4', Georgia, serif;">#1C5A50</span> · confirmación. 1–2%.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px; justify-content: flex-end;">
+            <div style="height: 64px; border-radius: 8px; border: 1px dashed #E6DED2; display: flex; align-items: center; justify-content: center; gap: 10px;">
+              <span style="width: 16px; height: 16px; border-radius: 4px; background: #7A3FB0; opacity: .25;"></span>
+              <span style="width: 16px; height: 16px; border-radius: 4px; background: #22C7E0; opacity: .25;"></span>
+              <span style="font-size: 18px; color: #B4603A;">✕</span>
+            </div>
+            <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #62676F;">Fuera</span>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #62676F;">Morado, cyan, neón y degradados.</p>
+          </div>
+
+        </div>
+
+        <div style="border-top: 1px solid #E6DED2; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Distribución orientativa del Home</span>
+          <div style="display: flex; height: 26px; border-radius: 4px; overflow: hidden; border: 1px solid #E6DED2;">
+            <div style="flex: 44; background: #F7F3EC;"></div>
+            <div style="flex: 26; background: #FFFFFF;"></div>
+            <div style="flex: 17; background: #0B1F3A;"></div>
+            <div style="flex: 5; background: #3D6690;"></div>
+            <div style="flex: 4; background: #E8A72C;"></div>
+            <div style="flex: 2; background: #B4603A;"></div>
+            <div style="flex: 2; background: #1C5A50;"></div>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Media del Home completo, no una cuota por sección. Una sección puede ser íntegramente navy o íntegramente blanca mientras el conjunto se mantenga en este reparto.</p>
+        </div>
+
+        <div style="border-top: 1px solid #E6DED2; padding-top: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Ritmo de fondos — sin alternancia obligatoria</span>
+          <div style="display: flex; align-items: stretch; gap: 3px; height: 52px;">
+            <div style="flex: 1; background: #F7F3EC; border: 1px solid #E6DED2; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #62676F;">Hero</div>
+            <div style="flex: 1; background: #FFFFFF; border: 1px solid #E6DED2; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #62676F;">Beneficios</div>
+            <div style="flex: 1.2; background: #E7EEF5; border: 1px solid #D5E0EC; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #2F5578;">Soluciones</div>
+            <div style="flex: 0.8; background: #0B1F3A; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: rgba(247,243,236,.75);">Pausa</div>
+            <div style="flex: 1; background: #F1ECE3; border: 1px solid #E6DED2; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #62676F;">Situaciones</div>
+            <div style="flex: 1.2; background: #FFFFFF; border: 1px solid #E6DED2; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #62676F;">Caso</div>
+            <div style="flex: 1; background: #F7F3EC; border: 1px solid #E6DED2; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #62676F;">Cómo</div>
+            <div style="flex: 0.8; background: #E7EEF5; border: 1px solid #D5E0EC; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #2F5578;">Flexib.</div>
+            <div style="flex: 0.9; background: #0B1F3A; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; color: #E8A72C;">CTA</div>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Cuatro superficies (marfil, blanco, azul claro, navy) más variación de densidad y escala. El contraste no depende de un patrón fijo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="2b" style="display: flex; flex-direction: column; gap: 14px; width: 1740px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #2F5578; border-radius: 999px; padding: 4px 12px;">2b</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Hero v2.1 — composición editorial, sin marco de panel</span>
+      </div>
+
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+        <div style="width: 1280px; background: #F7F3EC; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 56px; align-items: center; padding: 56px 56px 60px;">
+
+            <div style="max-width: 38rem;">
+              <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 46px; line-height: 1.06; letter-spacing: -0.02em; color: #0B1F3A; text-wrap: pretty;">Resolvemos problemas reales.<br />Construimos soluciones que hacen avanzar <span style="font-style: italic; font-weight: 400;">tu negocio.</span></h1>
+              <p style="margin: 22px 0 0; font-size: 17px; line-height: 1.62; color: #62676F; max-width: 32rem; text-wrap: pretty;">Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras puntuales y páginas web hasta automatizaciones, integraciones y sistemas personalizados.</p>
+              <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px;">
+                <a href="#2b" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 30px; border-radius: 8px; background: #0B1F3A; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: inset 0 -3px 0 #E8A72C;" style-hover="background: #071730; color: #FFFFFF;">Cuéntanos qué necesitas mejorar</a>
+                <a href="#2b" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 30px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6DED2; color: #2F5578; font-size: 15px; font-weight: 600; text-decoration: none;" style-hover="border-color: #3D6690; color: #2F5578;">Explorar soluciones</a>
+              </div>
+              <div style="margin-top: 24px; display: flex; align-items: center; gap: 11px;">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="flex-shrink: 0;"><circle cx="10" cy="10" r="9" stroke="#D6A13C" stroke-width="1.2" /><path d="M6 10.2 8.7 12.8 14 7.5" stroke="#8A6215" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span style="font-size: 14.5px; color: #62676F;">Soluciones adaptadas a tu realidad, no al revés.</span>
+              </div>
+            </div>
+
+            <div style="position: relative; aspect-ratio: 1 / 0.9;">
+
+              <div style="position: absolute; right: -64px; top: 4%; width: 76%; height: 74%; background: #0B1F3A; border-radius: 14px 0 0 14px;"></div>
+              <div style="position: absolute; left: 0; top: 11%; width: 60%; aspect-ratio: 4 / 3.2; border-radius: 10px; overflow: hidden; box-shadow: 0 34px 64px -30px rgba(11,31,58,0.5);">
+                <img src="assets/images/home/hero-conversacion-desktop.png" alt="Dos personas conversando sobre una necesidad de trabajo." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 56% 42%;" />
+              </div>
+
+              <div style="position: absolute; left: 2%; top: 62%; width: 57%; background: #FBF8F2; border-left: 3px solid #B4603A; border-radius: 3px; padding: 14px 16px; transform: rotate(-1deg); box-shadow: 0 18px 36px -22px rgba(11,31,58,.55);">
+                <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.38; color: #0B1F3A; text-wrap: pretty;">Necesitamos mejorar el seguimiento y organizar la información.</p>
+              </div>
+
+              <div style="position: absolute; right: 4%; top: 7%; width: 30%; background: #FFFFFF; border-radius: 2px; padding: 12px 13px; transform: rotate(3.5deg); box-shadow: 0 16px 30px -20px rgba(7,23,48,.7); display: flex; flex-direction: column; gap: 7px;">
+                <span style="font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8F4526;">Documento</span>
+                <span style="display: block; height: 3px; background: #E6DED2;"></span>
+                <span style="display: block; height: 3px; width: 82%; background: #E6DED2;"></span>
+                <span style="display: block; height: 3px; width: 90%; background: #E6DED2;"></span>
+              </div>
+
+              <div style="position: absolute; right: 24%; top: 41%; width: 40%; background: #F7F3EC; border-radius: 3px; padding: 10px 12px; transform: rotate(-2deg); box-shadow: 0 14px 26px -18px rgba(7,23,48,.6); display: flex; align-items: center; gap: 9px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                <span style="font-size: 11.5px; color: #10233F;">Correo con el pedido</span>
+              </div>
+
+              <div style="position: absolute; right: 2%; top: 52%; width: 33%; background: #FFFFFF; border-radius: 12px 12px 12px 2px; padding: 10px 12px; transform: rotate(1.5deg); box-shadow: 0 14px 26px -18px rgba(7,23,48,.6);">
+                <span style="font-size: 11.5px; color: #10233F; line-height: 1.35; display: block;">¿Te llegó lo de ayer?</span>
+              </div>
+
+              <div style="position: absolute; right: 9%; top: 65%; width: 24%; aspect-ratio: 3 / 2.1; background: #FFFFFF; border-radius: 3px; overflow: hidden; transform: rotate(-3deg); box-shadow: 0 14px 26px -18px rgba(7,23,48,.6); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);">
+                <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2; background: rgba(180,96,58,.12);"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                <span style="background: #F1ECE3; border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span></span>
+              </div>
+
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;">
+                <div style="padding: 14px 16px 4px 0; border-top: 1px solid #D6A13C; display: flex; flex-direction: column; gap: 9px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2" /><path d="M2.5 9h19" /></svg>
+                  <span style="font-size: 14px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Página web</span>
+                </div>
+                <div style="padding: 14px 16px 4px; border-top: 1px solid #D6A13C; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 9px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" /><path d="M11.4 13.6 8.8 16l2.6 2.4" /></svg>
+                  <span style="font-size: 14px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Automatización</span>
+                </div>
+                <div style="padding: 14px 0 4px 16px; border-top: 1px solid #D6A13C; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 9px;">
+                  <svg width="22" height="22" viewBox="0 0 30 30" fill="none" stroke="#3D6690" stroke-width="1.3" aria-hidden="true"><rect x="15" y="3.4" width="16.4" height="16.4" rx="2.2" transform="rotate(45 15 3.4)" /><circle cx="15" cy="15" r="3.2" /></svg>
+                  <span style="font-size: 14px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Herramienta a medida</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Móvil · 390</span>
+          <div style="width: 390px; background: #F7F3EC; border: 1px solid #E6DED2; border-radius: 14px; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px;">
+            <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.08; letter-spacing: -0.02em; color: #0B1F3A; text-wrap: pretty;">Resolvemos problemas reales.<br />Construimos soluciones que hacen avanzar <span style="font-style: italic; font-weight: 400;">tu negocio.</span></h1>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #62676F; text-wrap: pretty;">Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras puntuales y páginas web hasta automatizaciones, integraciones y sistemas personalizados.</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <a href="#2b" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 22px; border-radius: 8px; background: #0B1F3A; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: inset 0 -3px 0 #E8A72C;" style-hover="color: #FFFFFF;">Cuéntanos qué necesitas mejorar</a>
+              <a href="#2b" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 22px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6DED2; color: #2F5578; font-size: 15px; font-weight: 600; text-decoration: none;">Explorar soluciones</a>
+            </div>
+
+            <div style="position: relative; margin-top: 4px;">
+              <div style="width: 84%; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 44px -26px rgba(11,31,58,.5);">
+                <img src="assets/images/home/hero-conversacion-desktop.png" alt="Dos personas conversando sobre una necesidad de trabajo." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 58% 42%;" />
+              </div>
+              <div style="position: absolute; right: 0; top: 3%; width: 40%; background: #FFFFFF; border-radius: 2px; padding: 10px 11px; transform: rotate(3deg); box-shadow: 0 14px 26px -18px rgba(7,23,48,.6); display: flex; flex-direction: column; gap: 6px;">
+                <span style="font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8F4526;">Documento</span>
+                <span style="display: block; height: 3px; background: #E6DED2;"></span>
+                <span style="display: block; height: 3px; width: 78%; background: #E6DED2;"></span>
+              </div>
+              <div style="position: absolute; right: 2%; top: 52%; width: 52%; background: #F7F3EC; border-radius: 3px; padding: 9px 11px; transform: rotate(-2deg); box-shadow: 0 12px 22px -16px rgba(7,23,48,.55); display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                <span style="font-size: 11px; color: #10233F;">Correo con el pedido</span>
+              </div>
+              <div style="position: relative; margin-top: -14px; margin-left: 4%; width: 78%; background: #FBF8F2; border-left: 3px solid #B4603A; border-radius: 3px; padding: 12px 14px; transform: rotate(-1deg); box-shadow: 0 16px 30px -20px rgba(11,31,58,.5);">
+                <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.38; color: #0B1F3A;">Necesitamos mejorar el seguimiento y organizar la información.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 11px; padding: 13px 0; border-top: 1px solid #D6A13C;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0;"><rect x="2.5" y="4" width="19" height="15" rx="2" /><path d="M2.5 9h19" /></svg>
+                <span style="font-size: 14.5px; font-weight: 600; color: #0B1F3A;">Página web</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 11px; padding: 13px 0; border-top: 1px solid #E6DED2;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 8h11a4 4 0 0 1 0 8H9" /><path d="M11.4 13.6 8.8 16l2.6 2.4" /></svg>
+                <span style="font-size: 14.5px; font-weight: 600; color: #0B1F3A;">Automatización</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 11px; padding: 13px 0; border-top: 1px solid #E6DED2;">
+                <svg width="20" height="20" viewBox="0 0 30 30" fill="none" stroke="#3D6690" stroke-width="1.3" aria-hidden="true" style="flex-shrink: 0;"><rect x="15" y="3.4" width="16.4" height="16.4" rx="2.2" transform="rotate(45 15 3.4)" /><circle cx="15" cy="15" r="3.2" /></svg>
+                <span style="font-size: 14.5px; font-weight: 600; color: #0B1F3A;">Herramienta a medida</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p style="margin: 0; max-width: 92ch; font-size: 13px; line-height: 1.6; color: #62676F;">El navy ya no encierra nada: es un bloque que sangra por la derecha y sobre el que se apoyan los papeles. Cuatro fuentes con formatos, tamaños y rotaciones distintos (documento, correo, mensaje, hoja) más la cita. Las tres respuestas son columnas abiertas con hairline dorada, no tarjetas. En móvil no se replica el panel: foto + cita + dos fuentes superpuestas + respuestas como lista con hairlines, sin contenedor.</p>
+    </div>
+
+    <div id="2c" style="display: flex; flex-direction: column; gap: 14px; width: 1740px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #2F5578; border-radius: 999px; padding: 4px 12px;">2c</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Soluciones v2.1 — cinco al mismo nivel</span>
+      </div>
+
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+        <div style="width: 1280px; background: #E7EEF5; border-radius: 14px; padding: 56px; box-sizing: border-box;">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 32px;">
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 40rem;">
+              <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Soluciones</span>
+              <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 42px; line-height: 1.1; letter-spacing: -0.018em; color: #0B1F3A; text-wrap: pretty;">Soluciones para cada necesidad</h2>
+            </div>
+            <span style="width: 120px; height: 1px; background: #D6A13C; margin-bottom: 14px;"></span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px;">
+
+            <article style="grid-column: span 2; background: #FFFFFF; border-radius: 8px; border-top: 3px solid #E8A72C; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="width: 52px; height: 52px; border-radius: 8px; background: #FBEDD3; display: flex; align-items: center; justify-content: center;">
+                  <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true"><line x1="4" y1="10" x2="26" y2="10" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><line x1="4" y1="20" x2="26" y2="20" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><circle cx="11" cy="10" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /><circle cx="20" cy="20" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /></svg>
+                </div>
+                <span style="font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6215; line-height: 1.25; text-align: right;">Punto de partida<br />frecuente</span>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.16; letter-spacing: -0.014em; color: #0B1F3A;">Mejoras puntuales</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.58; color: #4E5865; text-wrap: pretty;">Optimizamos flujos y organizamos información para que tu negocio funcione mejor.</p>
+            </article>
+
+            <article style="grid-column: span 2; background: #FFFFFF; border-radius: 8px; border-top: 3px solid #3D6690; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="width: 52px; height: 52px; border-radius: 8px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.2" stroke="#0B1F3A" stroke-width="1.5" /><line x1="2" y1="9" x2="22" y2="9" stroke="#3D6690" stroke-width="1.5" /><circle cx="5.4" cy="6.5" r="0.8" fill="#3D6690" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.16; letter-spacing: -0.014em; color: #0B1F3A;">Páginas web</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.58; color: #4E5865; text-wrap: pretty;">Creamos sitios claros, profesionales y enfocados en comunicar y generar oportunidades.</p>
+            </article>
+
+            <article style="grid-column: span 2; background: #FFFFFF; border-radius: 8px; border-top: 3px solid #3D6690; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="width: 52px; height: 52px; border-radius: 8px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><path d="M11.4 13.6 8.8 16l2.6 2.4" stroke="#3D6690" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.16; letter-spacing: -0.014em; color: #0B1F3A;">Automatizaciones</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.58; color: #4E5865; text-wrap: pretty;">Eliminamos tareas repetitivas con soluciones prácticas que ahorran tiempo y reducen errores.</p>
+            </article>
+
+            <article style="grid-column: span 3; background: #FFFFFF; border-radius: 8px; border-top: 3px solid #1C5A50; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="width: 52px; height: 52px; border-radius: 8px; background: #DCE9E5; display: flex; align-items: center; justify-content: center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="17.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><line x1="10.4" y1="12" x2="13.6" y2="12" stroke="#1C5A50" stroke-width="1.6" stroke-linecap="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.16; letter-spacing: -0.014em; color: #0B1F3A;">Integraciones</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.58; color: #4E5865; max-width: 28rem; text-wrap: pretty;">Conectamos herramientas y datos para que la información fluya donde debe estar.</p>
+            </article>
+
+            <article style="grid-column: span 3; background: #FFFFFF; border-radius: 8px; border-top: 3px solid #0B1F3A; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="width: 52px; height: 52px; border-radius: 8px; background: #F1ECE3; display: flex; align-items: center; justify-content: center;">
+                <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="15" y="3.4" width="16.4" height="16.4" rx="2.2" transform="rotate(45 15 3.4)" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="15" cy="15" r="3.2" stroke="#8A6215" stroke-width="1.5" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.16; letter-spacing: -0.014em; color: #0B1F3A;">Sistemas a medida</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.58; color: #4E5865; max-width: 28rem; text-wrap: pretty;">Construimos herramientas y sistemas adaptados cuando la operación necesita algo más específico.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Móvil · 390</span>
+          <div style="width: 390px; background: #E7EEF5; border-radius: 14px; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2F5578;">Soluciones</span>
+              <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 31px; line-height: 1.12; letter-spacing: -0.018em; color: #0B1F3A;">Soluciones para cada necesidad</h2>
+            </div>
+            <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #E8A72C; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="width: 46px; height: 46px; border-radius: 8px; background: #FBEDD3; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="25" height="25" viewBox="0 0 30 30" fill="none" aria-hidden="true"><line x1="4" y1="10" x2="26" y2="10" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><line x1="4" y1="20" x2="26" y2="20" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><circle cx="11" cy="10" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /><circle cx="20" cy="20" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /></svg>
+                </div>
+                <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6215; line-height: 1.25; text-align: right;">Punto de partida frecuente</span>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 23px; line-height: 1.16; color: #0B1F3A;">Mejoras puntuales</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.58; color: #4E5865;">Optimizamos flujos y organizamos información para que tu negocio funcione mejor.</p>
+            </article>
+            <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #3D6690; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="width: 46px; height: 46px; border-radius: 8px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.2" stroke="#0B1F3A" stroke-width="1.5" /><line x1="2" y1="9" x2="22" y2="9" stroke="#3D6690" stroke-width="1.5" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 23px; line-height: 1.16; color: #0B1F3A;">Páginas web</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.58; color: #4E5865;">Creamos sitios claros, profesionales y enfocados en comunicar y generar oportunidades.</p>
+            </article>
+            <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #3D6690; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="width: 46px; height: 46px; border-radius: 8px; background: #E7EEF5; display: flex; align-items: center; justify-content: center;">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><path d="M11.4 13.6 8.8 16l2.6 2.4" stroke="#3D6690" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 23px; line-height: 1.16; color: #0B1F3A;">Automatizaciones</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.58; color: #4E5865;">Eliminamos tareas repetitivas con soluciones prácticas que ahorran tiempo y reducen errores.</p>
+            </article>
+            <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #1C5A50; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="width: 46px; height: 46px; border-radius: 8px; background: #DCE9E5; display: flex; align-items: center; justify-content: center;">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="17.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><line x1="10.4" y1="12" x2="13.6" y2="12" stroke="#1C5A50" stroke-width="1.6" stroke-linecap="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 23px; line-height: 1.16; color: #0B1F3A;">Integraciones</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.58; color: #4E5865;">Conectamos herramientas y datos para que la información fluya donde debe estar.</p>
+            </article>
+            <article style="background: #FFFFFF; border-radius: 8px; border-top: 3px solid #0B1F3A; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="width: 46px; height: 46px; border-radius: 8px; background: #F1ECE3; display: flex; align-items: center; justify-content: center;">
+                <svg width="25" height="25" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="15" y="3.4" width="16.4" height="16.4" rx="2.2" transform="rotate(45 15 3.4)" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="15" cy="15" r="3.2" stroke="#8A6215" stroke-width="1.5" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 23px; line-height: 1.16; color: #0B1F3A;">Sistemas a medida</h3>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.58; color: #4E5865;">Construimos herramientas y sistemas adaptados cuando la operación necesita algo más específico.</p>
+            </article>
+          </div>
+        </div>
+
+      </div>
+      <p style="margin: 0; max-width: 92ch; font-size: 13px; line-height: 1.6; color: #62676F;">Las cinco comparten superficie blanca, icono de 52px, titular serif de 25px y altura de fila. Lo único que varía es el color del filete superior y del cuadro de icono, y ese color es funcional: ámbar = entrada, azul = ejecución, verde = conexión, navy = a medida. Ninguna parece básica ni premium. La sección va sobre azul claro, no navy: aporta contraste sin robar el peso de la Pausa editorial.</p>
+    </div>
+
+    <div id="2d" style="display: flex; flex-direction: column; gap: 14px; width: 1740px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #2F5578; border-radius: 999px; padding: 4px 12px;">2d</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Convergencia v2.1 — tres estados reconocibles sin animación</span>
+      </div>
+
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+        <div style="width: 1280px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden;">
+            <div ref="{{ stage2Ref }}" style="position: relative; width: 100%; aspect-ratio: 900 / 500; overflow: hidden; background: {{ convBg }}; transition: background 600ms ease;">
+              <div style="position: absolute; top: 0; left: 0; width: 900px; height: 500px; transform-origin: top left; transform: scale({{ scale2 }});">
+
+                <div style="position: absolute; left: 56px; top: 34px; display: flex; align-items: baseline; gap: 14px; opacity: {{ hdrOp }}; transition: opacity 400ms ease;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: {{ hdrNum }};">{{ hdrNumTxt }}</span>
+                  <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: {{ hdrCol }};">{{ hdrTxt }}</span>
+                  <span style="width: 120px; height: 1px; background: {{ hdrCol }}; opacity: .5; align-self: center;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 168px; transform: {{ q1 }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 0ms, opacity 450ms ease 0ms; background: #FFFFFF; border: 1px solid #E6DED2; border-top: 3px solid #B4603A; border-radius: 2px; padding: 14px 15px; box-sizing: border-box; box-shadow: 0 14px 30px -20px rgba(11,31,58,.55); display: flex; flex-direction: column; gap: 8px;">
+                  <span style="font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8F4526;">Documento</span>
+                  <span style="display: block; height: 4px; width: 92%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 78%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 88%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 46%; background: #E6DED2;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 196px; transform: {{ q2 }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 60ms, opacity 450ms ease 60ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 4px; padding: 12px 14px; box-sizing: border-box; box-shadow: 0 14px 28px -20px rgba(11,31,58,.5); display: flex; flex-direction: column; gap: 9px;">
+                  <span style="display: flex; align-items: center; gap: 8px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                    <span style="font-size: 11px; color: #10233F;">Pedido 4471</span>
+                  </span>
+                  <span style="display: block; height: 4px; width: 90%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 62%; background: #E6DED2;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 150px; transform: {{ q3 }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 120ms, opacity 450ms ease 120ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px 14px 14px 2px; padding: 12px 14px; box-sizing: border-box; box-shadow: 0 12px 24px -18px rgba(11,31,58,.5);">
+                  <span style="font-size: 12px; color: #10233F; line-height: 1.4;">¿Lo enviaron ya?</span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 158px; transform: {{ q4 }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 180ms, opacity 450ms ease 180ms; background: #F1ECE3; border: 1px solid #E6DED2; border-left: 3px solid #B4603A; border-radius: 2px; padding: 11px 14px; box-sizing: border-box; display: flex; align-items: center; gap: 10px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" /></svg>
+                  <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 11.5px; color: #10233F;">Llamada · 14:20</span><span style="font-size: 10px; color: #62676F;">sin registrar</span></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 176px; transform: {{ q5 }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 240ms, opacity 450ms ease 240ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 2px; padding: 13px 14px; box-sizing: border-box; box-shadow: 0 12px 26px -20px rgba(11,31,58,.5); display: flex; flex-direction: column; gap: 9px;">
+                  <span style="font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #62676F;">Formulario</span>
+                  <span style="display: block; height: 15px; border: 1px solid #E6DED2; border-radius: 2px;"></span>
+                  <span style="display: block; height: 15px; border: 1px solid #E6DED2; border-radius: 2px;"></span>
+                  <span style="display: block; height: 15px; border: 1px solid #B4603A; border-radius: 2px;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 190px; transform: {{ q6 }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 300ms, opacity 450ms ease 300ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 2px; box-sizing: border-box; overflow: hidden; box-shadow: 0 14px 28px -20px rgba(11,31,58,.5); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 22px);">
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2; background: rgba(180,96,58,.14);"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 196px; transform: {{ q7 }}; opacity: {{ dupOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 360ms, opacity 450ms ease {{ dupDelay }}; background: #F7F3EC; border: 1px solid #E6DED2; border-radius: 4px; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;">
+                  <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                      <span style="font-size: 11px; color: #10233F;">Pedido 4471</span>
+                    </span>
+                    <span style="font-size: 8.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8F4526;">duplicado</span>
+                  </span>
+                  <span style="display: block; height: 4px; width: 90%; background: #E6DED2;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 138px; transform: {{ q8 }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 420ms, opacity 450ms ease 420ms; background: #FBF3D8; border: 1px solid #EBDCA9; border-radius: 2px; padding: 12px 13px; box-sizing: border-box; box-shadow: 0 10px 22px -16px rgba(11,31,58,.45); display: flex; flex-direction: column; gap: 7px;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 12px; color: #4A3406; line-height: 1.35;">falta el importe…</span>
+                  <span style="display: block; height: 3px; width: 60%; background: #E4D3A0;"></span>
+                </div>
+
+                <div style="position: absolute; left: 530px; top: 96px; width: 1px; height: 300px; background: #D6A13C; transform-origin: top center; transform: scaleY({{ midRail }}); transition: transform 550ms cubic-bezier(.22,.61,.36,1) 300ms; opacity: {{ midOp }};"></div>
+                <div style="position: absolute; left: 478px; top: 132px; width: 52px; height: 1px; background: #3D6690; transform-origin: right center; transform: scaleX({{ midRail }}); transition: transform 400ms ease 420ms; opacity: {{ midOp }};"></div>
+                <div style="position: absolute; left: 496px; top: 218px; width: 34px; height: 1px; background: #3D6690; transform-origin: right center; transform: scaleX({{ midRail }}); transition: transform 400ms ease 480ms; opacity: {{ midOp }};"></div>
+                <div style="position: absolute; left: 478px; top: 304px; width: 52px; height: 1px; background: #3D6690; transform-origin: right center; transform: scaleX({{ midRail }}); transition: transform 400ms ease 540ms; opacity: {{ midOp }};"></div>
+
+                <div style="position: absolute; left: 562px; top: 108px; width: 320px; opacity: {{ midOp }}; transform: translateY({{ midShift }}); transition: opacity 450ms ease 400ms, transform 450ms cubic-bezier(.22,.61,.36,1) 400ms; display: flex; flex-direction: column; gap: 0;">
+                  <span style="font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #2F5578; margin-bottom: 12px;">Campos en común</span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #E6DED2;"><span style="font-size: 12.5px; color: #62676F;">Quién</span><span style="font-size: 12.5px; font-family: 'Source Serif 4', Georgia, serif; color: #0B1F3A;">6 fuentes</span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #E6DED2;"><span style="font-size: 12.5px; color: #62676F;">Cuándo</span><span style="font-size: 12.5px; font-family: 'Source Serif 4', Georgia, serif; color: #0B1F3A;">6 fuentes</span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #E6DED2;"><span style="font-size: 12.5px; color: #62676F;">Qué pide</span><span style="font-size: 12.5px; font-family: 'Source Serif 4', Georgia, serif; color: #0B1F3A;">5 fuentes</span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"><span style="font-size: 12.5px; color: #8F4526;">Duplicado</span><span style="font-size: 12.5px; font-family: 'Source Serif 4', Georgia, serif; color: #8F4526;">fusionado</span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0;"><span style="font-size: 12.5px; color: #8F4526;">Importe</span><span style="font-size: 12.5px; font-family: 'Source Serif 4', Georgia, serif; color: #8F4526;">pendiente</span></span>
+                </div>
+
+                <div style="position: absolute; left: 56px; top: 108px; width: 788px; opacity: {{ finOp }}; transform: translateY({{ finShift }}); transition: opacity 550ms ease 350ms, transform 550ms cubic-bezier(.22,.61,.36,1) 350ms; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;">
+                  <div style="padding: 26px 32px 0 0; border-top: 1px solid #1C5A50; display: flex; flex-direction: column; gap: 14px;">
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #1C5A50;">01</span>
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Claridad</span>
+                    <span style="font-size: 14px; line-height: 1.55; color: #62676F;">Una sola entrada, sin buscar en seis sitios.</span>
+                  </div>
+                  <div style="padding: 26px 32px 0; border-top: 1px solid #1C5A50; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 14px;">
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #1C5A50;">02</span>
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Seguimiento</span>
+                    <span style="font-size: 14px; line-height: 1.55; color: #62676F;">Se ve qué falta y quién lo tiene.</span>
+                  </div>
+                  <div style="padding: 26px 0 0 32px; border-top: 1px solid #E8A72C; border-left: 1px solid #E6DED2; display: flex; flex-direction: column; gap: 14px;">
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: #8A6215;">03</span>
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Acción</span>
+                    <span style="font-size: 14px; line-height: 1.55; color: #62676F;">Se decide, se responde y queda hecho.</span>
+                  </div>
+                </div>
+
+                <div style="position: absolute; left: 56px; top: 372px; display: flex; align-items: center; gap: 14px; opacity: {{ finOp }}; transition: opacity 550ms ease 600ms;">
+                  <span style="width: 240px; height: 1px; background: #D6A13C;"></span>
+                  <span style="font-size: 11.5px; color: #62676F;">Ocho piezas dispersas → un registro claro.</span>
+                </div>
+
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-top: 1px solid #E6DED2; background: #F7F3EC;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" onClick="{{ p20 }}" style="appearance: none; font-family: inherit; font-size: 12.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{ n0b }}; background: {{ n0bg }}; color: {{ n0fg }};">Dispersión</button>
+                <button type="button" onClick="{{ p21 }}" style="appearance: none; font-family: inherit; font-size: 12.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{ n1b }}; background: {{ n1bg }}; color: {{ n1fg }};">Normalización</button>
+                <button type="button" onClick="{{ p22 }}" style="appearance: none; font-family: inherit; font-size: 12.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{ n2b }}; background: {{ n2bg }}; color: {{ n2fg }};">Resultado</button>
+              </div>
+              <button type="button" onClick="{{ replay2 }}" style="appearance: none; border: 1px solid #0B1F3A; background: #0B1F3A; color: #FFFFFF; font-family: inherit; font-size: 13px; padding: 9px 18px; border-radius: 8px; cursor: pointer; box-shadow: inset 0 -2px 0 #E8A72C;" style-hover="background: #071730;">Reproducir</button>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #62676F;">{{ note2 }}</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Móvil · 390</span>
+          <div style="width: 390px; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden;">
+            <div ref="{{ mStage2Ref }}" style="position: relative; width: 100%; aspect-ratio: 342 / 560; overflow: hidden; background: {{ convBg }}; transition: background 600ms ease;">
+              <div style="position: absolute; top: 0; left: 0; width: 342px; height: 560px; transform-origin: top left; transform: scale({{ mScale2 }});">
+
+                <div style="position: absolute; left: 0; top: 0; width: 132px; transform: {{ n1t }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 0ms, opacity 450ms ease; background: #FFFFFF; border: 1px solid #E6DED2; border-top: 3px solid #B4603A; border-radius: 2px; padding: 11px 12px; box-sizing: border-box; box-shadow: 0 12px 24px -18px rgba(11,31,58,.5); display: flex; flex-direction: column; gap: 7px;">
+                  <span style="font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8F4526;">Documento</span>
+                  <span style="display: block; height: 4px; background: #E6DED2;"></span><span style="display: block; height: 4px; width: 80%; background: #E6DED2;"></span><span style="display: block; height: 4px; width: 90%; background: #E6DED2;"></span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 150px; transform: {{ n2t }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 80ms, opacity 450ms ease 80ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 4px; padding: 10px 12px; box-sizing: border-box; box-shadow: 0 12px 22px -18px rgba(11,31,58,.5); display: flex; align-items: center; gap: 8px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D6690" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                  <span style="font-size: 11px; color: #10233F;">Pedido 4471</span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 124px; transform: {{ n3t }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 160ms, opacity 450ms ease 160ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 12px 12px 12px 2px; padding: 10px 12px; box-sizing: border-box; box-shadow: 0 10px 20px -16px rgba(11,31,58,.5);">
+                  <span style="font-size: 11.5px; color: #10233F;">¿Lo enviaron ya?</span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 138px; transform: {{ n4t }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 240ms, opacity 450ms ease 240ms; background: #F1ECE3; border: 1px solid #E6DED2; border-left: 3px solid #B4603A; border-radius: 2px; padding: 10px 12px; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" /></svg>
+                  <span style="font-size: 10.5px; color: #10233F;">Llamada · 14:20</span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 132px; transform: {{ n5t }}; opacity: {{ scatterOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 320ms, opacity 450ms ease 320ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 2px; box-sizing: border-box; overflow: hidden; box-shadow: 0 12px 24px -18px rgba(11,31,58,.5); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 20px);">
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2; background: rgba(180,96,58,.14);"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span></span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 116px; transform: {{ n6t }}; opacity: {{ dupOp }}; transition: transform 850ms cubic-bezier(.22,.61,.36,1) 400ms, opacity 450ms ease {{ dupDelay }}; background: #FBF3D8; border: 1px solid #EBDCA9; border-radius: 2px; padding: 10px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 11.5px; color: #4A3406;">falta el importe…</span>
+                </div>
+
+                <div style="position: absolute; left: 24px; top: 290px; width: 294px; opacity: {{ midOp }}; transform: translateY({{ midShift }}); transition: opacity 450ms ease 350ms, transform 450ms cubic-bezier(.22,.61,.36,1) 350ms; display: flex; flex-direction: column;">
+                  <span style="font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #2F5578; margin-bottom: 12px;">Campos en común</span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-top: 1px solid #E6DED2;"><span style="font-size: 13px; color: #62676F;">Quién</span><span style="font-size: 13px; font-family: 'Source Serif 4', Georgia, serif; color: #0B1F3A;">6 fuentes</span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-top: 1px solid #E6DED2;"><span style="font-size: 13px; color: #62676F;">Cuándo</span><span style="font-size: 13px; font-family: 'Source Serif 4', Georgia, serif; color: #0B1F3A;">6 fuentes</span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-top: 1px solid #E6DED2;"><span style="font-size: 13px; color: #62676F;">Qué pide</span><span style="font-size: 13px; font-family: 'Source Serif 4', Georgia, serif; color: #0B1F3A;">5 fuentes</span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-top: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"><span style="font-size: 13px; color: #8F4526;">Duplicado</span><span style="font-size: 13px; font-family: 'Source Serif 4', Georgia, serif; color: #8F4526;">fusionado</span></span>
+                </div>
+
+                <div style="position: absolute; left: 24px; top: 44px; width: 294px; opacity: {{ finOp }}; transform: translateY({{ finShift }}); transition: opacity 550ms ease 350ms, transform 550ms cubic-bezier(.22,.61,.36,1) 350ms; display: flex; flex-direction: column;">
+                  <div style="padding: 24px 0 30px; border-top: 1px solid #1C5A50; display: flex; flex-direction: column; gap: 11px;">
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #1C5A50;">01</span>
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Claridad</span>
+                    <span style="font-size: 13.5px; line-height: 1.5; color: #62676F;">Una sola entrada, sin buscar en seis sitios.</span>
+                  </div>
+                  <div style="padding: 24px 0 30px; border-top: 1px solid #1C5A50; display: flex; flex-direction: column; gap: 11px;">
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #1C5A50;">02</span>
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Seguimiento</span>
+                    <span style="font-size: 13.5px; line-height: 1.5; color: #62676F;">Se ve qué falta y quién lo tiene.</span>
+                  </div>
+                  <div style="padding: 24px 0 0; border-top: 1px solid #E8A72C; display: flex; flex-direction: column; gap: 11px;">
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 12px; color: #8A6215;">03</span>
+                    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; color: #0B1F3A;">Acción</span>
+                    <span style="font-size: 13.5px; line-height: 1.5; color: #62676F;">Se decide, se responde y queda hecho.</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p style="margin: 0; max-width: 92ch; font-size: 13px; line-height: 1.6; color: #62676F;">Los tres estados se distinguen sin movimiento: dispersión = ocho objetos con volumen, sombra y rotación sobre marfil · normalización = correspondencia de campos con conectores azules y el duplicado marcado como fusionado · resultado = fondo blanco, tres columnas abiertas con hairline y tipografía serif de 40px. No hay tarjetas cerradas en el estado final.</p>
+    </div>
+
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 40px; padding: 24px 48px 80px; border-top: 1px solid #E6DED2;">
+
+  <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch;">
+    <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8F4526;">Turno 1 · Visual Rebalancing v2</span>
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.1; color: #0B1F3A;">Tres pruebas para aprobación</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #62676F;">Misma estructura, mismo copy, mismas fotografías disponibles. Cambia la distribución cromática, la profundidad de superficie y el peso visual. El Home completo no se ha tocado.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+
+    <div id="1a" style="display: flex; flex-direction: column; gap: 14px; width: 760px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #0B1F3A; border-radius: 999px; padding: 4px 12px;">1a</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Mini sistema cromático v2</span>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 26px;">
+
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;">
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="height: 74px; border-radius: 8px; background: #0B1F3A; display: flex; align-items: flex-end; padding: 10px;"><span style="font-size: 11px; color: rgba(247,243,236,.7); font-family: 'Source Serif 4', Georgia, serif;">#0B1F3A</span></div>
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Base</span>
+            <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Navy. Autoridad y anclaje. Ahora también fondo de sección completa, no solo texto.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="height: 74px; border-radius: 8px; border: 1px solid #E6DED2; background: linear-gradient(to right, #FFFFFF 0 50%, #F7F3EC 50% 100%); display: flex; align-items: flex-end; padding: 10px;"><span style="font-size: 11px; color: #62676F; font-family: 'Source Serif 4', Georgia, serif;">#FFFFFF · #F7F3EC</span></div>
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Superficie</span>
+            <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Blanco y marfil. El marfil deja de ser el fondo por defecto y pasa a ser una superficie más.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="height: 74px; border-radius: 8px; border: 1px solid #E6DED2; background: #F7F3EC; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 10px;">
+              <span style="display: block; height: 1px; background: #D6A13C;"></span>
+              <span style="display: block; height: 1px; background: #E6DED2;"></span>
+              <span style="font-size: 11px; color: #62676F; font-family: 'Source Serif 4', Georgia, serif;">#D6A13C · #E6DED2</span>
+            </div>
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Estructura</span>
+            <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Hairline dorada y borde. Solo trazo: separan, alinean y guían. Nunca texto.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="height: 74px; border-radius: 8px; background: #B4603A; display: flex; align-items: flex-end; padding: 10px;"><span style="font-size: 11px; color: rgba(255,255,255,.82); font-family: 'Source Serif 4', Georgia, serif;">#B4603A · texto #8F4526</span></div>
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8F4526;">Necesidad</span>
+            <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Terracota apagada. Fricción, desorden, lo humano por resolver. Nunca en botones.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="height: 74px; border-radius: 8px; background: #E8A72C; display: flex; align-items: flex-end; padding: 10px;"><span style="font-size: 11px; color: #4A3406; font-family: 'Source Serif 4', Georgia, serif;">#E8A72C · texto #8A6215</span></div>
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Acción</span>
+            <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Ámbar. Energía, iconos y CTA. Superficie o trazo, jamás texto sobre marfil.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="height: 74px; border-radius: 8px; background: #1C5A50; display: flex; align-items: flex-end; padding: 10px;"><span style="font-size: 11px; color: rgba(247,243,236,.75); font-family: 'Source Serif 4', Georgia, serif;">#1C5A50</span></div>
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1C5A50;">Resultado</span>
+            <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">Verde petróleo. Solo mejora, confirmación y resultado. Su aparición es la recompensa.</p>
+          </div>
+
+        </div>
+
+        <div style="border-top: 1px solid #E6DED2; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A6215;">Regla de distribución</span>
+          <div style="display: flex; height: 26px; border-radius: 4px; overflow: hidden; border: 1px solid #E6DED2;">
+            <div style="flex: 46; background: #F7F3EC;"></div>
+            <div style="flex: 28; background: #FFFFFF;"></div>
+            <div style="flex: 18; background: #0B1F3A;"></div>
+            <div style="flex: 4; background: #E8A72C;"></div>
+            <div style="flex: 2; background: #B4603A;"></div>
+            <div style="flex: 2; background: #1C5A50;"></div>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #62676F;">46% marfil · 28% blanco · 18% navy · 4% ámbar · 2% terracota · 2% verde. Hoy el marfil ocupa cerca del 80%: ahí está la monotonía. Los tres acentos suman menos del 8% y por eso funcionan.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="1b" style="display: flex; flex-direction: column; gap: 14px; width: 1440px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #0B1F3A; border-radius: 999px; padding: 4px 12px;">1b</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Hero v2 — necesidad → información dispersa → comprensión → respuestas</span>
+      </div>
+
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+        <div style="width: 1000px; background: #F7F3EC; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center; padding: 52px 56px 56px;">
+
+            <div style="max-width: 38rem;">
+              <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 46px; line-height: 1.06; letter-spacing: -0.02em; color: #0B1F3A; text-wrap: pretty;">Resolvemos problemas reales.<br />Construimos soluciones que hacen avanzar <span style="font-style: italic; font-weight: 400;">tu negocio.</span></h1>
+              <p style="margin: 22px 0 0; font-size: 17px; line-height: 1.62; color: #62676F; max-width: 32rem; text-wrap: pretty;">Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras puntuales y páginas web hasta automatizaciones, integraciones y sistemas personalizados.</p>
+              <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px;">
+                <a href="#1b" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 30px; border-radius: 8px; background: #0B1F3A; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: inset 0 -3px 0 #E8A72C;" style-hover="background: #071730; color: #FFFFFF;">Cuéntanos qué necesitas mejorar</a>
+                <a href="#1b" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 30px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6DED2; color: #0B1F3A; font-size: 15px; font-weight: 600; text-decoration: none;" style-hover="border-color: #0B1F3A; color: #0B1F3A;">Explorar soluciones</a>
+              </div>
+              <div style="margin-top: 24px; display: flex; align-items: center; gap: 11px;">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="flex-shrink: 0;"><circle cx="10" cy="10" r="9" stroke="#D6A13C" stroke-width="1.2" /><path d="M6 10.2 8.7 12.8 14 7.5" stroke="#8A6215" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span style="font-size: 14.5px; color: #62676F;">Soluciones adaptadas a tu realidad, no al revés.</span>
+              </div>
+            </div>
+
+            <div style="position: relative; background: #0B1F3A; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 34px 70px -30px rgba(11,31,58,0.45);">
+
+              <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: stretch;">
+
+                <div style="position: relative; border-radius: 10px; overflow: hidden; background: #071730; aspect-ratio: 4 / 3.4;">
+                  <img src="assets/images/home/hero-conversacion-desktop.png" alt="Dos personas conversando sobre una necesidad de trabajo." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 56% 44%;" />
+                  <div style="position: absolute; left: 10px; right: 10px; bottom: 10px; background: #FBF8F2; border-radius: 4px; padding: 12px 14px; box-shadow: 0 14px 30px -18px rgba(7,23,48,.6); border-left: 2px solid #B4603A;">
+                    <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.4; color: #0B1F3A; text-wrap: pretty;">Necesitamos mejorar el seguimiento y organizar la información.</p>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 9px; justify-content: center;">
+                  <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C97A52;">Lo que llega cada día</span>
+                  <div style="display: flex; align-items: center; gap: 9px; background: #F7F3EC; border-radius: 6px; padding: 9px 11px; transform: rotate(-1.2deg);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
+                    <span style="font-size: 12.5px; color: #10233F;">Documentos sueltos</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 9px; background: #FFFFFF; border-radius: 6px; padding: 9px 11px; transform: rotate(0.8deg);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                    <span style="font-size: 12.5px; color: #10233F;">Correos y mensajes</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 9px; background: #F7F3EC; border-radius: 6px; padding: 9px 11px; transform: rotate(-0.6deg);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" /></svg>
+                    <span style="font-size: 12.5px; color: #10233F;">Llamadas y pedidos</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 9px; background: #FFFFFF; border-radius: 6px; padding: 9px 11px; transform: rotate(1deg);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /><path d="M9 9v11" /></svg>
+                    <span style="font-size: 12.5px; color: #10233F;">Hojas y formularios</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="flex: 1; height: 1px; background: #D6A13C; opacity: .8;"></span>
+                <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #D6A13C; white-space: nowrap;">Se ordena · se entiende</span>
+                <span style="flex: 1; height: 1px; background: #D6A13C; opacity: .8;"></span>
+              </div>
+
+              <div>
+                <span style="display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,243,236,.6); margin-bottom: 10px;">Respuestas posibles</span>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+                  <div style="background: #F7F3EC; border-radius: 8px; border-top: 2px solid #1C5A50; padding: 13px 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C5A50" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2" /><path d="M2.5 9h19" /></svg>
+                    <span style="font-size: 13px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Página web</span>
+                  </div>
+                  <div style="background: #F7F3EC; border-radius: 8px; border-top: 2px solid #1C5A50; padding: 13px 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C5A50" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" /><path d="M11.4 13.6 8.8 16l2.6 2.4" /></svg>
+                    <span style="font-size: 13px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Automatización</span>
+                  </div>
+                  <div style="background: #F7F3EC; border-radius: 8px; border-top: 2px solid #1C5A50; padding: 13px 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C5A50" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="2.8" width="13" height="13" rx="2" transform="rotate(45 12 2.8)" /><circle cx="12" cy="12" r="2.6" /></svg>
+                    <span style="font-size: 13px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Herramienta a medida</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Móvil · 390</span>
+          <div style="width: 390px; background: #F7F3EC; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+            <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.08; letter-spacing: -0.02em; color: #0B1F3A; text-wrap: pretty;">Resolvemos problemas reales.<br />Construimos soluciones que hacen avanzar <span style="font-style: italic; font-weight: 400;">tu negocio.</span></h1>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #62676F; text-wrap: pretty;">Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras puntuales y páginas web hasta automatizaciones, integraciones y sistemas personalizados.</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <a href="#1b" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 22px; border-radius: 8px; background: #0B1F3A; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: inset 0 -3px 0 #E8A72C;" style-hover="color: #FFFFFF;">Cuéntanos qué necesitas mejorar</a>
+              <a href="#1b" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 22px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6DED2; color: #0B1F3A; font-size: 15px; font-weight: 600; text-decoration: none;">Explorar soluciones</a>
+            </div>
+            <div style="background: #0B1F3A; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: #071730;">
+                <img src="assets/images/home/hero-conversacion-desktop.png" alt="Dos personas conversando sobre una necesidad de trabajo." style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 58% 44%;" />
+                <div style="position: absolute; left: 8px; right: 8px; bottom: 8px; background: #FBF8F2; border-radius: 4px; padding: 10px 12px; border-left: 2px solid #B4603A;">
+                  <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 14px; line-height: 1.38; color: #0B1F3A;">Necesitamos mejorar el seguimiento y organizar la información.</p>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+                <span style="display: inline-flex; align-items: center; gap: 6px; background: #F7F3EC; border-radius: 999px; padding: 7px 11px; font-size: 11.5px; color: #10233F;"><span style="width: 5px; height: 5px; border-radius: 999px; background: #B4603A;"></span>Documentos</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; background: #F7F3EC; border-radius: 999px; padding: 7px 11px; font-size: 11.5px; color: #10233F;"><span style="width: 5px; height: 5px; border-radius: 999px; background: #B4603A;"></span>Correos</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; background: #F7F3EC; border-radius: 999px; padding: 7px 11px; font-size: 11.5px; color: #10233F;"><span style="width: 5px; height: 5px; border-radius: 999px; background: #B4603A;"></span>Llamadas</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; background: #F7F3EC; border-radius: 999px; padding: 7px 11px; font-size: 11.5px; color: #10233F;"><span style="width: 5px; height: 5px; border-radius: 999px; background: #B4603A;"></span>Hojas</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="flex: 1; height: 1px; background: #D6A13C; opacity: .8;"></span>
+                <span style="font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #D6A13C;">Se ordena</span>
+                <span style="flex: 1; height: 1px; background: #D6A13C; opacity: .8;"></span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+                <div style="background: #F7F3EC; border-radius: 8px; border-top: 2px solid #1C5A50; padding: 10px 9px; font-size: 11.5px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Página web</div>
+                <div style="background: #F7F3EC; border-radius: 8px; border-top: 2px solid #1C5A50; padding: 10px 9px; font-size: 11.5px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">Automati&shy;zación</div>
+                <div style="background: #F7F3EC; border-radius: 8px; border-top: 2px solid #1C5A50; padding: 10px 9px; font-size: 11.5px; font-weight: 600; color: #0B1F3A; line-height: 1.25;">A medida</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin: 0; max-width: 92ch; font-size: 13px; line-height: 1.6; color: #62676F;">Motion: los cuatro elementos entran desde fuera del panel (16px, stagger 90ms) → la hairline dorada se traza de centro a extremos → las tres respuestas suben 10px y aparecen. Termina estable. La fotografía mantiene su zoom ambiental 1 → 1.02. Sin diagrama radial, sin dashboard, cuatro elementos informativos simultáneos.</p>
+    </div>
+
+    <div id="1c" style="display: flex; flex-direction: column; gap: 14px; width: 1440px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #0B1F3A; border-radius: 999px; padding: 4px 12px;">1c</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Soluciones v2 — cinco soluciones con reconocimiento comparable</span>
+      </div>
+
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+        <div style="width: 1000px; background: #0B1F3A; border-radius: 14px; padding: 56px; box-sizing: border-box;">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 40px;">
+            <div style="display: flex; flex-direction: column; gap: 12px; max-width: 40rem;">
+              <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A72C;">Soluciones</span>
+              <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: -0.018em; color: #F7F3EC; text-wrap: pretty;">Soluciones para cada necesidad</h2>
+            </div>
+            <span style="width: 120px; height: 1px; background: #D6A13C; margin-bottom: 14px;"></span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px;">
+
+            <article style="grid-column: span 4; background: #FFFFFF; border-radius: 8px; padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <div style="width: 56px; height: 56px; border-radius: 8px; background: #FBEDD3; display: flex; align-items: center; justify-content: center;">
+                  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><line x1="4" y1="10" x2="26" y2="10" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><line x1="4" y1="20" x2="26" y2="20" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><circle cx="11" cy="10" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /><circle cx="20" cy="20" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /></svg>
+                </div>
+                <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A3406; background: #E8A72C; border-radius: 999px; padding: 6px 11px; line-height: 1.2; text-align: center;">Punto de partida frecuente</span>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.15; letter-spacing: -0.014em; color: #0B1F3A;">Mejoras puntuales</h3>
+              <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4E5865; text-wrap: pretty;">Optimizamos flujos y organizamos información para que tu negocio funcione mejor.</p>
+            </article>
+
+            <article style="grid-column: span 4; background: #FFFFFF; border-radius: 8px; padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 16px;">
+              <div style="width: 56px; height: 56px; border-radius: 8px; background: #F1ECE3; display: flex; align-items: center; justify-content: center;">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.2" stroke="#0B1F3A" stroke-width="1.5" /><line x1="2" y1="9" x2="22" y2="9" stroke="#B4801E" stroke-width="1.5" /><circle cx="5.4" cy="6.5" r="0.8" fill="#B4801E" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.15; letter-spacing: -0.014em; color: #0B1F3A;">Páginas web</h3>
+              <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4E5865; text-wrap: pretty;">Creamos sitios claros, profesionales y enfocados en comunicar y generar oportunidades.</p>
+            </article>
+
+            <article style="grid-column: span 4; background: #183452; border-radius: 8px; padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 16px; border-top: 2px solid #E8A72C;">
+              <div style="width: 56px; height: 56px; border-radius: 8px; background: #071730; display: flex; align-items: center; justify-content: center;">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="#F7F3EC" stroke-width="1.5" stroke-linecap="round" /><path d="M11.4 13.6 8.8 16l2.6 2.4" stroke="#E8A72C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.15; letter-spacing: -0.014em; color: #F7F3EC;">Automatizaciones</h3>
+              <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: rgba(247,243,236,0.78); text-wrap: pretty;">Eliminamos tareas repetitivas con soluciones prácticas que ahorran tiempo y reducen errores.</p>
+            </article>
+
+            <article style="grid-column: span 5; background: #FFFFFF; border-radius: 8px; padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 16px;">
+              <div style="width: 56px; height: 56px; border-radius: 8px; background: #DCE9E5; display: flex; align-items: center; justify-content: center;">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="17.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><line x1="10.4" y1="12" x2="13.6" y2="12" stroke="#1C5A50" stroke-width="1.6" stroke-linecap="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.15; letter-spacing: -0.014em; color: #0B1F3A;">Integraciones</h3>
+              <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4E5865; max-width: 24rem; text-wrap: pretty;">Conectamos herramientas y datos para que la información fluya donde debe estar.</p>
+            </article>
+
+            <article style="grid-column: span 7; background: #183452; border-radius: 8px; padding: 34px 32px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;">
+              <div style="width: 84px; height: 84px; border-radius: 8px; background: #071730; display: flex; align-items: center; justify-content: center;">
+                <svg width="44" height="44" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="15" y="2.6" width="17.5" height="17.5" rx="2.4" transform="rotate(45 15 2.6)" stroke="#D6A13C" stroke-width="1.4" /><circle cx="15" cy="15" r="3.4" stroke="#F7F3EC" stroke-width="1.4" /></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.12; letter-spacing: -0.014em; color: #F7F3EC;">Sistemas a medida</h3>
+                <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: rgba(247,243,236,0.78); max-width: 30rem; text-wrap: pretty;">Construimos herramientas y sistemas adaptados cuando la operación necesita algo más específico.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Móvil · 390</span>
+          <div style="width: 390px; background: #0B1F3A; border-radius: 14px; padding: 28px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A72C;">Soluciones</span>
+              <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 31px; line-height: 1.12; letter-spacing: -0.018em; color: #F7F3EC;">Soluciones para cada necesidad</h2>
+            </div>
+            <article style="background: #FFFFFF; border-radius: 8px; padding: 22px 20px; display: flex; flex-direction: column; gap: 13px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 48px; height: 48px; border-radius: 8px; background: #FBEDD3; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true"><line x1="4" y1="10" x2="26" y2="10" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><line x1="4" y1="20" x2="26" y2="20" stroke="#0B1F3A" stroke-width="1.5" stroke-linecap="round" /><circle cx="11" cy="10" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /><circle cx="20" cy="20" r="3.6" fill="#FFFFFF" stroke="#B4801E" stroke-width="1.5" /></svg>
+                </div>
+                <span style="font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A3406; background: #E8A72C; border-radius: 999px; padding: 6px 10px; line-height: 1.2;">Punto de partida frecuente</span>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; color: #0B1F3A;">Mejoras puntuales</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E5865;">Optimizamos flujos y organizamos información para que tu negocio funcione mejor.</p>
+            </article>
+            <article style="background: #FFFFFF; border-radius: 8px; padding: 22px 20px; display: flex; flex-direction: column; gap: 13px;">
+              <div style="width: 48px; height: 48px; border-radius: 8px; background: #F1ECE3; display: flex; align-items: center; justify-content: center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.2" stroke="#0B1F3A" stroke-width="1.5" /><line x1="2" y1="9" x2="22" y2="9" stroke="#B4801E" stroke-width="1.5" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; color: #0B1F3A;">Páginas web</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E5865;">Creamos sitios claros, profesionales y enfocados en comunicar y generar oportunidades.</p>
+            </article>
+            <article style="background: #183452; border-radius: 8px; border-top: 2px solid #E8A72C; padding: 22px 20px; display: flex; flex-direction: column; gap: 13px;">
+              <div style="width: 48px; height: 48px; border-radius: 8px; background: #071730; display: flex; align-items: center; justify-content: center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="#F7F3EC" stroke-width="1.5" stroke-linecap="round" /><path d="M11.4 13.6 8.8 16l2.6 2.4" stroke="#E8A72C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; color: #F7F3EC;">Automatizaciones</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,243,236,0.78);">Eliminamos tareas repetitivas con soluciones prácticas que ahorran tiempo y reducen errores.</p>
+            </article>
+            <article style="background: #FFFFFF; border-radius: 8px; padding: 22px 20px; display: flex; flex-direction: column; gap: 13px;">
+              <div style="width: 48px; height: 48px; border-radius: 8px; background: #DCE9E5; display: flex; align-items: center; justify-content: center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><circle cx="17.5" cy="12" r="3.6" stroke="#0B1F3A" stroke-width="1.5" /><line x1="10.4" y1="12" x2="13.6" y2="12" stroke="#1C5A50" stroke-width="1.6" stroke-linecap="round" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; color: #0B1F3A;">Integraciones</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E5865;">Conectamos herramientas y datos para que la información fluya donde debe estar.</p>
+            </article>
+            <article style="background: #183452; border-radius: 8px; padding: 22px 20px; display: flex; flex-direction: column; gap: 13px;">
+              <div style="width: 48px; height: 48px; border-radius: 8px; background: #071730; display: flex; align-items: center; justify-content: center;">
+                <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="15" y="2.6" width="17.5" height="17.5" rx="2.4" transform="rotate(45 15 2.6)" stroke="#D6A13C" stroke-width="1.4" /><circle cx="15" cy="15" r="3.4" stroke="#F7F3EC" stroke-width="1.4" /></svg>
+              </div>
+              <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; color: #F7F3EC;">Sistemas a medida</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,243,236,0.78);">Construimos herramientas y sistemas adaptados cuando la operación necesita algo más específico.</p>
+            </article>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin: 0; max-width: 92ch; font-size: 13px; line-height: 1.6; color: #62676F;">La sección entera pasa a navy: rompe la franja de marfil y hace que las cinco superficies existan de verdad. Ninguna solución es un texto suelto — todas tienen icono de 56px, superficie y titular serif del mismo tamaño. La asimetría (4·4·4 / 5·7) evita la rejilla SaaS sin jerarquizar por importancia.</p>
+    </div>
+
+    <div id="1d" style="display: flex; flex-direction: column; gap: 14px; width: 1440px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #0B1F3A; border-radius: 999px; padding: 4px 12px;">1d</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Convergencia v2 — dispersión → proceso → resultado</span>
+      </div>
+
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+
+        <div style="width: 1000px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden;">
+            <div ref="{{ stageRef }}" style="position: relative; width: 100%; aspect-ratio: 780 / 440; overflow: hidden; background: #F7F3EC;">
+              <div style="position: absolute; top: 0; left: 0; width: 780px; height: 440px; transform-origin: top left; transform: scale({{ scale }});">
+
+                <span style="position: absolute; left: 28px; top: 16px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8F4526; opacity: {{ zoneAOp }}; transition: opacity 400ms ease;">Fuentes dispersas</span>
+                <span style="position: absolute; left: 276px; top: 16px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8A6215; opacity: {{ zoneBOp }}; transition: opacity 400ms ease;">{{ zoneBLabel }}</span>
+                <span style="position: absolute; left: 578px; top: 16px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1C5A50; opacity: {{ zoneCOp }}; transition: opacity 400ms ease;">Resultado</span>
+
+                <div style="position: absolute; left: 0; top: 0; width: 92px; height: 112px; transform: {{ t1 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 0ms, opacity 400ms ease 0ms; background: #FFFFFF; border: 1px solid #E6DED2; border-top: 2px solid #B4603A; border-radius: 3px; padding: 10px; box-sizing: border-box; box-shadow: 0 8px 20px -14px rgba(11,31,58,.5); display: flex; flex-direction: column; gap: 6px;">
+                  <span style="display: block; height: 4px; width: 76%; background: #D9D2C6;"></span>
+                  <span style="display: block; height: 4px; width: 100%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 88%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 94%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 52%; background: #E6DED2;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 92px; height: 112px; transform: {{ t2 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 60ms, opacity 400ms ease 60ms; background: #F1ECE3; border: 1px solid #E6DED2; border-top: 2px solid #B4603A; border-radius: 3px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;">
+                  <span style="display: block; height: 4px; width: 76%; background: #D9D2C6;"></span>
+                  <span style="display: block; height: 4px; width: 100%; background: #E6DED2;"></span>
+                  <span style="display: block; height: 4px; width: 66%; background: #E6DED2;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 132px; height: 52px; transform: {{ t3 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 120ms, opacity 400ms ease 120ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 4px; padding: 9px 11px; box-sizing: border-box; box-shadow: 0 8px 20px -16px rgba(11,31,58,.45); display: flex; align-items: center; gap: 9px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                  <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;"><span style="display: block; height: 4px; width: 90%; background: #E6DED2;"></span><span style="display: block; height: 4px; width: 60%; background: #E6DED2;"></span></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 108px; height: 46px; transform: {{ t4 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 180ms, opacity 400ms ease 180ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 12px 12px 12px 2px; padding: 9px 11px; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7 7 0 0 1-7 7H8l-4 3v-5.5A7 7 0 0 1 11 5h2a7 7 0 0 1 7 7Z" /></svg>
+                  <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;"><span style="display: block; height: 4px; width: 84%; background: #E6DED2;"></span><span style="display: block; height: 4px; width: 52%; background: #E6DED2;"></span></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 116px; height: 44px; transform: {{ t5 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 240ms, opacity 400ms ease 240ms; background: #F1ECE3; border: 1px solid #E6DED2; border-left: 2px solid #B4603A; border-radius: 3px; padding: 8px 11px; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" /></svg>
+                  <span style="font-size: 10.5px; color: #62676F;">Llamada · 14:20</span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 124px; height: 84px; transform: {{ t6 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 300ms, opacity 400ms ease 300ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 3px; box-sizing: border-box; overflow: hidden; box-shadow: 0 8px 20px -16px rgba(11,31,58,.45); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);">
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2; background: rgba(180,96,58,.12);"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 96px; height: 108px; transform: {{ t7 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 360ms, opacity 400ms ease 360ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 3px; padding: 11px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;">
+                  <span style="display: block; height: 4px; width: 50%; background: #D9D2C6;"></span>
+                  <span style="display: block; height: 13px; border: 1px solid #E6DED2; border-radius: 2px;"></span>
+                  <span style="display: block; height: 13px; border: 1px solid #E6DED2; border-radius: 2px;"></span>
+                  <span style="display: block; height: 13px; border: 1px solid #B4603A; border-radius: 2px;"></span>
+                </div>
+
+                <div style="position: absolute; left: 0; top: 0; width: 132px; height: 52px; transform: {{ t8 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 420ms, opacity 400ms ease 420ms; background: #F1ECE3; border: 1px solid #E6DED2; border-radius: 4px; padding: 9px 11px; box-sizing: border-box; display: flex; align-items: center; gap: 9px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                  <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;"><span style="display: block; height: 4px; width: 70%; background: #E6DED2;"></span><span style="display: block; height: 4px; width: 44%; background: #E6DED2;"></span></span>
+                  <span style="font-size: 9px; font-weight: 700; letter-spacing: .08em; color: #8F4526; text-transform: uppercase;">dup</span>
+                </div>
+
+                <div style="position: absolute; left: 292px; top: 76px; width: 232px; height: 34px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 0ms, transform 500ms cubic-bezier(.22,.61,.36,1) 0ms;">
+                  <span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span><span style="font-size: 10px; color: #62676F;">01</span>
+                </div>
+                <div style="position: absolute; left: 292px; top: 122px; width: 232px; height: 34px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 70ms, transform 500ms cubic-bezier(.22,.61,.36,1) 70ms;">
+                  <span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span><span style="font-size: 10px; color: #62676F;">02</span>
+                </div>
+                <div style="position: absolute; left: 292px; top: 168px; width: 232px; height: 34px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 140ms, transform 500ms cubic-bezier(.22,.61,.36,1) 140ms;">
+                  <span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span><span style="font-size: 10px; color: #62676F;">03</span>
+                </div>
+                <div style="position: absolute; left: 292px; top: 214px; width: 232px; height: 34px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 210ms, transform 500ms cubic-bezier(.22,.61,.36,1) 210ms;">
+                  <span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span><span style="font-size: 10px; color: #62676F;">04</span>
+                </div>
+                <div style="position: absolute; left: 292px; top: 260px; width: 232px; height: 34px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 280ms, transform 500ms cubic-bezier(.22,.61,.36,1) 280ms;">
+                  <span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span><span style="font-size: 10px; color: #62676F;">05</span>
+                </div>
+                <div style="position: absolute; left: 292px; top: 306px; width: 232px; height: 34px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 350ms, transform 500ms cubic-bezier(.22,.61,.36,1) 350ms;">
+                  <span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span><span style="font-size: 10px; color: #62676F;">06</span>
+                </div>
+
+                <div style="position: absolute; left: 546px; top: 93px; width: 30px; height: 1px; background: #D6A13C; transform-origin: left center; transform: scaleX({{ linkX }}); transition: transform 400ms ease 300ms;"></div>
+                <div style="position: absolute; left: 546px; top: 208px; width: 30px; height: 1px; background: #D6A13C; transform-origin: left center; transform: scaleX({{ linkX }}); transition: transform 400ms ease 380ms;"></div>
+                <div style="position: absolute; left: 546px; top: 323px; width: 30px; height: 1px; background: #D6A13C; transform-origin: left center; transform: scaleX({{ linkX }}); transition: transform 400ms ease 460ms;"></div>
+                <div style="position: absolute; left: 546px; top: 93px; width: 1px; height: 231px; background: #D6A13C; transform-origin: top center; transform: scaleY({{ railY }}); transition: transform 600ms cubic-bezier(.22,.61,.36,1) 120ms;"></div>
+
+                <div style="position: absolute; left: 578px; top: 62px; width: 176px; height: 62px; background: #0B1F3A; border-radius: 8px; border-left: 3px solid #1C5A50; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; opacity: {{ resOp }}; transform: translateY({{ resShift }}); transition: opacity 500ms ease 380ms, transform 500ms cubic-bezier(.22,.61,.36,1) 380ms;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; color: #F7F3EC;">Claridad</span>
+                  <span style="font-size: 10.5px; color: rgba(247,243,236,.6);">Todo en un mismo sitio</span>
+                </div>
+                <div style="position: absolute; left: 578px; top: 177px; width: 176px; height: 62px; background: #0B1F3A; border-radius: 8px; border-left: 3px solid #1C5A50; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; opacity: {{ resOp }}; transform: translateY({{ resShift }}); transition: opacity 500ms ease 460ms, transform 500ms cubic-bezier(.22,.61,.36,1) 460ms;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; color: #F7F3EC;">Seguimiento</span>
+                  <span style="font-size: 10.5px; color: rgba(247,243,236,.6);">Se sabe qué falta</span>
+                </div>
+                <div style="position: absolute; left: 578px; top: 292px; width: 176px; height: 62px; background: #0B1F3A; border-radius: 8px; border-left: 3px solid #E8A72C; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; opacity: {{ resOp }}; transform: translateY({{ resShift }}); transition: opacity 500ms ease 540ms, transform 500ms cubic-bezier(.22,.61,.36,1) 540ms;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; color: #F7F3EC;">Acción</span>
+                  <span style="font-size: 10.5px; color: rgba(247,243,236,.6);">Se decide y se hace</span>
+                </div>
+
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-top: 1px solid #E6DED2; background: #F1ECE3;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" onClick="{{ go0 }}" style="appearance: none; font-family: inherit; font-size: 12.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{ b0 }}; background: {{ bg0 }}; color: {{ fg0 }};">Inicial</button>
+                <button type="button" onClick="{{ go1 }}" style="appearance: none; font-family: inherit; font-size: 12.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{ b1 }}; background: {{ bg1 }}; color: {{ fg1 }};">Intermedio</button>
+                <button type="button" onClick="{{ go2 }}" style="appearance: none; font-family: inherit; font-size: 12.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{ b2 }}; background: {{ bg2 }}; color: {{ fg2 }};">Final</button>
+              </div>
+              <button type="button" onClick="{{ replay }}" style="appearance: none; border: 1px solid #0B1F3A; background: #0B1F3A; color: #FFFFFF; font-family: inherit; font-size: 13px; padding: 9px 18px; border-radius: 8px; cursor: pointer; box-shadow: inset 0 -2px 0 #E8A72C;" style-hover="background: #071730;">Reproducir</button>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #62676F;">{{ phaseNote }}</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #62676F;">Móvil · 390</span>
+          <div style="width: 390px; background: #F7F3EC; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden;">
+            <div ref="{{ mStageRef }}" style="position: relative; width: 100%; aspect-ratio: 342 / 620; overflow: hidden;">
+              <div style="position: absolute; top: 0; left: 0; width: 342px; height: 620px; transform-origin: top left; transform: scale({{ mScale }});">
+
+                <div style="position: absolute; left: 0; top: 0; width: 88px; height: 104px; transform: {{ m1 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 0ms, opacity 400ms ease; background: #FFFFFF; border: 1px solid #E6DED2; border-top: 2px solid #B4603A; border-radius: 3px; padding: 9px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;">
+                  <span style="display: block; height: 4px; width: 74%; background: #D9D2C6;"></span><span style="display: block; height: 4px; background: #E6DED2;"></span><span style="display: block; height: 4px; width: 84%; background: #E6DED2;"></span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 122px; height: 48px; transform: {{ m2 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 80ms, opacity 400ms ease 80ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 4px; padding: 8px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+                  <span style="flex: 1; height: 4px; background: #E6DED2;"></span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 104px; height: 44px; transform: {{ m3 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 160ms, opacity 400ms ease 160ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 12px 12px 12px 2px; padding: 8px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B4603A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7 7 0 0 1-7 7H8l-4 3v-5.5A7 7 0 0 1 11 5h2a7 7 0 0 1 7 7Z" /></svg>
+                  <span style="flex: 1; height: 4px; background: #E6DED2;"></span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 110px; height: 42px; transform: {{ m4 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 240ms, opacity 400ms ease 240ms; background: #F1ECE3; border: 1px solid #E6DED2; border-left: 2px solid #B4603A; border-radius: 3px; padding: 8px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z" /></svg>
+                  <span style="font-size: 10px; color: #62676F;">Llamada</span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 112px; height: 76px; transform: {{ m5 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 320ms, opacity 400ms ease 320ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 3px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);">
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2; border-bottom: 1px solid #E6DED2; background: rgba(180,96,58,.12);"></span><span style="border-bottom: 1px solid #E6DED2;"></span>
+                  <span style="background: #F1ECE3; border-right: 1px solid #E6DED2;"></span><span style="border-right: 1px solid #E6DED2;"></span><span></span>
+                </div>
+                <div style="position: absolute; left: 0; top: 0; width: 92px; height: 100px; transform: {{ m6 }}; opacity: {{ rawOp }}; transition: transform 900ms cubic-bezier(.22,.61,.36,1) 400ms, opacity 400ms ease 400ms; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 3px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;">
+                  <span style="display: block; height: 4px; width: 50%; background: #D9D2C6;"></span><span style="display: block; height: 12px; border: 1px solid #E6DED2; border-radius: 2px;"></span><span style="display: block; height: 12px; border: 1px solid #B4603A; border-radius: 2px;"></span>
+                </div>
+
+                <div style="position: absolute; left: 24px; top: 34px; width: 294px; height: 32px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 0ms, transform 500ms cubic-bezier(.22,.61,.36,1) 0ms;"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span></div>
+                <div style="position: absolute; left: 24px; top: 76px; width: 294px; height: 32px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 80ms, transform 500ms cubic-bezier(.22,.61,.36,1) 80ms;"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span></div>
+                <div style="position: absolute; left: 24px; top: 118px; width: 294px; height: 32px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 160ms, transform 500ms cubic-bezier(.22,.61,.36,1) 160ms;"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span></div>
+                <div style="position: absolute; left: 24px; top: 160px; width: 294px; height: 32px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 240ms, transform 500ms cubic-bezier(.22,.61,.36,1) 240ms;"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span></div>
+                <div style="position: absolute; left: 24px; top: 202px; width: 294px; height: 32px; background: #FFFFFF; border: 1px solid #E6DED2; border-left: 2px solid #D6A13C; border-radius: 3px; display: flex; align-items: center; gap: 9px; padding: 0 12px; box-sizing: border-box; opacity: {{ normOp }}; transform: translateY({{ normShift }}); transition: opacity 500ms ease 320ms, transform 500ms cubic-bezier(.22,.61,.36,1) 320ms;"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D6A13C;"></span><span style="flex: 1; height: 4px; background: #E6DED2;"></span></div>
+
+                <div style="position: absolute; left: 170px; top: 244px; width: 1px; height: 62px; background: #D6A13C; transform-origin: top center; transform: scaleY({{ railY }}); transition: transform 500ms cubic-bezier(.22,.61,.36,1) 200ms;"></div>
+
+                <div style="position: absolute; left: 24px; top: 318px; width: 294px; height: 84px; background: #0B1F3A; border-radius: 8px; border-left: 3px solid #1C5A50; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; opacity: {{ resOp }}; transform: translateY({{ resShift }}); transition: opacity 500ms ease 380ms, transform 500ms cubic-bezier(.22,.61,.36,1) 380ms;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F7F3EC;">Claridad</span><span style="font-size: 12px; color: rgba(247,243,236,.62);">Todo en un mismo sitio</span>
+                </div>
+                <div style="position: absolute; left: 24px; top: 414px; width: 294px; height: 84px; background: #0B1F3A; border-radius: 8px; border-left: 3px solid #1C5A50; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; opacity: {{ resOp }}; transform: translateY({{ resShift }}); transition: opacity 500ms ease 460ms, transform 500ms cubic-bezier(.22,.61,.36,1) 460ms;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F7F3EC;">Seguimiento</span><span style="font-size: 12px; color: rgba(247,243,236,.62);">Se sabe qué falta</span>
+                </div>
+                <div style="position: absolute; left: 24px; top: 510px; width: 294px; height: 84px; background: #0B1F3A; border-radius: 8px; border-left: 3px solid #E8A72C; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; opacity: {{ resOp }}; transform: translateY({{ resShift }}); transition: opacity 500ms ease 540ms, transform 500ms cubic-bezier(.22,.61,.36,1) 540ms;">
+                  <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; color: #F7F3EC;">Acción</span><span style="font-size: 12px; color: rgba(247,243,236,.62);">Se decide y se hace</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="1e" style="display: flex; flex-direction: column; gap: 14px; width: 760px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #0B1F3A; border-radius: 999px; padding: 4px 12px;">1e</span>
+        <span style="font-size: 13px; font-weight: 600; color: #10233F;">Cómo se evita cada riesgo</span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; padding: 30px 32px; display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; flex-direction: column; gap: 5px; border-left: 2px solid #D6A13C; padding-left: 16px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: #0B1F3A;">Monotonía</span>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #62676F;">Alternancia obligatoria de fondo: marfil → navy → marfil. Ninguna sección repite el fondo de la anterior más de dos veces seguidas.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px; border-left: 2px solid #D6A13C; padding-left: 16px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: #0B1F3A;">Estética SaaS</span>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #62676F;">Nada de dashboards, KPI, gráficas ni nodos. Los objetos son papeles, correos y hojas reales, con rotación y sombra física. La rejilla es asimétrica y los titulares son serif.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px; border-left: 2px solid #D6A13C; padding-left: 16px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: #0B1F3A;">Exceso de marfil</span>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #62676F;">De ~80% a 46%. El Hero gana un panel navy y Soluciones pasa a sección navy completa: dos anclas oscuras en el primer scroll.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px; border-left: 2px solid #B4603A; padding-left: 16px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: #0B1F3A;">Repetición de personas</span>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #62676F;">Se conserva la foto actual solo en Hero, y recortada más cerrada. Pausa editorial pasa a escena sin personas (manos, mesa, material). Caso destacado mantiene sus tres imágenes pero pide otra persona y otro contexto en la 02. Regla: ninguna figura reconocible aparece en más de una sección.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px; border-left: 2px solid #1C5A50; padding-left: 16px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: #0B1F3A;">Apariencia WordPress antigua</span>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #62676F;">Se rompe la simetría centrada, los iconos suben de 30px a 56px, las superficies se solapan y la profundidad viene de capas reales, no de sombras genéricas.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { phase: 0, scale: 1, mScale: 1, p2: 0, scale2: 1, mScale2: 1 };
+  stage = React.createRef();
+  mStage = React.createRef();
+  stage2 = React.createRef();
+  mStage2 = React.createRef();
+
+  componentDidMount() {
+    this.fit = () => {
+      const a = this.stage.current, b = this.mStage.current;
+      const c = this.stage2.current, d = this.mStage2.current;
+      const next = {};
+      if (a) { const s = a.clientWidth / 780; if (Math.abs(s - this.state.scale) > 0.001) next.scale = s; }
+      if (b) { const s = b.clientWidth / 342; if (Math.abs(s - this.state.mScale) > 0.001) next.mScale = s; }
+      if (c) { const s = c.clientWidth / 900; if (Math.abs(s - this.state.scale2) > 0.001) next.scale2 = s; }
+      if (d) { const s = d.clientWidth / 342; if (Math.abs(s - this.state.mScale2) > 0.001) next.mScale2 = s; }
+      if (Object.keys(next).length) this.setState(next);
+    };
+    this.fit();
+    this.ro = new ResizeObserver(this.fit);
+    [this.stage, this.mStage, this.stage2, this.mStage2].forEach(r => { if (r.current) this.ro.observe(r.current); });
+
+    this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (this.reduced) { this.setState({ phase: 2, p2: 2 }); return; }
+    this.run();
+    this.run2();
+  }
+
+  componentWillUnmount() { this.clear(); this.clear2(); if (this.ro) this.ro.disconnect(); }
+
+  clear() { (this.timers || []).forEach(clearTimeout); this.timers = []; }
+
+  clear2() { (this.t2 || []).forEach(clearTimeout); this.t2 = []; }
+
+  run2() {
+    this.clear2();
+    this.setState({ p2: 0 });
+    this.t2 = [
+      setTimeout(() => this.setState({ p2: 1 }), 900),
+      setTimeout(() => this.setState({ p2: 2 }), 2600)
+    ];
+  }
+
+  go2(n) { this.clear2(); this.setState({ p2: n }); }
+
+  // dispersión → agrupado  [x, y, rot]
+  static Q = [
+    [[48, 96, -6], [86, 104, 0]],
+    [[300, 78, 4], [86, 225, 0]],
+    [[568, 110, -5], [86, 308, 0]],
+    [[716, 190, 5], [310, 104, 0]],
+    [[60, 300, 3], [310, 178, 0]],
+    [[330, 350, -4], [310, 313, 0]],
+    [[536, 272, -6], [86, 225, 0]],
+    [[300, 210, 6], [310, 419, 0]]
+  ];
+
+  static N = [
+    [[14, 44, -7], [22, 30, 0]],
+    [[178, 84, 5], [186, 30, 0]],
+    [[24, 210, -5], [186, 86, 0]],
+    [[184, 246, 6], [22, 141, 0]],
+    [[18, 336, -3], [22, 197, 0]],
+    [[196, 400, 7], [186, 140, 0]]
+  ];
+
+  tf2(set, i) {
+    const p = this.state.p2;
+    const [x, y, r] = set[i][p === 0 ? 0 : 1];
+    return "translate(" + x + "px, " + y + "px) rotate(" + r + "deg)";
+  }
+
+  btn2(n) {
+    const on = this.state.p2 === n;
+    return { b: on ? "#0B1F3A" : "#E6DED2", bg: on ? "#0B1F3A" : "#FFFFFF", fg: on ? "#FFFFFF" : "#62676F" };
+  }
+
+  run() {
+    this.clear();
+    this.setState({ phase: 0 });
+    this.timers = [
+      setTimeout(() => this.setState({ phase: 1 }), 700),
+      setTimeout(() => this.setState({ phase: 2 }), 2200)
+    ];
+  }
+
+  go(n) { this.clear(); this.setState({ phase: n }); }
+
+  // scatter, grouped  → [x, y, rot]
+  static D = [
+    [[18, 52, -7], [276, 40, 0]],
+    [[48, 128, 6], [276, 292, 0]],
+    [[120, 36, 4], [276, 164, 0]],
+    [[24, 258, -5], [418, 96, 0]],
+    [[148, 156, 7], [418, 40, 0]],
+    [[18, 330, -4], [418, 154, 0]],
+    [[168, 246, 6], [418, 250, 0]],
+    [[112, 366, -6], [276, 228, 0]]
+  ];
+
+  static M = [
+    [[10, 24, -8], [18, 40, 0]],
+    [[142, 18, 5], [136, 40, 0]],
+    [[16, 152, -5], [18, 156, 0]],
+    [[150, 148, 6], [148, 156, 0]],
+    [[14, 228, -4], [18, 220, 0]],
+    [[164, 226, 7], [150, 220, 0]]
+  ];
+
+  tf(set, i) {
+    const p = this.state.phase;
+    const [x, y, r] = set[i][p === 0 ? 0 : 1];
+    return "translate(" + x + "px, " + y + "px) rotate(" + r + "deg)";
+  }
+
+  btn(n) {
+    const on = this.state.phase === n;
+    return {
+      b: on ? "#0B1F3A" : "#E6DED2",
+      bg: on ? "#0B1F3A" : "#FFFFFF",
+      fg: on ? "#FFFFFF" : "#62676F"
+    };
+  }
+
+  renderVals() {
+    const p = this.state.phase;
+    const D = Component.D, M = Component.M;
+    const b0 = this.btn(0), b1 = this.btn(1), b2 = this.btn(2);
+    const notes = [
+      "Inicial · Ocho piezas reales de formatos distintos —documentos, correos, un mensaje, una llamada, una hoja de cálculo, un formulario— dispersas, rotadas y con un duplicado explícito.",
+      "Intermedio · Agrupación y clasificación: las piezas conservan su forma pero se alinean en dos columnas. Nada se ha simplificado todavía; solo se ha ordenado.",
+      "Final · Normalización y conexión: las ocho piezas se reducen a seis registros idénticos (el duplicado se fusiona), la hairline dorada los conecta y aparecen los tres resultados. Estado estable, sin bucle."
+    ];
+    const q = this.state.p2, Q = Component.Q, N = Component.N;
+    const k0 = this.btn2(0), k1 = this.btn2(1), k2 = this.btn2(2);
+    const notes2 = [
+      "Dispersión · Ocho piezas con formatos, tamaños y rotaciones distintos: documento, correo, mensaje, llamada sin registrar, formulario, hoja de cálculo, un correo duplicado y una nota incompleta.",
+      "Normalización · Las piezas se alinean en dos columnas y aparece la correspondencia de campos: qué comparten las seis fuentes, qué duplicado se fusiona y qué dato sigue faltando.",
+      "Resultado · Desaparecen los objetos, el fondo pasa a blanco y quedan tres columnas abiertas con hairline. Menos elementos, más aire. Verde en las dos primeras, ámbar en la acción."
+    ];
+    return {
+      stage2Ref: this.stage2, mStage2Ref: this.mStage2,
+      scale2: this.state.scale2, mScale2: this.state.mScale2,
+      q1: this.tf2(Q, 0), q2: this.tf2(Q, 1), q3: this.tf2(Q, 2), q4: this.tf2(Q, 3),
+      q5: this.tf2(Q, 4), q6: this.tf2(Q, 5), q7: this.tf2(Q, 6), q8: this.tf2(Q, 7),
+      n1t: this.tf2(N, 0), n2t: this.tf2(N, 1), n3t: this.tf2(N, 2),
+      n4t: this.tf2(N, 3), n5t: this.tf2(N, 4), n6t: this.tf2(N, 5),
+      convBg: q >= 2 ? "#FFFFFF" : "#F7F3EC",
+      scatterOp: q >= 2 ? 0 : 1,
+      dupOp: q >= 1 ? 0 : 1,
+      dupDelay: q >= 1 ? "500ms" : "360ms",
+      midOp: q === 1 ? 1 : 0,
+      midShift: q === 1 ? "0px" : "10px",
+      midRail: q === 1 ? 1 : 0,
+      finOp: q >= 2 ? 1 : 0,
+      finShift: q >= 2 ? "0px" : "14px",
+      hdrOp: q >= 2 ? 0 : 1,
+      hdrTxt: q >= 1 ? "Normalización" : "Dispersión",
+      hdrNumTxt: q >= 1 ? "02" : "01",
+      hdrCol: q >= 1 ? "#2F5578" : "#8F4526",
+      hdrNum: q >= 1 ? "#2F5578" : "#8F4526",
+      note2: notes2[q],
+      n0b: k0.b, n0bg: k0.bg, n0fg: k0.fg,
+      n1b: k1.b, n1bg: k1.bg, n1fg: k1.fg,
+      n2b: k2.b, n2bg: k2.bg, n2fg: k2.fg,
+      p20: () => this.go2(0), p21: () => this.go2(1), p22: () => this.go2(2),
+      replay2: () => { if (this.reduced) { this.setState({ p2: 2 }); return; } this.run2(); },
+      stageRef: this.stage, mStageRef: this.mStage,
+      scale: this.state.scale, mScale: this.state.mScale,
+      t1: this.tf(D, 0), t2: this.tf(D, 1), t3: this.tf(D, 2), t4: this.tf(D, 3),
+      t5: this.tf(D, 4), t6: this.tf(D, 5), t7: this.tf(D, 6), t8: this.tf(D, 7),
+      m1: this.tf(M, 0), m2: this.tf(M, 1), m3: this.tf(M, 2),
+      m4: this.tf(M, 3), m5: this.tf(M, 4), m6: this.tf(M, 5),
+      rawOp: p >= 2 ? 0 : 1,
+      normOp: p >= 2 ? 1 : 0,
+      normShift: p >= 2 ? "0px" : "10px",
+      railY: p >= 2 ? 1 : 0,
+      linkX: p >= 2 ? 1 : 0,
+      resOp: p >= 2 ? 1 : 0,
+      resShift: p >= 2 ? "0px" : "12px",
+      zoneAOp: p >= 2 ? 0 : 1,
+      zoneBOp: p >= 1 ? 1 : 0,
+      zoneCOp: p >= 2 ? 1 : 0,
+      zoneBLabel: p >= 2 ? "Normalizado y conectado" : "Agrupado y clasificado",
+      phaseNote: notes[p],
+      b0: b0.b, bg0: b0.bg, fg0: b0.fg,
+      b1: b1.b, bg1: b1.bg, fg1: b1.fg,
+      b2: b2.b, bg2: b2.bg, fg2: b2.fg,
+      go0: () => this.go(0), go1: () => this.go(1), go2: () => this.go(2),
+      replay: () => { if (this.reduced) { this.setState({ phase: 2 }); return; } this.run(); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

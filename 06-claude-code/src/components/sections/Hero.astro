@@ -1,0 +1,914 @@
+---
+// Hero v2.1 — visual-rebalancing-v2.1-spec.md §5, resolución R1 (v2.1-responsive-decisions.md §4).
+// Copy, H1, botones y línea de apoyo: intactos, literales de home-copy.md. Composición
+// visual reescrita: navy abierto + foto + cita de necesidad + fuentes de información +
+// tres respuestas. Las etiquetas de las tres respuestas (Página web / Automatización /
+// Herramienta personalizada) son las dadas en la orden de la Fase V2.1-C — no son texto
+// nuevo inventado: son la forma corta de las categorías ya aprobadas en Soluciones
+// (Páginas web, Automatizaciones, Sistemas a medida — home-copy.md §Soluciones).
+//
+// Fuentes de información: documento, correo, mensaje, hoja de cálculo. La hoja se
+// retira por debajo de 1280 (R1) y el mensaje por debajo de 768 — ver media queries.
+const answers = [
+  { label: 'Página web' },
+  { label: 'Automatización' },
+  { label: 'Herramienta personalizada' },
+];
+---
+
+<section aria-labelledby="hero-titulo" class="hero">
+  <div class="hero__grid">
+    <div class="hero__content">
+      <h1 id="hero-titulo" class="hero__title">
+        <span class="hero__title-line hero__title-line--1">Resolvemos problemas reales.</span><br />
+        <span class="hero__title-line hero__title-line--2">Construimos soluciones que hacen avanzar <em>tu negocio.</em></span>
+      </h1>
+
+      <p class="hero__lead hero__anim">
+        Ayudamos a empresas a organizarse, trabajar mejor y avanzar con soluciones adaptadas: desde mejoras
+        puntuales y páginas web hasta automatizaciones, integraciones y sistemas personalizados.
+      </p>
+
+      <div class="hero__actions hero__anim">
+        <a href="#contacto" class="hero__cta-primary">Cuéntanos qué necesitas mejorar</a>
+        <a href="#soluciones" class="hero__cta-secondary">Explorar soluciones</a>
+      </div>
+
+      <div class="hero__support hero__anim">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="hero__support-icon">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.2" class="icon-gold-line" />
+          <path d="M6 10.2 8.7 12.8 14 7.5" stroke="#8A6215" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Soluciones adaptadas a tu realidad, no al revés.</span>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__stage" data-hero-stage>
+        <div class="hero__navy" aria-hidden="true"></div>
+
+        <div class="hero__photo-frame">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/assets/images/home/hero-conversacion-mobile.png" />
+            <img
+              src="/assets/images/home/hero-conversacion-desktop.png"
+              alt="Dos personas conversando sobre una necesidad de trabajo, con laptop, libreta y documentos sobre la mesa."
+              width="1122"
+              height="1402"
+              fetchpriority="high"
+              class="hero__img"
+              data-hero-img
+            />
+          </picture>
+        </div>
+
+        <div class="hero__quote hero__paper" aria-hidden="true">
+          <p>Necesitamos mejorar el seguimiento y organizar la información.</p>
+        </div>
+
+        <div class="hero__paper hero__paper--doc" aria-hidden="true">
+          <span class="hero__paper-tag">Documento</span>
+          <span class="hero__paper-line"></span>
+          <span class="hero__paper-line hero__paper-line--short"></span>
+        </div>
+
+        <div class="hero__paper hero__paper--mail" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="icon-identity">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.4" />
+            <path d="m3.5 7 8.5 6 8.5-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Correo con el pedido</span>
+        </div>
+
+        <div class="hero__paper hero__paper--msg" aria-hidden="true">
+          <span>¿Te llegó lo de ayer?</span>
+        </div>
+
+        <div class="hero__paper hero__paper--sheet" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span class="hero__paper-cell--marked"></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="hero__answers" data-hero-answers>
+        <span class="hero__answers-hairline" aria-hidden="true"></span>
+        <div class="hero__answer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="icon-identity">
+            <rect x="2" y="4" width="20" height="16" rx="2.2" stroke="currentColor" stroke-width="1.25" />
+            <line x1="2" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="1.25" />
+          </svg>
+          <span>{answers[0].label}</span>
+        </div>
+        <div class="hero__answer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="icon-identity">
+            <path d="M4 8h11a4 4 0 0 1 0 8H9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M11.4 13.6 8.8 16l2.6 2.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{answers[1].label}</span>
+        </div>
+        <div class="hero__answer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="icon-identity">
+            <rect x="12" y="3" width="12.7" height="12.7" rx="1.8" transform="rotate(45 12 3)" stroke="currentColor" stroke-width="1.25" />
+            <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.25" />
+          </svg>
+          <span>{answers[2].label}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(28px, 3.4vw, 52px) clamp(24px, 5vw, 64px) clamp(16px, 1.6vw, 24px);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: clamp(36px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .hero__content {
+    max-width: 38rem;
+  }
+
+  .hero__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  .hero__title em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hero__title-line {
+    display: inline-block;
+  }
+
+  .hero__lead {
+    margin-top: clamp(20px, 2vw, 26px);
+    font-size: clamp(1.0625rem, 1.1vw, 1.125rem);
+    line-height: 1.62;
+    color: var(--color-muted);
+    max-width: 32rem;
+    text-wrap: pretty;
+  }
+
+  .hero__actions {
+    margin-top: clamp(24px, 2.4vw, 32px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero__cta-primary,
+  .hero__cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 15px 30px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .hero__cta-primary {
+    background: var(--color-navy);
+    color: var(--color-white);
+    letter-spacing: 0.005em;
+    box-shadow: var(--shadow-md);
+    transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero__cta-primary:hover {
+    background: var(--color-navy-ink);
+  }
+
+  .hero__cta-secondary {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    color: var(--color-navy);
+    transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero__cta-secondary:hover {
+    border-color: var(--color-navy);
+  }
+
+  .hero__cta-primary:focus-visible,
+  .hero__cta-secondary:focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 2px;
+  }
+
+  .hero__support {
+    margin-top: clamp(20px, 2.2vw, 26px);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .hero__support-icon {
+    flex-shrink: 0;
+  }
+
+  .hero__support span {
+    font-size: 14.5px;
+    color: var(--color-muted);
+  }
+
+  /* ============================================================
+     Visual — composición editorial v2.1. .hero__stage es el contenedor de
+     aspect-ratio; navy, foto, papeles y cita son capas absolutas dentro de él.
+     .hero__answers vive fuera del stage, debajo.
+     ============================================================ */
+
+  .hero__visual {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.9;
+  }
+
+  .hero__navy {
+    position: absolute;
+    top: 0;
+    right: -64px;
+    width: 74%;
+    height: 74%;
+    background: var(--color-navy);
+    border-radius: 14px 0 0 14px;
+    z-index: 0;
+  }
+
+  .hero__photo-frame {
+    position: absolute;
+    top: 11%;
+    left: 0;
+    width: 60%;
+    aspect-ratio: 4 / 3.2;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 34px 64px -30px rgba(11, 31, 58, 0.4);
+    z-index: 1;
+    background-color: var(--color-ivory-deep);
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 56% 42%;
+  }
+
+  /* Cita de necesidad — papel con filete terracota, apoyada sobre la esquina
+     inferior izquierda de la foto. */
+  .hero__quote {
+    position: absolute;
+    left: 2%;
+    top: 56%;
+    width: 46%;
+    background: #fbf8f2;
+    border-left: 3px solid var(--color-terracotta);
+    border-radius: var(--radius-sm);
+    padding: clamp(14px, 1.5vw, 18px) clamp(16px, 1.8vw, 20px);
+    box-shadow: 0 18px 44px -26px rgba(11, 31, 58, 0.3);
+    transform: rotate(-1deg);
+    z-index: 3;
+  }
+
+  .hero__quote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+    line-height: 1.42;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  /* Fuentes de información — piezas superpuestas al borde de la foto, sobre el navy.
+     Rotaciones ≤3.5°. Ninguna puede cubrir la zona de rostros (20%–40% de alto). */
+  .hero__paper {
+    position: absolute;
+    z-index: 2;
+    box-shadow: 0 12px 28px -18px rgba(11, 31, 58, 0.35);
+  }
+
+  .hero__paper--doc {
+    top: 0%;
+    right: 3%;
+    width: 30%;
+    aspect-ratio: 1 / 0.72;
+    background: var(--color-white);
+    border-radius: 3px;
+    padding: 10% 9%;
+    transform: rotate(3.5deg);
+    display: flex;
+    flex-direction: column;
+    gap: 8%;
+  }
+
+  .hero__paper-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-terracotta-text);
+  }
+
+  .hero__paper-line {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-border);
+    width: 100%;
+  }
+
+  .hero__paper-line--short {
+    width: 62%;
+  }
+
+  .hero__paper--mail {
+    top: 41%;
+    right: 6%;
+    width: 38%;
+    background: rgba(251, 248, 242, 0.96);
+    border-radius: 4px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: rotate(-2deg);
+  }
+
+  .hero__paper--mail span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-navy-soft);
+    white-space: nowrap;
+  }
+
+  .hero__paper--msg {
+    top: 53%;
+    right: -1%;
+    width: 32%;
+    background: var(--color-white);
+    border-radius: 12px 12px 12px 2px;
+    padding: 10px 15px;
+    transform: rotate(1.5deg);
+  }
+
+  .hero__paper--msg span {
+    font-size: 12px;
+    color: var(--color-navy-soft);
+    white-space: nowrap;
+  }
+
+  .hero__paper--sheet {
+    top: 66%;
+    right: 3%;
+    width: 24%;
+    aspect-ratio: 3 / 2.1;
+    background: var(--color-white);
+    border-radius: 3px;
+    padding: 4%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3%;
+    transform: rotate(-3deg);
+  }
+
+  .hero__paper--sheet span {
+    background: var(--color-ivory-deep);
+    border-radius: 1px;
+  }
+
+  .hero__paper--sheet .hero__paper-cell--marked {
+    background: rgba(180, 96, 58, 0.28);
+  }
+
+  /* ============================================================
+     Respuestas — columnas abiertas al pie. No son tarjetas.
+     ============================================================ */
+  .hero__answers {
+    position: relative;
+    margin-top: clamp(22px, 2.4vw, 30px);
+    display: flex;
+    gap: clamp(24px, 3vw, 40px);
+    padding-top: 18px;
+  }
+
+  .hero__answers-hairline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-gold-line);
+    transform-origin: left center;
+  }
+
+  .hero__answer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: clamp(20px, 2.4vw, 36px);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .hero__answer:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .hero__answer span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-navy-soft);
+  }
+
+  /* narrow (1024–1279): R1 aprobada. Se retira solo la hoja de cálculo, gap y
+     sangrado a 40px. Documento, correo y mensaje se conservan. */
+  @media (max-width: 1279px) and (min-width: 1024px) {
+    .hero__grid {
+      gap: 40px;
+    }
+
+    .hero__navy {
+      right: -40px;
+      width: 72%;
+      height: 72%;
+    }
+
+    .hero__paper--sheet {
+      display: none;
+    }
+  }
+
+  /* tablet (768–1023): composición propia, no desktop escalado. Una columna,
+     navy contenido (sin sangrado que desborde), máximo tres piezas (doc/correo/msg). */
+  @media (max-width: 1023px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__content {
+      max-width: 38rem;
+    }
+
+    .hero__visual {
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+
+    .hero__navy {
+      right: 0;
+      width: 70%;
+      height: 70%;
+      border-radius: 14px 0 0 14px;
+    }
+
+    .hero__paper--sheet {
+      display: none;
+    }
+  }
+
+  /* 641–767: una columna, composición compacta, solo documento + correo. */
+  @media (max-width: 767px) {
+    .hero__stage {
+      aspect-ratio: 1 / 1.05;
+    }
+
+    .hero__navy {
+      width: 66%;
+      height: 62%;
+    }
+
+    .hero__photo-frame {
+      width: 66%;
+      top: 8%;
+    }
+
+    .hero__paper--msg {
+      display: none;
+    }
+
+    .hero__paper--doc {
+      width: 32%;
+      right: 2%;
+    }
+
+    .hero__paper--mail {
+      width: 44%;
+      right: 2%;
+    }
+
+    .hero__quote {
+      width: 58%;
+      bottom: 2%;
+    }
+
+    .hero__answers {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hero__answer {
+      padding: 14px 0;
+      border-left: none;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .hero__answer:first-child {
+      border-top: none;
+    }
+  }
+
+  /* móvil (≤640): composición aprobada — asset móvil, sin navy, dos papeles,
+     respuestas en lista vertical sin contenedor. */
+  @media (max-width: 640px) {
+    /* Más alto que ancho: la foto ocupa el 61% superior y deja sitio abajo
+       para que la cita no tenga que "escaparse" del stage con bottom negativo
+       (eso es lo que causaba el solape con el correo). */
+    .hero__stage {
+      aspect-ratio: 4 / 4.4;
+      margin-bottom: clamp(28px, 6vw, 40px);
+    }
+
+    .hero__navy {
+      display: none;
+    }
+
+    .hero__photo-frame {
+      width: 84%;
+      top: 0;
+      left: 0;
+    }
+
+    .hero__img {
+      object-position: 58% 42%;
+    }
+
+    .hero__paper--doc {
+      top: 2%;
+      right: 0;
+      width: 40%;
+    }
+
+    .hero__paper--mail {
+      top: 47%;
+      right: -2%;
+      width: 52%;
+    }
+
+    .hero__quote {
+      top: 66%;
+      left: 0;
+      width: 76%;
+    }
+  }
+
+  /* ============================================================
+     Motion — adaptado de motion-spec.md §A a la geometría v2.1. H1/párrafo/
+     botones/apoyo conservan la secuencia original. Foto se revela; papeles y
+     cita entran con translate+rotate desde su rotación final ±2°, stagger 90ms,
+     tras la foto; respuestas cierran con hairline + fade.
+     ============================================================ */
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--hero-shift, 16px));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-img-reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 8% 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes hero-paper-enter {
+    from {
+      opacity: 0;
+      transform: translate(var(--paper-tx, 10px), var(--paper-ty, 10px)) rotate(var(--paper-rot-from));
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0) rotate(var(--paper-rot-to));
+    }
+  }
+
+  @keyframes hero-hairline-trace {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .hero__title-line--1 {
+    --hero-shift: 16px;
+    animation-name: hero-enter;
+    animation-duration: var(--dur-m);
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 80ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__title-line--2 {
+    --hero-shift: 16px;
+    animation-name: hero-enter;
+    animation-duration: var(--dur-m);
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 200ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__lead {
+    --hero-shift: 12px;
+    animation-name: hero-enter;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 260ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__actions {
+    --hero-shift: 12px;
+    animation-name: hero-enter;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 380ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__support {
+    animation-name: hero-fade;
+    animation-duration: var(--dur-s);
+    animation-timing-function: var(--ease-suave);
+    animation-delay: 500ms;
+    animation-fill-mode: both;
+    will-change: opacity;
+  }
+
+  /* Foto: revelado + zoom ambiental, en paralelo, en el <img>. */
+  .hero__img.is-ready {
+    animation-name: hero-img-reveal, hero-zoom;
+    animation-duration: var(--dur-l), 8000ms;
+    animation-timing-function: var(--ease-entrada), var(--ease-suave);
+    animation-delay: 200ms, 200ms;
+    animation-fill-mode: both, forwards;
+    will-change: opacity, transform;
+  }
+
+  /* Papeles y cita: translate + rotate desde su rotación final ±2°, 500ms,
+     stagger 90ms, tras la foto (~1100ms). La cita entra primero (con intención). */
+  .hero__quote {
+    --paper-rot-from: -3deg;
+    --paper-rot-to: -1deg;
+    --paper-tx: -8px;
+    --paper-ty: 10px;
+    animation-name: hero-paper-enter;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 1100ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__paper--doc {
+    --paper-rot-from: 5.5deg;
+    --paper-rot-to: 3.5deg;
+    --paper-tx: 10px;
+    --paper-ty: -10px;
+    animation-name: hero-paper-enter;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 1190ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__paper--mail {
+    --paper-rot-from: -4deg;
+    --paper-rot-to: -2deg;
+    --paper-tx: 10px;
+    --paper-ty: 8px;
+    animation-name: hero-paper-enter;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 1280ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__paper--msg {
+    --paper-rot-from: 3.5deg;
+    --paper-rot-to: 1.5deg;
+    --paper-tx: 10px;
+    --paper-ty: 8px;
+    animation-name: hero-paper-enter;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 1370ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__paper--sheet {
+    --paper-rot-from: -5deg;
+    --paper-rot-to: -3deg;
+    --paper-tx: 8px;
+    --paper-ty: 8px;
+    animation-name: hero-paper-enter;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 1460ms;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  /* Respuestas: cierran la secuencia. Hairline se traza, luego cada respuesta
+     aparece con stagger corto. */
+  .hero__answers-hairline {
+    transform: scaleX(0);
+    animation-name: hero-hairline-trace;
+    animation-duration: 400ms;
+    animation-timing-function: var(--ease-entrada);
+    animation-delay: 1550ms;
+    animation-fill-mode: forwards;
+    will-change: transform;
+  }
+
+  .hero__answer {
+    --hero-shift: 8px;
+    opacity: 0;
+    animation-name: hero-enter;
+    animation-duration: var(--dur-s);
+    animation-timing-function: var(--ease-entrada);
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+  }
+
+  .hero__answer:nth-child(2) {
+    animation-delay: 1700ms;
+  }
+
+  .hero__answer:nth-child(3) {
+    animation-delay: 1780ms;
+  }
+
+  .hero__answer:nth-child(4) {
+    animation-delay: 1860ms;
+  }
+
+  /* Móvil (≤640px): traslaciones reducidas, H1+párrafo entran juntos, zoom
+     ambiental desactivado (coste de repintado en imagen a ancho completo). */
+  @media (max-width: 640px) {
+    .hero__title-line--1,
+    .hero__title-line--2,
+    .hero__lead,
+    .hero__actions {
+      --hero-shift: 10px;
+    }
+
+    .hero__title-line--2 {
+      animation-delay: 80ms;
+    }
+
+    .hero__lead {
+      animation-delay: 180ms;
+    }
+
+    .hero__img.is-ready {
+      animation-name: hero-img-reveal;
+      animation-duration: var(--dur-l);
+      animation-timing-function: var(--ease-entrada);
+      animation-delay: 200ms;
+      animation-fill-mode: both;
+    }
+
+    .hero__paper--doc,
+    .hero__paper--mail,
+    .hero__quote {
+      --paper-tx: 6px;
+      --paper-ty: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__title-line--1,
+    .hero__title-line--2,
+    .hero__lead,
+    .hero__actions,
+    .hero__support,
+    .hero__quote,
+    .hero__paper--doc,
+    .hero__paper--mail,
+    .hero__paper--msg,
+    .hero__paper--sheet,
+    .hero__answer {
+      animation-name: hero-fade;
+      animation-duration: 150ms;
+      animation-delay: 0ms;
+      animation-timing-function: linear;
+      transform: rotate(var(--paper-rot-to, 0deg));
+    }
+
+    .hero__answers-hairline {
+      animation: none;
+      transform: scaleX(1);
+    }
+
+    .hero__img.is-ready {
+      animation: none;
+      opacity: 1;
+      clip-path: none;
+      transform: none;
+      will-change: auto;
+    }
+  }
+</style>
+
+<script>
+  // LCP: el fade de la foto nunca debe retrasar la pintura. Si ya está decodificada
+  // (habitual con fetchpriority="high"), se activa la clase que dispara el keyframe;
+  // si no, se deja en su estado final (opacity:1) y solo se anima al terminar de cargar.
+  const img = document.querySelector<HTMLImageElement>('[data-hero-img]');
+  if (img) {
+    const activate = () => img.classList.add('is-ready');
+    if (img.complete) {
+      activate();
+    } else {
+      img.addEventListener('load', activate, { once: true });
+    }
+    img.addEventListener('animationend', () => { img.style.willChange = 'auto'; }, { once: true });
+  }
+
+  // will-change únicamente durante la animación: se retira al terminar cada secuencia.
+  const animated = document.querySelectorAll<HTMLElement>(
+    '.hero__anim, .hero__title-line, .hero__quote, .hero__paper, .hero__answer, .hero__answers-hairline'
+  );
+  for (const el of animated) {
+    el.addEventListener(
+      'animationend',
+      () => {
+        el.style.willChange = 'auto';
+      },
+      { once: true }
+    );
+  }
+</script>

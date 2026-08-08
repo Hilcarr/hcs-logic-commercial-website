@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HCS Logic | Human-Centric Sophistication</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f2f0f0",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#b9c7e4",
+                    "surface": "#fbf9f8",
+                    "on-primary-container": "#76849f",
+                    "background": "#fbf9f8",
+                    "on-primary": "#ffffff",
+                    "secondary": "#775a19",
+                    "primary-container": "#0d1c32",
+                    "secondary-container": "#fed488",
+                    "on-tertiary-fixed": "#1b1c19",
+                    "surface-container-high": "#eae8e7",
+                    "tertiary-fixed": "#e4e2dd",
+                    "outline-variant": "#c5c6cd",
+                    "on-background": "#1b1c1c",
+                    "inverse-surface": "#303030",
+                    "surface-bright": "#fbf9f8",
+                    "surface-variant": "#e4e2e2",
+                    "on-primary-fixed-variant": "#39475f",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "on-surface-variant": "#44474d",
+                    "outline": "#75777e",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#efeded",
+                    "tertiary-container": "#1b1c19",
+                    "surface-container-low": "#f5f3f3",
+                    "on-secondary-container": "#785a1a",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "tertiary": "#000000",
+                    "secondary-fixed-dim": "#e9c176",
+                    "inverse-primary": "#b9c7e4",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dbd9d9",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "secondary-fixed": "#ffdea5",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#0d1c32",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e4e2e2",
+                    "primary-fixed": "#d6e3ff",
+                    "primary": "#000000",
+                    "on-secondary-fixed": "#261900",
+                    "on-surface": "#1b1c1c",
+                    "on-tertiary-container": "#848480",
+                    "surface-tint": "#515f78"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["EB Garamond"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-sm": ["EB Garamond"],
+                    "display-lg-mobile": ["EB Garamond"],
+                    "display-lg": ["EB Garamond"],
+                    "label-caps": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f8;
+            color: #1b1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .editorial-shadow {
+            box-shadow: 0px 4px 20px rgba(10, 25, 47, 0.04);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- 1. Header (TopAppBar) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-20 bg-surface border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">HCS Logic</span>
+</div>
+<button class="font-label-caps text-label-caps border border-primary px-4 py-2 hover:bg-primary hover:text-white transition-all duration-300">
+            HABLEMOS
+        </button>
+</header>
+<main class="pt-20">
+<!-- 2. Hero Section (Stacked) -->
+<section class="px-margin-mobile py-12 flex flex-col gap-8">
+<div class="space-y-4">
+<p class="font-label-caps text-label-caps text-secondary">ESTRATEGIA &amp; TECNOLOGÍA</p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary">Sofisticación Humana para un Mundo Digital.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm">
+                    Elevamos la capacidad de liderazgo mediante soluciones tecnológicas diseñadas con sensibilidad editorial y rigor técnico.
+                </p>
+</div>
+<div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden editorial-shadow">
+<img class="w-full h-full object-cover grayscale opacity-90" data-alt="A professional, minimalist editorial photograph of a modern architectural space with clean lines, soft natural lighting, and high-contrast shadows. The scene features a solitary marble pedestal in a vast gallery, representing stability and high-end advisory services. The color palette is composed of ivory, deep navy, and subtle gold highlights, echoing a premium financial journal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfBBgjoUUaGzt3EdRlSA0wqnF2eGQ5t71fPs7CKY-3B_7dLDkBko77aY6Qi8ZZokrixTbhsIkscuUBINWgkzt3s-oq-rkmoNY4UeEd4FDC9ZkyoshcYeYa3t2a4-Hd1hjGop448xxe95dWJ3nITP_4K63MnDKowOircoAY9QnWoxrbiBK2lLj-dxZR_NUINzqaaD9XWPTSnpJhiSBguhje8Kmqzb7vuKol26Py2iCcXuCqFienYvOY"/>
+</div>
+</section>
+<!-- 3. Beneficios Rápidos (2x2 Grid) -->
+<section class="px-margin-mobile py-16 bg-surface-container-low">
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-3">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user">verified_user</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Rigor</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Metodología de grado institucional.</p>
+</div>
+<div class="space-y-3">
+<span class="material-symbols-outlined text-secondary" data-icon="architecture">architecture</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Diseño</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">UI minimalista de alta precisión.</p>
+</div>
+<div class="space-y-3">
+<span class="material-symbols-outlined text-secondary" data-icon="insights">insights</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Impacto</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Resultados medibles en el negocio.</p>
+</div>
+<div class="space-y-3">
+<span class="material-symbols-outlined text-secondary" data-icon="psychology">psychology</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Visión</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Liderazgo centrado en lo humano.</p>
+</div>
+</div>
+</section>
+<!-- 4. Soluciones (Vertical List with Emphasis) -->
+<section class="px-margin-mobile py-16 space-y-12">
+<div class="space-y-4">
+<h2 class="font-headline-md text-headline-md text-primary">Soluciones a Medida</h2>
+<div class="h-px w-12 bg-secondary"></div>
+</div>
+<div class="space-y-16">
+<!-- Solution 1 -->
+<div class="space-y-4">
+<span class="font-label-caps text-label-caps text-secondary">01 / ADVISORY</span>
+<h4 class="font-headline-sm text-headline-sm">Transformación Cultural Digital</h4>
+<p class="font-body-md text-on-surface-variant">Acompañamos a la alta dirección en el rediseño de procesos críticos enfocados en la adopción tecnológica sin fricciones.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps border-b border-secondary pb-1" href="#">SABER MÁS</a>
+</div>
+<!-- Solution 2 -->
+<div class="space-y-4">
+<span class="font-label-caps text-label-caps text-secondary">02 / PRODUCT</span>
+<h4 class="font-headline-sm text-headline-sm">Ecosistemas de Gestión Premium</h4>
+<p class="font-body-md text-on-surface-variant">Desarrollamos plataformas que priorizan la claridad de la información y la elegancia funcional sobre el ruido visual.</p>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps border-b border-secondary pb-1" href="#">SABER MÁS</a>
+</div>
+</div>
+</section>
+<!-- 5. Franja Editorial Navy (Stacked) -->
+<section class="bg-primary-container text-on-primary py-20 px-margin-mobile space-y-10">
+<div class="space-y-6">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-inverse-on-surface">La tecnología es el lenguaje, lo humano es el mensaje.</h2>
+<p class="font-body-lg text-on-primary-container">
+                    En HCS Logic, creemos que la sofisticación no reside en la complejidad, sino en la eliminación de lo innecesario para dejar espacio a la decisión estratégica.
+                </p>
+<div class="pt-4">
+<button class="w-full py-4 border border-secondary-fixed text-secondary-fixed font-label-caps text-label-caps hover:bg-secondary-fixed hover:text-primary transition-all">
+                        NUESTRA METODOLOGÍA
+                    </button>
+</div>
+</div>
+<div class="w-full aspect-video bg-primary-fixed-dim/10 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover opacity-80" data-alt="A cinematic, low-angle shot of a grand library or architectural archive. The lighting is moody and warm, with golden light filtering through high windows onto dark wood and leather bindings. The aesthetic is timeless and authoritative, emphasizing the intellectual foundation of HCS Logic's services. The composition is clean and minimalist, focusing on the texture of ancient knowledge meeting modern light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFhRtpjZ4OFUZ4Dj2NZjW0v8SR2Wl0SMI_o8nPI2BzsLYF22A6fe3UxzazKkZleuPOP9uT0o_y9I61cue6o3yY5r9AssmfMsopKYaJvNC7Kx6cJUtj5GsZ7i_Qjl7HPSE_NUpKhxKcW0pmZNE_IdpsZAEJ1tq7LH3-IW01Hpttm0KLmK9zMoTwTrsgP-LBbnIFEeTZlVpOEvBP32esGUOqSsUeuiXlkK6lfTJwATLNMvrT-mBZOYOl"/>
+</div>
+</section>
+<!-- 6. Situaciones (Light Grid) -->
+<section class="px-margin-mobile py-16 bg-white">
+<h2 class="font-headline-md text-headline-md text-primary mb-10 text-center">Cuándo actuar</h2>
+<div class="grid grid-cols-1 gap-8">
+<div class="p-8 border border-outline-variant/30 flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="speed">speed</span>
+<p class="font-body-lg italic text-primary">"Nuestra velocidad de respuesta técnica está desalineada con nuestra visión comercial."</p>
+</div>
+<div class="p-8 border border-outline-variant/30 flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="visibility_off">visibility_off</span>
+<p class="font-body-lg italic text-primary">"Operamos con sistemas que ocultan la información crítica en lugar de revelarla."</p>
+</div>
+</div>
+</section>
+<!-- 7. Caso Destacado (Stacked Steps) -->
+<section class="px-margin-mobile py-16 bg-surface-container-low">
+<div class="space-y-8">
+<div class="space-y-2">
+<p class="font-label-caps text-label-caps text-secondary">CASO DE ESTUDIO</p>
+<h2 class="font-headline-md text-headline-md">Rediseño Operativo: Sector Financiero</h2>
+</div>
+<div class="space-y-12">
+<div class="relative pl-8 border-l border-outline">
+<span class="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full"></span>
+<h4 class="font-label-caps text-label-caps text-primary mb-2">DIAGNÓSTICO</h4>
+<p class="font-body-md text-on-surface-variant">Identificamos cuellos de botella en la comunicación interna que ralentizaban la toma de decisiones en un 40%.</p>
+</div>
+<div class="relative pl-8 border-l border-outline">
+<span class="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full"></span>
+<h4 class="font-label-caps text-label-caps text-primary mb-2">INTERVENCIÓN</h4>
+<p class="font-body-md text-on-surface-variant">Implementamos una interfaz de comando centralizada con visualización de datos en tiempo real.</p>
+</div>
+<div class="relative pl-8 border-l border-outline">
+<span class="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full"></span>
+<h4 class="font-label-caps text-label-caps text-primary mb-2">RESULTADO</h4>
+<p class="font-body-md text-on-surface-variant">Aumento del 25% en la eficiencia operativa y reducción total de errores por fatiga visual.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Cómo Trabajamos (4 Steps) -->
+<section class="px-margin-mobile py-16">
+<h2 class="font-headline-md text-headline-md text-center mb-12">El Proceso HCS</h2>
+<div class="space-y-12">
+<div class="flex items-start gap-6">
+<div class="font-display-lg text-display-lg text-outline-variant opacity-30 leading-none">01</div>
+<div class="pt-2">
+<h4 class="font-headline-sm text-headline-sm mb-2">Inmersión</h4>
+<p class="font-body-md text-on-surface-variant">Entendemos el ecosistema humano antes que el técnico.</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="font-display-lg text-display-lg text-outline-variant opacity-30 leading-none">02</div>
+<div class="pt-2">
+<h4 class="font-headline-sm text-headline-sm mb-2">Curaduría</h4>
+<p class="font-body-md text-on-surface-variant">Seleccionamos las herramientas que aportan valor real, no ruido.</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="font-display-lg text-display-lg text-outline-variant opacity-30 leading-none">03</div>
+<div class="pt-2">
+<h4 class="font-headline-sm text-headline-sm mb-2">Ejecución</h4>
+<p class="font-body-md text-on-surface-variant">Desarrollo ágil bajo estándares de diseño editorial.</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="font-display-lg text-display-lg text-outline-variant opacity-30 leading-none">04</div>
+<div class="pt-2">
+<h4 class="font-headline-sm text-headline-sm mb-2">Soporte</h4>
+<p class="font-body-md text-on-surface-variant">Acompañamiento continuo y evolución estratégica.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. La solución correcta (Image & Text) -->
+<section class="flex flex-col">
+<div class="w-full aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist, high-end close-up photograph of a luxury mechanical watch movement or a precise architectural model. The focus is on precision, craft, and the beauty of small, meaningful details. The lighting is soft and focused, creating a sense of quiet sophistication. Colors include deep blacks, polished steel, and warm sepia tones, evoking a professional and consultative atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnZfFVYX3dPPQjtHbxDAw6taynwfOsLJZSigJrr8eoUmHdd9nV-xUIbFmRGvEEJrUl1vH7_KMzS0sUnJ_R8V7DZQumyx9q66LKxLxoudUsC7tEfRM8nc8I87fST0D7QBIsFsCGLzOsLDxp1K9Hb-PaaK9Hf0GOZBjeu4MDQfezuUsiB7g7BTDkg-Izpd0Zf6yDRGuDrT8yzQgqcUxxKJ4HVkC9IRDA7y_7BEtLK06y-VsrvpR73OZ3"/>
+</div>
+<div class="px-margin-mobile py-16 bg-surface-container-highest space-y-6">
+<h2 class="font-headline-md text-headline-md">La solución correcta no siempre es la más grande.</h2>
+<p class="font-body-lg text-on-surface-variant">
+                    Nuestra ventaja competitiva radica en saber qué no construir. Ahorramos tiempo y capital eliminando la ornamentación tecnológica innecesaria.
+                </p>
+<button class="flex items-center gap-2 font-label-caps text-label-caps text-secondary group">
+                    EXPLORAR SERVICIOS
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- 10. CTA Final (Navy Stacked) -->
+<section class="bg-primary-container px-margin-mobile py-24 text-center space-y-8">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-white italic">¿Elevamos el estándar?</h2>
+<p class="font-body-lg text-on-primary-container max-w-xs mx-auto">
+                Hablemos sobre cómo transformar su infraestructura digital en una ventaja competitiva de alta gama.
+            </p>
+<div class="flex flex-col gap-4">
+<button class="w-full py-5 bg-secondary-fixed text-primary font-label-caps text-label-caps font-bold">
+                    RESERVAR CONSULTA
+                </button>
+<button class="w-full py-5 border border-on-primary-container text-on-primary-container font-label-caps text-label-caps">
+                    VER PORTAFOLIO
+                </button>
+</div>
+</section>
+<!-- 11. Footer Completo -->
+<footer class="bg-surface-container-low border-t border-outline-variant/20 px-margin-mobile py-16 space-y-12">
+<div class="space-y-8">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">HCS Logic</h2>
+<nav class="flex flex-col gap-4">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Servicios</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Metodología</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Casos de Éxito</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Contacto</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacidad</a>
+</nav>
+</div>
+<div class="space-y-6 pt-12 border-t border-outline-variant/10">
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="public">public</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="alternate_email">alternate_email</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60">
+                    © 2024 HCS Logic. Human-Centric Sophistication.
+                </p>
+</div>
+</footer>
+</main>
+<!-- Simple Scroll Interaction -->
+<script>
+        document.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('editorial-shadow', 'bg-white');
+            } else {
+                header.classList.remove('editorial-shadow');
+            }
+        });
+    </script>
+</body></html>

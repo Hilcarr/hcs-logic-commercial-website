@@ -1,0 +1,685 @@
+/* Caso destacado v2.1 — Fase V2.1-F. Estilos de FeaturedCase.astro, en archivo propio
+   porque el componente supera el límite de 800 líneas del proyecto. Import global (mismo
+   patrón que convergence.css): todos los selectores están namespaced bajo .case*, así que
+   el scoping de Astro no aportaba nada. Los html.js del bloque <style> original se
+   escriben aquí como html.js plano — :global() solo existe dentro de un <style> de Astro. */
+
+  /* Fondo a sangre (Fase V2.1-F): el max-width pasa de la <section> al __inner, mismo
+     patrón que Solutions/Situations. Antes el fondo blanco se cortaba a 1280. */
+  .case {
+    scroll-margin-top: 88px;
+    background: var(--color-white); /* v2.1 §14 */
+  }
+
+  .case__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(40px, 4.6vw, 80px) clamp(24px, 5vw, 64px) clamp(56px, 6vw, 100px);
+
+    /* Motion — motion-spec.md §C */
+    --case-base-delay: 150ms;
+    --case-stagger: 250ms;
+    --case-shift: 20px;
+
+    /* Escalonado por rango (§7 responsive). Desviación documentada respecto a la frase
+       «alineadas por la base» del spec §14: con align-items:end el padding-top crece
+       hacia arriba y el escalonado sería invisible. Se prioriza la intención visual
+       (desorden abajo y pequeño · mejora arriba y grande), aprobado en Fase V2.1-F. */
+    --case-step-pad: 68px;
+    --case-cols: 1fr 1.06fr 1.14fr;
+  }
+
+  /* Cabecera y escenas son dos filas, no dos columnas: las tres escenas ocupan el ancho
+     completo del contenedor (verificado contra caso-v2-1-desktop.png, donde van de
+     borde a borde de los 1152px útiles). El 32fr/68fr de responsive §7 reparte la
+     CABECERA — texto a la izquierda, conector a la derecha. */
+  .case__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: clamp(32px, 3.6vw, 60px);
+  }
+
+  .case__head {
+    display: grid;
+    grid-template-columns: 32fr 68fr;
+    column-gap: clamp(36px, 4.4vw, 76px);
+    align-items: end;
+  }
+
+  .case__text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 40rem;
+  }
+
+  .case__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.875rem, 3vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  .case__hairline {
+    width: 46px;
+    height: 1px;
+    background: var(--color-gold-line);
+    margin: 4px 0;
+  }
+
+  /* El titular usa todo el ancho de la cabecera (una línea a ≥1280, como la referencia);
+     el párrafo se queda en medida de lectura de 58–68 caracteres (CLAUDE.md) */
+  .case__text p {
+    max-width: 30rem;
+    font-size: clamp(1rem, 1.1vw, 1.0625rem);
+    line-height: 1.65;
+    color: var(--color-text-body);
+    text-wrap: pretty;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Conector de cabecera — ○ terracota — ○ azul — ● verde
+     --------------------------------------------------------------------------- */
+  .case__connector {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+
+  .case__connector-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid currentColor;
+  }
+
+  .case__connector-dot--situacion {
+    color: var(--color-terracotta);
+  }
+
+  .case__connector-dot--intervencion {
+    color: var(--color-blue-identity);
+  }
+
+  /* El último es sólido: la progresión termina confirmada */
+  .case__connector-dot--mejora {
+    color: var(--color-teal);
+    background: currentColor;
+  }
+
+  .case__connector-line {
+    width: clamp(36px, 4vw, 62px);
+    height: 1px;
+    background: var(--color-gold-line);
+    transform-origin: left center;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Escenas
+     --------------------------------------------------------------------------- */
+  .case__steps {
+    display: grid;
+    grid-template-columns: var(--case-cols);
+    gap: clamp(24px, 2.8vw, 44px);
+    align-items: start;
+    /* base.css resetea <ul> pero no <ol>: sin esto el listado hereda el
+       padding-inline-start de 40px del navegador y las escenas no llegan al borde */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Escalonado: va en el <li>, nunca en la imagen, para que el pie no se desplace
+     dentro de su propia escena (§7 Geometría) */
+  .case__step--situacion {
+    padding-top: var(--case-step-pad);
+    --case-accent: var(--color-terracotta);
+    --case-accent-text: var(--color-terracotta-text);
+    --case-ratio: 3 / 2.25;
+  }
+
+  .case__step--intervencion {
+    padding-top: calc(var(--case-step-pad) / 2);
+    --case-accent: var(--color-blue-identity);
+    --case-accent-text: var(--color-blue-identity-text);
+    --case-ratio: 3 / 2.15;
+  }
+
+  .case__step--mejora {
+    padding-top: 0;
+    --case-accent: var(--color-teal);
+    --case-accent-text: var(--color-teal);
+    --case-ratio: 3 / 2.05;
+  }
+
+  .case__scene {
+    position: relative;
+  }
+
+  /* Filete funcional de la etapa — portador de la narrativa en todos los rangos */
+  .case__rule {
+    display: block;
+    height: 2px;
+    background: var(--case-accent);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform-origin: left center;
+  }
+
+  .case__image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--case-ratio);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-ivory-deep);
+  }
+
+  .case__image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Tratamiento tonal — respuesta a «menos dominante beige» (§14). El contraste entre
+     01 y 03 es contenido, no decoración: no se simplifica en ningún rango. Estático,
+     nunca animado (motion-spec §D prohíbe animar filter). */
+  .case__step--situacion .case__image img {
+    filter: saturate(0.72) contrast(1.04);
+  }
+
+  .case__step--intervencion .case__image img {
+    filter: saturate(0.86);
+  }
+
+  .case__image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    background: var(--case-accent);
+    opacity: var(--case-veil, 0);
+  }
+
+  .case__step--situacion {
+    --case-veil: 0.1;
+  }
+
+  .case__step--intervencion {
+    --case-veil: 0.09;
+  }
+
+  /* 02 — la estructura apareciendo sobre la escena */
+  .case__structure {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 9%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .case__structure i {
+    display: block;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  .case__structure i:nth-child(2) {
+    width: 86%;
+  }
+
+  .case__structure i:nth-child(3) {
+    width: 62%;
+  }
+
+  /* 03 — placeholder con mayor luminosidad que 01/02, sin fingir fotografía final */
+  .case__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 10px;
+    background: var(--color-white);
+    border: 1px dashed var(--color-border);
+    color: var(--color-muted);
+    overflow: hidden;
+  }
+
+  .case__step--mejora .case__image {
+    background: var(--color-white);
+    box-shadow: var(--shadow-md);
+  }
+
+  .case__placeholder-eyebrow {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
+  }
+
+  .case__placeholder-brief {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 8.5px;
+    line-height: 1.3;
+    color: var(--color-text-body);
+  }
+
+  .case__placeholder-ratio {
+    font-size: 8.5px;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+  }
+
+  /* Chip — copy canónico aprobado en la Fase V2.1-F */
+  .case__chip {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    border: 1px solid var(--color-teal-surface);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-teal);
+    white-space: nowrap;
+  }
+
+  .case__chip svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Pie de escena
+     --------------------------------------------------------------------------- */
+  .case__caption {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .case__hairline-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-border);
+    transform-origin: left center;
+  }
+
+  .case__number {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--case-accent-text);
+    padding-top: 12px;
+  }
+
+  .case__caption-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  /* Progresión moderada de tamaño: 20 → 22 → 24px (§14) */
+  .case__caption-text h3 {
+    font-family: var(--font-serif);
+    font-size: var(--case-title, 20px);
+    font-weight: 600;
+    line-height: 1.16;
+    color: var(--color-navy);
+  }
+
+  .case__step--intervencion .case__caption-text h3 {
+    --case-title: 22px;
+  }
+
+  .case__step--mejora .case__caption-text h3 {
+    --case-title: 24px;
+  }
+
+  .case__caption-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-body);
+    text-wrap: pretty;
+  }
+
+  /* Raíl vertical — solo ≤767, sustituye al conector de cabecera */
+  .case__rail-dot {
+    display: none;
+  }
+
+  /* ---------------------------------------------------------------------------
+     1024–1279 — desktop compacto: escalonado reducido, titulares −1/−2px
+     --------------------------------------------------------------------------- */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .case__inner {
+      --case-step-pad: 48px;
+    }
+
+    .case__grid {
+      grid-template-columns: 34fr 66fr;
+    }
+
+    .case__caption-text h3 {
+      --case-title: 19px;
+    }
+
+    .case__step--intervencion .case__caption-text h3 {
+      --case-title: 20px;
+    }
+
+    .case__step--mejora .case__caption-text h3 {
+      --case-title: 22px;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     768–1023 — tablet: una columna de sección, tres escenas iguales sin escalonado.
+     La progresión sigue contándola el filete, el número, el tratamiento y el conector.
+     --------------------------------------------------------------------------- */
+  @media (max-width: 1023px) {
+    .case__head {
+      grid-template-columns: 1fr;
+      row-gap: 22px;
+      align-items: start;
+    }
+
+    .case__text {
+      max-width: 38rem;
+    }
+
+    .case__connector {
+      justify-self: start;
+      padding-bottom: 0;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .case__inner {
+      --case-step-pad: 0px;
+      --case-cols: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Proporción única: con columnas de ~210px la diferencia entre 3:2.25 y 3:2.05
+       deja de leerse y solo descuadra la fila */
+    .case__step {
+      --case-ratio: 3 / 2.15;
+    }
+
+    .case__caption-text h3 {
+      --case-title: 19px;
+    }
+
+    .case__step--intervencion .case__caption-text h3 {
+      --case-title: 20px;
+    }
+
+    .case__step--mejora .case__caption-text h3 {
+      --case-title: 21px;
+    }
+
+    /* El chip sale de la imagen y pasa a estar bajo ella (riesgo de solape §7) */
+    .case__chip {
+      position: static;
+      align-self: flex-start;
+      margin-top: 10px;
+    }
+
+    .case__scene {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
+     ≤767 — secuencia vertical con raíl. El conector de cabecera desaparece porque
+     a esta anchura dejaría de tener sentido: lo sustituye el raíl (§7).
+     --------------------------------------------------------------------------- */
+  @media (max-width: 767px) {
+    .case__inner {
+      --case-step-pad: 0px;
+      --case-cols: 1fr;
+      --case-stagger: 180ms;
+      --case-shift: 12px;
+    }
+
+    .case__connector {
+      display: none;
+    }
+
+    .case__steps {
+      --case-rail-offset: 28px;
+      --case-rail-dot: 9px;
+      --case-rail-gap: 32px;
+      position: relative;
+      padding-left: var(--case-rail-offset);
+      gap: var(--case-rail-gap);
+    }
+
+    .case__rail-dot {
+      display: block;
+      position: absolute;
+      left: calc(var(--case-rail-offset) * -1);
+      top: 0;
+      width: var(--case-rail-dot);
+      height: var(--case-rail-dot);
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--case-accent);
+      background: var(--color-white);
+    }
+
+    .case__step--mejora .case__rail-dot {
+      background: var(--case-accent);
+    }
+
+    /* Un segmento por escena, de su propio punto al siguiente: así el raíl empieza y
+       termina exactamente en un punto, sin sobrantes que calcular */
+    .case__step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: calc(var(--case-rail-offset) * -1 + var(--case-rail-dot) / 2);
+      top: var(--case-rail-dot);
+      bottom: calc(var(--case-rail-gap) * -1);
+      width: 1px;
+      background: var(--color-border);
+    }
+
+    .case__step {
+      --case-ratio: 4 / 3;
+    }
+
+    .case__caption-text h3 {
+      --case-title: 19px;
+    }
+
+    .case__step--intervencion .case__caption-text h3 {
+      --case-title: 20px;
+    }
+
+    .case__step--mejora .case__caption-text h3 {
+      --case-title: 21px;
+    }
+
+    .case__chip {
+      position: static;
+      align-self: flex-start;
+      margin-top: 10px;
+    }
+
+    .case__scene {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  /* ============================================================
+     Motion — motion-spec.md §C. Trigger: IntersectionObserver, una sola vez.
+
+     Progressive enhancement: el estado por defecto (sin JS) es el CONTENIDO
+     VISIBLE. Solo bajo html.js se aplica el estado inicial animable.
+     ============================================================ */
+  .case__text,
+  .case__step {
+    opacity: 1;
+    transform: none;
+  }
+
+  .case__step .case__image img,
+  .case__step .case__placeholder {
+    transform: scale(1);
+  }
+
+  .case__hairline-track,
+  .case__rule,
+  .case__connector-line {
+    transform: scaleX(1);
+  }
+
+  html.js .case__text {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-m) var(--ease-entrada),
+      transform var(--dur-m) var(--ease-entrada);
+  }
+
+  html.js .case__connector-dot {
+    opacity: 0;
+    transition: opacity var(--dur-s) var(--ease-entrada) var(--dot-delay, 0ms);
+  }
+
+  html.js .case__connector-line {
+    transform: scaleX(0);
+    transition: transform var(--dur-s) var(--ease-entrada) var(--dot-delay, 0ms);
+  }
+
+  /* Todos los hijos del conector son <span>, así que el orden se lee con :nth-child
+     (dot · line · dot · line · dot), nunca con :nth-of-type */
+  .case__connector > :nth-child(2),
+  .case__connector > :nth-child(3) {
+    --dot-delay: 120ms;
+  }
+
+  .case__connector > :nth-child(4),
+  .case__connector > :nth-child(5) {
+    --dot-delay: 240ms;
+  }
+
+  html.js .case__step {
+    --step-delay: var(--case-base-delay);
+    opacity: 0;
+    transform: translateY(var(--case-shift));
+    transition:
+      opacity 700ms var(--ease-entrada) var(--step-delay),
+      transform 700ms var(--ease-entrada) var(--step-delay);
+  }
+
+  .case__step--intervencion {
+    --step-delay: calc(var(--case-base-delay) + var(--case-stagger));
+  }
+
+  .case__step--mejora {
+    --step-delay: calc(var(--case-base-delay) + var(--case-stagger) * 2);
+  }
+
+  html.js .case__step .case__image img,
+  html.js .case__step .case__placeholder {
+    transform: scale(1.015);
+    transition: transform 700ms var(--ease-entrada) var(--step-delay);
+  }
+
+  html.js .case__rule {
+    transform: scaleX(0);
+    transition: transform var(--dur-s) var(--ease-entrada) calc(var(--step-delay) + 120ms);
+  }
+
+  html.js .case__hairline-track {
+    transform: scaleX(0);
+    transition: transform 500ms var(--ease-entrada) calc(var(--step-delay) + 200ms);
+  }
+
+  html.js .case[data-case].is-revealed .case__text {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  html.js .case[data-case].is-revealed .case__connector-dot {
+    opacity: 1;
+  }
+
+  html.js .case[data-case].is-revealed .case__connector-line,
+  html.js .case[data-case].is-revealed .case__rule,
+  html.js .case[data-case].is-revealed .case__hairline-track {
+    transform: scaleX(1);
+  }
+
+  html.js .case[data-case].is-revealed .case__step {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  html.js .case[data-case].is-revealed .case__step .case__image img,
+  html.js .case[data-case].is-revealed .case__step .case__placeholder {
+    transform: scale(1);
+  }
+
+  /* Una columna: sin scale en la imagen (motion-spec §C, móvil) */
+  @media (max-width: 767px) {
+    html.js .case__step .case__image img,
+    html.js .case__step .case__placeholder {
+      transform: none;
+      transition: none;
+    }
+
+    html.js .case[data-case].is-revealed .case__step .case__image img,
+    html.js .case[data-case].is-revealed .case__step .case__placeholder {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case__text,
+    .case__step,
+    .case__step .case__image img,
+    .case__step .case__placeholder,
+    .case__hairline-track,
+    .case__rule,
+    .case__connector-dot,
+    .case__connector-line {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }

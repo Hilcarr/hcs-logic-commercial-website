@@ -1,0 +1,325 @@
+---
+// Pausa editorial — HTML aprobado v1, líneas 272-298. Copy literal de home-copy.md §Pausa editorial.
+// Motion — Fase 6, prioridad 1: revelado de texto (izquierda) y foto (derecha) + trazo de
+// hairline, una sola vez al entrar en viewport. Parallax ambiental solo desktop, vía
+// animation-timeline: view() (sin JS ni scroll listeners). Ver reveal-on-view.ts.
+//
+// Fase V2.1-B — pausa-editorial-desktop.png retirada (misma persona del Hero, incumple la
+// regla de diversidad de §10 del spec v2.1). Sustituida por placeholder documentado hasta
+// recibir pausa-editorial-v2-desktop.png / -mobile.png (bloqueo de lanzamiento, ver
+// v2.1-launch-blockers.md BL-1). Estructura, layout 52/48, motion y responsive sin tocar.
+---
+
+<section aria-labelledby="pausa-titulo" class="pausa" data-pausa>
+  <div class="pausa__grid">
+    <div class="pausa__text-wrap">
+      <div class="pausa__text">
+        <h2 id="pausa-titulo" class="pausa__title">
+          No necesitas saber qué herramienta usar.<br /><em>Solo necesitas saber qué quieres mejorar.</em>
+        </h2>
+
+        <p class="pausa__lead">
+          Podemos comenzar por una dificultad concreta: una tarea que consume demasiado tiempo, información
+          desordenada, un proceso que no fluye o una presencia digital que necesita mejorar.
+        </p>
+
+        <div class="pausa__closing">
+          <span class="pausa__hairline" aria-hidden="true"></span>
+          <p>Convertimos esa necesidad en una solución clara, útil y proporcional.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pausa__media">
+      <div
+        class="pausa__placeholder"
+        role="img"
+        aria-label="Placeholder de fotografía pendiente: mesa de trabajo con libreta, documentos y portátil cerrado, en luz natural lateral, sin personas reconocibles"
+      >
+        <span class="pausa__placeholder-eyebrow">Placeholder · Fotografía pendiente</span>
+        <div class="pausa__placeholder-brief">
+          <span>— Mesa de trabajo: libreta, documentos y portátil cerrado</span>
+          <span>— Luz natural lateral</span>
+          <span>— Sin personas reconocibles</span>
+          <span>— Menos dominante beige, neutros fríos</span>
+          <span>— Un elemento en navy o azul identidad</span>
+          <span>— Sin texto incorporado en la imagen</span>
+          <span>— Zona segura inferior izquierda libre</span>
+        </div>
+        <span class="pausa__placeholder-ratio">4:3.1 desktop · 4:3 móvil</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pausa {
+    scroll-margin-top: 88px;
+    background: var(--color-navy);
+    color: var(--color-ivory);
+    /* Cierre técnico V2.1-G: .pausa__media entra en escena con translateX(16px) — a
+       sangre en la columna derecha (sin gutter), ese estado pre-revelado empuja la caja
+       16px más allá del viewport antes de que el IntersectionObserver dispare el reveal.
+       overflow:clip la contiene localmente, mismo patrón ya usado en .final-cta para su
+       decoración; no cambia nada del estado en reposo (la imagen ya llega al borde). */
+    overflow: clip;
+  }
+
+  .pausa__grid {
+    display: grid;
+    grid-template-columns: 52fr 48fr;
+    align-items: stretch;
+  }
+
+  .pausa__text-wrap {
+    display: flex;
+    align-items: center;
+    padding: clamp(52px, 5.6vw, 96px) clamp(40px, 4.4vw, 76px) clamp(52px, 5.6vw, 96px) max(24px, calc((100vw - 1280px) / 2));
+  }
+
+  .pausa__text {
+    max-width: 34rem;
+  }
+
+  .pausa__title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 3.375rem);
+    line-height: 1.13;
+    letter-spacing: -0.018em;
+    color: var(--color-ivory);
+    text-wrap: pretty;
+  }
+
+  .pausa__title em {
+    font-style: italic;
+  }
+
+  .pausa__lead {
+    margin-top: clamp(26px, 2.8vw, 38px);
+    font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
+    line-height: 1.68;
+    color: rgba(247, 243, 236, 0.86);
+    max-width: 31rem;
+    text-wrap: pretty;
+  }
+
+  .pausa__closing {
+    margin-top: clamp(16px, 1.7vw, 22px);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .pausa__hairline {
+    width: 34px;
+    height: 1px;
+    background: var(--color-gold-line);
+    flex-shrink: 0;
+    margin-top: 13px;
+  }
+
+  .pausa__closing p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--color-ivory);
+    max-width: 26rem;
+    text-wrap: pretty;
+  }
+
+  .pausa__media {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: clamp(420px, 33vw, 560px);
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background-color: var(--color-navy-soft);
+  }
+
+  .pausa__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 62% 42%;
+  }
+
+  /* Placeholder documentado — Fase V2.1-B. Sustituye a .pausa__img mientras no exista
+     pausa-editorial-v2-desktop.png / -mobile.png. Mismo contenedor, misma geometría. */
+  .pausa__placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: clamp(20px, 3vw, 44px);
+    border: 1px dashed rgba(247, 243, 236, 0.35);
+    color: rgba(247, 243, 236, 0.86);
+    overflow: hidden;
+  }
+
+  .pausa__placeholder-eyebrow {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-amber);
+  }
+
+  .pausa__placeholder-brief {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(247, 243, 236, 0.76);
+  }
+
+  .pausa__placeholder-ratio {
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: rgba(247, 243, 236, 0.55);
+  }
+
+  @media (max-width: 1000px) {
+    .pausa__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pausa__text-wrap {
+      padding: clamp(44px, 5vw, 76px) clamp(24px, 5vw, 64px) clamp(32px, 3.6vw, 44px);
+    }
+
+    .pausa__media {
+      width: auto;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      min-height: 0;
+      margin: 0 clamp(24px, 5vw, 64px) clamp(44px, 5vw, 76px);
+      border-radius: var(--radius-lg);
+    }
+
+    .pausa__img {
+      object-position: 58% 38%;
+    }
+  }
+
+  /* Placeholder — a ≤640 el contenedor 3/2 es más bajo (≈218px a 390); se aprieta
+     tipografía y espaciado para que el brief completo siga cabiendo sin recortarse. */
+  @media (max-width: 640px) {
+    .pausa__placeholder {
+      gap: 6px;
+      padding: 16px;
+    }
+
+    .pausa__placeholder-eyebrow {
+      font-size: 10px;
+    }
+
+    .pausa__placeholder-brief {
+      gap: 3px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .pausa__placeholder-ratio {
+      font-size: 10px;
+    }
+  }
+
+  /* ============================================================
+     Motion — Fase 6, prioridad 1. Solo opacity/transform. Progressive
+     enhancement: sin JS (o sin html.js) el contenido se sirve visible.
+     ============================================================ */
+  :global(html.js) .pausa__text {
+    opacity: 0;
+    transform: translateX(-16px);
+    transition:
+      opacity var(--dur-m) var(--ease-entrada),
+      transform var(--dur-m) var(--ease-entrada);
+  }
+
+  :global(html.js) .pausa__media {
+    opacity: 0;
+    transform: translateX(16px);
+    transition:
+      opacity var(--dur-m) var(--ease-entrada) 120ms,
+      transform var(--dur-m) var(--ease-entrada) 120ms;
+  }
+
+  :global(html.js) .pausa__hairline {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-s) var(--ease-entrada) 380ms;
+  }
+
+  :global(html.js) .pausa.is-revealed .pausa__text,
+  :global(html.js) .pausa.is-revealed .pausa__media {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html.js) .pausa.is-revealed .pausa__hairline {
+    transform: scaleX(1);
+  }
+
+  /* Parallax ambiental — solo desktop (>1000px, layout de dos columnas), solo si el
+     navegador soporta animation-timeline (progressive enhancement, sin JS ni scroll
+     listeners) y solo sin reduced motion. Traslación mínima (10px) sobre la imagen,
+     dentro del contenedor con overflow:hidden — nunca revela bordes. */
+  @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pausa__img,
+      .pausa__placeholder {
+        animation: pausa-parallax linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 60%;
+      }
+    }
+  }
+
+  @keyframes pausa-parallax {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pausa__text,
+    .pausa__media,
+    .pausa__hairline {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .pausa__img,
+    .pausa__placeholder {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { revealOnView, primeWillChange } from '../../scripts/reveal-on-view';
+
+  const section = document.querySelector<HTMLElement>('[data-pausa]');
+  if (section) {
+    const text = section.querySelector<HTMLElement>('.pausa__text');
+    const media = section.querySelector<HTMLElement>('.pausa__media');
+    const hairline = section.querySelector<HTMLElement>('.pausa__hairline');
+
+    revealOnView(section, () => {
+      primeWillChange([text, media, hairline], 'opacity, transform');
+      section.classList.add('is-revealed');
+    });
+  }
+</script>

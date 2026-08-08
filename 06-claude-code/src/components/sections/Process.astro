@@ -1,0 +1,440 @@
+---
+// Cómo trabajamos v2.1 — Fase V2.1-F. Copy aprobado el 3 ago 2026 (spec §15): los cuatro
+// nombres de paso y sus cuatro líneas de apoyo. Responsive: v2.1-responsive-decisions.md §8 (R4).
+//
+// Sustituye los cuatro pasos estáticos por un recorrido interactivo accesible: círculos con
+// riel, un paso activo y cuatro estados (recorrido azul · activo ámbar · en espera · 04 verde).
+// Cada paso es un <button> real; sin autoplay; el estado inicial (paso 01 activo) se sirve en
+// el HTML, así que sin JavaScript la sección se lee completa y en estado válido.
+//
+// Geometría del riel: derivada de --process-gap y --process-circle (responsive §8). El literal
+// calc(75% + 24px) del spec §15 solo sería correcto con gap 32; aquí el gap cambia por rango.
+const steps = [
+  {
+    number: '01',
+    title: 'Entendemos',
+    text: 'Escuchamos tu necesidad y comprendemos cómo funciona hoy tu operación.',
+    icon: '<circle cx="11" cy="11" r="7.4" stroke="currentColor" stroke-width="1.1" /><line x1="16.4" y1="16.4" x2="21" y2="21" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />',
+  },
+  {
+    number: '02',
+    title: 'Analizamos',
+    text: 'Identificamos qué está causando fricción y dónde existen oportunidades de mejora.',
+    icon: '<line x1="4" y1="19" x2="20" y2="19" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" /><line x1="7.5" y1="19" x2="7.5" y2="12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" /><line x1="12" y1="19" x2="12" y2="7.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" /><line x1="16.5" y1="19" x2="16.5" y2="14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />',
+  },
+  {
+    number: '03',
+    title: 'Diseñamos',
+    text: 'Proponemos una solución adecuada, proporcional y adaptada a tu realidad.',
+    icon: '<path d="M4 18.5 6 12l8.6-8.6a2.2 2.2 0 0 1 3.1 3.1L9.1 15 4 18.5Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />',
+  },
+  {
+    number: '04',
+    title: 'Implementamos y mejoramos',
+    text: 'Ponemos la solución en marcha, la probamos y ajustamos para obtener resultados sostenibles.',
+    icon: '<path d="M3.5 15.5 8 11l3.4 3.4L20 6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.6 6H20v4.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />',
+  },
+];
+---
+
+<section id="como-trabajamos" aria-labelledby="proceso-titulo" class="process" data-process>
+  <div class="process__inner">
+    <div class="process__header">
+      <div class="process__heading">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 id="proceso-titulo" class="process__title">Un proceso simple y enfocado</h2>
+      </div>
+      {/* El contador es el segundo portador del estado activo: no depende del color (§8) */}
+      <p class="process__counter" data-process-counter>Paso 01 de 4</p>
+    </div>
+
+    <ol class="process__steps" data-process-steps style="--step: 1">
+      <span class="process__rail" aria-hidden="true">
+        <span class="process__rail-fill"></span>
+      </span>
+
+      {/* data-final marca el paso 04 como el que confirma en verde al alcanzarse */}
+      {steps.map((step, i) => (
+        <li class="process__step" data-state={i === 0 ? 'current' : 'idle'} data-final={i === steps.length - 1 ? '' : undefined}>
+          <button
+            type="button"
+            class="process__button"
+            data-process-step={i + 1}
+            aria-current={i === 0 ? 'step' : undefined}
+          >
+            <span class="process__circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" set:html={step.icon} />
+            </span>
+            <span class="process__step-body">
+              <span class="process__number">{step.number}</span>
+              <span class="process__step-title">{step.title}</span>
+              <span class="process__step-text">{step.text}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process {
+    scroll-margin-top: 88px;
+    background: var(--color-ivory); /* v2.1 §15 */
+  }
+
+  .process__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(56px, 6vw, 100px) clamp(24px, 5vw, 64px) clamp(56px, 6vw, 92px);
+  }
+
+  .process__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(36px, 4vw, 60px);
+  }
+
+  .process__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 42rem;
+  }
+
+  .process__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.016em;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  .process__counter {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+
+  /* ---------------------------------------------------------------------------
+     Recorrido — desktop ≥1024: cuatro columnas sobre un riel horizontal
+     --------------------------------------------------------------------------- */
+  .process__steps {
+    --process-gap: 32px;
+    --process-circle: 68px;
+    --process-icon: 30px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--process-gap);
+    /* base.css resetea <ul> pero no <ol>: sin esto, el padding-inline-start de 40px del
+       navegador desplaza las columnas y el riel deja de arrancar en el centro del círculo */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Riel derivado (responsive §8): con cuatro columnas iguales, la distancia entre el
+     centro del círculo 01 y el del 04 es 3(C+G) = 75% del contenedor + 0.75·G. El origen
+     sale del radio del círculo, nunca del literal 34px. */
+  .process__rail {
+    position: absolute;
+    top: calc(var(--process-circle) / 2 - 1px);
+    left: calc(var(--process-circle) / 2);
+    width: calc(75% + var(--process-gap) * 0.75);
+    height: 2px;
+    background: var(--color-border-idle);
+    z-index: 0;
+  }
+
+  .process__rail-fill {
+    display: block;
+    height: 100%;
+    width: calc(100% * (var(--step) - 1) / 3);
+    /* BL-5: sobre ivory, --color-amber puro queda en 1,90:1 (bajo 1.4.11). Mezcla local con
+       navy solo aquí — el token global y el resto de usos del ámbar no cambian. */
+    background: color-mix(in srgb, var(--color-amber) 70%, var(--color-navy) 30%);
+    transition: width var(--dur-s) var(--ease-suave);
+  }
+
+  /* Al alcanzar el paso 04 el relleno confirma en verde: es la confirmación, no un quinto paso */
+  .process__steps[data-final] .process__rail-fill {
+    background: var(--color-teal);
+  }
+
+  .process__step {
+    position: relative;
+    z-index: 1;
+  }
+
+  .process__button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 0 4px;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  .process__button:focus-visible {
+    outline: 2px solid var(--color-blue-identity);
+    outline-offset: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  .process__circle {
+    width: var(--process-circle);
+    height: var(--process-circle);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    /* Fondo opaco: el riel pasa por detrás y no debe verse cruzando el círculo */
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border-idle);
+    color: var(--color-icon-idle);
+    transition:
+      background-color var(--dur-s) var(--ease-suave),
+      border-color var(--dur-s) var(--ease-suave),
+      color var(--dur-s) var(--ease-suave);
+  }
+
+  .process__circle svg {
+    width: var(--process-icon);
+    height: var(--process-icon);
+  }
+
+  .process__step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .process__number {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    transition: color var(--dur-s) var(--ease-suave);
+  }
+
+  .process__step-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.16;
+    color: var(--color-navy);
+    /* «Implementamos y mejoramos» siempre cae en 2 líneas: se reserva el alto para que
+       la fila no se descuadre entre rangos (riesgo de solape §8) */
+    min-height: 2.32em;
+  }
+
+  .process__step-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-body);
+    text-wrap: pretty;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Estados (§15). El activo nunca depende solo del color: lo marcan a la vez el
+     fondo del círculo, su borde, el color del número y el contador textual.
+     --------------------------------------------------------------------------- */
+  .process__step[data-state='done'] .process__circle {
+    background: var(--color-blue-surface);
+    border-color: var(--color-blue-identity);
+    color: var(--color-blue-identity-text);
+  }
+
+  .process__step[data-state='done'] .process__number {
+    color: var(--color-blue-identity-text);
+  }
+
+  .process__step[data-state='done'] .process__step-text {
+    color: var(--color-muted);
+  }
+
+  .process__step[data-state='current'] .process__circle {
+    background: var(--color-amber-surface);
+    /* BL-5: --color-amber puro sobre su propio amber-surface queda en 1,82:1 (bajo 1.4.11).
+       Mezcla local con navy solo en este borde — amber-surface y el token global no cambian. */
+    border-color: color-mix(in srgb, var(--color-amber) 70%, var(--color-navy) 30%);
+    color: var(--color-gold-text);
+  }
+
+  .process__step[data-state='current'] .process__number {
+    color: var(--color-gold-text);
+  }
+
+  /* Paso 04 alcanzado: verde petróleo, resultado confirmado */
+  .process__step[data-state='current'][data-final] .process__circle {
+    background: var(--color-teal-surface);
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+
+  .process__step[data-state='current'][data-final] .process__number {
+    color: var(--color-teal);
+  }
+
+  /* En espera: el texto usa --color-muted (5,15:1 sobre marfil), nunca un gris claro.
+     La diferencia de estado la marcan círculo, borde y fondo, jamás la legibilidad. */
+  .process__step[data-state='idle'] .process__step-text {
+    color: var(--color-muted);
+  }
+
+  .process__button:hover .process__circle {
+    border-color: var(--color-blue-identity);
+  }
+
+  /* ---------------------------------------------------------------------------
+     ≤1023 — recorrido vertical. Nunca 2×2: partir el riel en dos filas rompería la
+     metáfora de progresión, que es lo único que la sección comunica (R4).
+     --------------------------------------------------------------------------- */
+  @media (max-width: 1023px) {
+    .process__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .process__steps {
+      --process-circle: 56px;
+      --process-icon: 26px;
+      --process-row-gap: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--process-row-gap);
+    }
+
+    /* El riel horizontal no aplica: en vertical cada paso dibuja su propio tramo, del
+       centro de su círculo al del siguiente. Así empieza y acaba en un círculo exacto. */
+    .process__rail {
+      display: none;
+    }
+
+    .process__step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: calc(var(--process-circle) / 2 - 1px);
+      top: var(--process-circle);
+      bottom: calc(var(--process-row-gap) * -1);
+      width: 2px;
+      background: var(--color-border-idle);
+      z-index: 0;
+    }
+
+    /* Tramo recorrido en ámbar hasta el paso activo. BL-5: equivalente móvil/tablet de
+       .process__rail-fill — mismo fallo (1,90:1 sobre ivory) y misma mezcla local. */
+    .process__step[data-state='done']:not(:last-child)::before {
+      background: color-mix(in srgb, var(--color-amber) 70%, var(--color-navy) 30%);
+    }
+
+    .process__button {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 18px;
+      /* Área de toque completa: el botón envuelve círculo y texto (mín. 44×44) */
+      min-height: 44px;
+    }
+
+    .process__step-body {
+      padding-top: 4px;
+    }
+
+    .process__step-title {
+      font-size: 20px;
+      min-height: 0;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .process__steps {
+      --process-gap: 24px;
+      --process-circle: 60px;
+      --process-icon: 28px;
+    }
+
+    .process__step-title {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .process__step-title {
+      font-size: 19px;
+    }
+  }
+
+  /* ============================================================
+     Motion — entrada única al viewport y transición de estado.
+     No se mueven los pasos al cambiar de estado: solo color, borde y fondo, más
+     la anchura del riel. Sin glow, sin pulso, sin autoplay, sin loop.
+     ============================================================ */
+  .process__step {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html.js) .process__step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity var(--dur-m) var(--ease-entrada) var(--step-delay, 0ms),
+      transform var(--dur-m) var(--ease-entrada) var(--step-delay, 0ms);
+  }
+
+  /* nth-of-type cuenta solo los <li>: el primer hijo del <ol> es el riel decorativo */
+  .process__step:nth-of-type(2) {
+    --step-delay: var(--stagger);
+  }
+  .process__step:nth-of-type(3) {
+    --step-delay: calc(var(--stagger) * 2);
+  }
+  .process__step:nth-of-type(4) {
+    --step-delay: calc(var(--stagger) * 3);
+  }
+
+  :global(html.js) .process.is-revealed .process__step {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Reduced motion: sin transiciones, pero la interacción se conserva íntegra */
+  @media (prefers-reduced-motion: reduce) {
+    .process__step,
+    .process__circle,
+    .process__number,
+    .process__rail-fill {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { revealOnView, primeWillChange } from '../../scripts/reveal-on-view';
+  import { initProcessSteps } from '../../scripts/process-steps';
+
+  const section = document.querySelector<HTMLElement>('[data-process]');
+  if (section) {
+    initProcessSteps(section);
+
+    const steps = section.querySelectorAll<HTMLElement>('.process__step');
+    revealOnView(section, () => {
+      primeWillChange([...steps], 'opacity, transform');
+      section.classList.add('is-revealed');
+    });
+  }
+</script>
